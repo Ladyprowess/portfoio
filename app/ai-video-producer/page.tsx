@@ -8,7 +8,12 @@ import './films.css'
 
 const title = 'Ngozi Peace Unegbu | AI Video Producer'
 const description = 'Compare raw AI-generated footage with edited trailers from films and series scripted, prompted and edited by Ngozi Peace Unegbu. Watch her presenter videos and product stories.'
-const images = ['/films/market.jpg']
+const images = [{
+  url: '/films/ai-video-producer-og-v1.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Ngozi Peace Unegbu (Lady Prowess), AI Video Producer, alongside stills from her films',
+}]
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: '/ai-video-producer' },
   openGraph: { title, description, images, url: '/ai-video-producer' },
