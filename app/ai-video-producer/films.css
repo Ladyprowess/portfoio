@@ -26,10 +26,9 @@
 .showcase .feature-caption {position:absolute;right:var(--edge);top:clamp(338px,29vw,485px);text-align:right;font-size:15px;font-weight:600;text-shadow:0 1px 5px #000}
 .showcase .feature-caption span,.cinema .eyebrow {display:block;font:600 11px var(--font-jetbrains);letter-spacing:.14em;text-transform:uppercase}
 .showcase .feature-caption span {margin-bottom:6px;color:#e2eaff}
-.showcase .collection-heading,.showcase .release,.cinema .viewer-bar {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.showcase .release,.cinema .viewer-bar {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .showcase .collection-heading {margin:6px 0 20px}
 .showcase h2 {font-size:24px}
-.showcase .collection-heading span {font-size:13px;color:#b3c6e2}
 .showcase .covers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .showcase .covers article {display:flex;flex-direction:column;justify-content:space-between}
 .showcase .covers button {width:100%;display:block;text-align:left;border-radius:14px}
@@ -97,7 +96,6 @@ body:has(.cinema dialog[open]) {overflow:hidden}
   .cinema .actions :first-child:is(button,a) {padding:13px 16px;gap:7px}
   .showcase .collection-heading {margin:5px 0 16px}
   .showcase h2 {font-size:19px}
-  .showcase .collection-heading span {font-size:11px}
   .showcase .covers {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
   .showcase .still {aspect-ratio:1.45;border-radius:12px}
   .showcase .play {width:30px;height:30px;bottom:8px;left:8px}

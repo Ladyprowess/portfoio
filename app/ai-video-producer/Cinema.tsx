@@ -69,7 +69,7 @@ export default function Cinema() {
         <span>Featured scene</span>The Akara Seller’s Crown
       </button>
       <div className="collection">
-        <div className="collection-heading"><h2>Selected films</h2><span>9 raw clips · 4 productions</span></div>
+        <h2 className="collection-heading">Selected films</h2>
         <div className="covers">{projects.map(({ first, cover, type, count }) => {
           const scene = scenes[first]
           return <article key={scene.film}>
