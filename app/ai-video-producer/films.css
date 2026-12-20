@@ -1,0 +1,67 @@
+.cinema {
+  --gold:#ffc177; --edge: max(6vw, (100vw - 1220px)/2);
+  background:#100f0f; color:#fff9ef; min-height:100vh; font-size:15px;
+}
+.cinema :is(nav,footer,section) {padding-inline:var(--edge)}
+.cinema nav,.cinema footer,.cinema .bio,.cinema .choices,.cinema .episodes,.cinema dialog div {
+  display:flex; align-items:center; gap:24px;
+}
+.cinema nav {height:78px;font-size:14px}
+.cinema .signature {margin-right:auto;font:italic 600 28px var(--font-newsreader)}
+.cinema a:hover,.cinema button:hover,.cinema summary:hover {color:var(--gold)}
+.cinema header {position:relative;isolation:isolate;background:#19110d}
+.cinema header img {object-fit:cover;object-position:center;width:65%!important;left:auto!important;z-index:-2}
+.cinema header:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#15110f 35%,transparent 66%),linear-gradient(0deg,#160d0599,transparent 30%);z-index:-1}
+.cinema header div {padding:clamp(56px,6vw,108px) var(--edge)}
+.cinema header span,.cinema .poster span {position:absolute;bottom:22px;right:var(--edge);font-size:13px}
+.cinema small {font:600 12px var(--font-jetbrains);color:var(--gold);text-transform:uppercase;letter-spacing:.13em}
+.cinema :is(h1,h2,h3) {font-family:var(--font-newsreader);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.cinema h1 {font-size:clamp(76px,8.5vw,142px);margin:32px 0 12px;line-height:.9}
+.cinema h1 em {color:var(--gold)}
+.cinema h2 {font-size:clamp(40px,4.4vw,72px);margin:18px 0 10px}
+.cinema h3 {font-size:clamp(29px,2.4vw,40px);margin:16px 0 8px}
+.cinema :is(header,article,details) p,.cinema section>p {color:#c8c2bc;line-height:1.75;max-width:62ch}
+.cinema header p {max-width:min(36vw,450px);font-size:17px}
+.cinema .watch {background:var(--gold);color:#181107;padding:16px 25px;border-radius:40px;margin-top:28px;font-weight:700}
+.cinema .watch:hover {color:#111;background:#fff}
+.cinema section {padding-block:clamp(50px,6vw,100px);border-bottom:1px solid #ffffff26}
+.cinema .steps,.cinema .library {display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:32px}
+.cinema .steps article {border-top:1px solid #ffffff36;padding-top:12px}
+.cinema code {display:block;font-size:13px;color:var(--gold);margin-top:14px}
+.cinema details,.cinema aside {margin-top:32px;background:#211e1a;padding:22px}
+.cinema summary {cursor:pointer;color:var(--gold)}
+.cinema details p,.cinema aside p {margin-top:14px}
+.cinema .library {grid-template-columns:repeat(2,1fr);row-gap:56px}
+.cinema .poster {display:block;position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:12px;margin-bottom:24px}
+.cinema .poster b {position:absolute;inset:0;margin:auto;border:1px solid #ffffff90;background:#0006;border-radius:100%;width:58px;height:58px;line-height:56px;padding-left:4px}
+.cinema .poster:hover b {background:black}
+.cinema .poster span {bottom:12px;right:12px;background:#000b;padding:4px 10px;border-radius:4px}
+.cinema .choices,.cinema .episodes {margin-top:18px;gap:10px;flex-wrap:wrap}
+.cinema :is(.choices,.episodes) button {padding:10px 18px;border:1px solid #ffffff50;border-radius:30px;font-size:14px}
+.cinema .episodes button {padding:6px 10px;font-size:13px}
+.cinema .episodes [aria-pressed=true],.cinema .choices button:first-child {background:var(--gold);color:#181107;border-color:transparent}
+.cinema .bio img {border-radius:100%;width:90px;height:90px;object-fit:cover;object-position:50% 15%}
+.cinema .intro {margin:22px 0 34px;font-size:17px}
+.cinema footer {padding-block:68px;flex-wrap:wrap}
+.cinema footer h2 {margin-right:auto}
+.cinema footer a {color:var(--gold)}
+.cinema dialog {background:#181616;color:white;width:min(94vw,960px);margin:auto;border-radius:12px}
+.cinema dialog::backdrop {background:#000d}
+.cinema dialog video {width:100%;max-height:70dvh;background:black}
+.cinema dialog div {padding:12px 20px;justify-content:space-between}
+.cinema dialog button {color:var(--gold);min-height:40px}
+.cinema dialog button[aria-label] {font-size:26px;width:40px}
+@media(max-width:760px){
+  .cinema nav {gap:14px;height:64px;font-size:12px}
+  .cinema .signature {font-size:20px}
+  .cinema header img {width:100%!important;height:auto!important;aspect-ratio:16/9}
+  .cinema header:before {background:linear-gradient(0deg,#15110f calc(100% - 56vw),transparent calc(100% - 32vw))}
+  .cinema header div {padding-block:49vw 42px}
+  .cinema header p {max-width:440px;font-size:16px}
+  .cinema header span {position:static;display:block;padding:0 var(--edge) 25px;color:#bfb5ac}
+  .cinema .steps,.cinema .library {grid-template-columns:1fr;gap:30px}
+  .cinema .bio {align-items:flex-start;gap:16px}
+  .cinema .bio img {width:68px;height:68px}
+  .cinema footer {flex-direction:column;align-items:flex-start}
+}
+@media(max-width:410px){.cinema nav a[href="#process"] {display:none}}

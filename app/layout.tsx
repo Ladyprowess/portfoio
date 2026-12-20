@@ -1,3 +1,4 @@
+import MediaGuard from '@/components/MediaGuard'
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono, Newsreader } from 'next/font/google'
 import PostHogProvider from '@/components/PostHogProvider'
@@ -80,9 +81,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Ngozi Peace Unegbu', alternateName: ['Lady Prowess', 'Ngozi Peace Okafor'], url: SITE_URL, jobTitle: ['AI Strategy & Digital Product Specialist', 'Technical Writer'], worksFor: { '@type': 'Organization', name: 'Prowess Digital Solutions' } }).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Ngozi Peace Unegbu', alternateName: ['Lady Prowess', 'Ngozi Peace Okafor'], url: SITE_URL, jobTitle: ['AI Strategy & Digital Product Specialist', 'Technical Writer', 'AI Video Producer'], worksFor: { '@type': 'Organization', name: 'Prowess Digital Solutions' } }).replace(/</g, '\\u003c') }}
         />
-        <PostHogProvider>{children}</PostHogProvider>
+        <MediaGuard /><PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
   )

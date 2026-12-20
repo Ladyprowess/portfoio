@@ -1,14 +1,11 @@
-// The CV page (/recruiter). Source of truth is Ngozi's CV — the same file
-// CV_URL points to — so the page and the download always tell the same story.
-
-export const headline = 'AI Strategy & Digital Product Specialist · Technical Writer · Product Builder'
+export const headline = 'AI Strategy & Digital Product Specialist · Technical Writer · Product Builder · AI Video Producer'
 
 /** How she is open to working, shown under the contact line. */
 export const workTypes = 'Open to remote or hybrid roles: full-time, part-time or contract'
 
 export const pitch = 'AI Strategy and Digital Product Specialist helping businesses adopt AI, build useful digital products and improve the way they work. I combine technical writing and developer documentation with hands-on product delivery: I took KivoraPay from concept to launch, and have worked with engineering, product and marketing teams across fintech and Web3.'
 
-export type Role = { role: string; org: string; when: string; where: string; points: string[] }
+export type Role = { portfolio?: string; role: string; org: string; when: string; where: string; points: string[] }
 
 export const experience: Role[] = [
   {
@@ -17,6 +14,14 @@ export const experience: Role[] = [
       'Took KivoraPay, a crypto-to-fiat utility and business payments platform, from initial concept through planning, development coordination, testing, launch preparation and ongoing monitoring.',
       'Defined product direction, user problems, feature requirements and priorities; designed user and payment journeys for deposits, fiat conversion, transfers, bill payments and merchant payments.',
       'Worked across requirements, technical architecture, API workflows and payment integrations, and developed positioning and go-to-market messaging.',
+    ],
+  },
+  {
+    role: 'AI Video Producer', org: 'Frameworld Studios', when: '2026', where: '', portfolio: '/ai-video-producer',
+    points: [
+      'Produced and edited two short films and six drama episodes across four AI video projects, including The Akara Seller’s Crown and Bitterness.',
+      'Translated briefs into shot prompts, tested model outputs, checked faces, hands and motion for artifacts, and organized approved takes with timing notes for editors.',
+      'Cut eight trailers for the films and episodes, pairing selected scenes with music, titles and captions.',
     ],
   },
   {
@@ -99,6 +104,7 @@ export const skills = [
   { group: 'Writing & docs', items: 'Technical writing, API documentation, integration guides, SDK documentation, developer education' },
   { group: 'Product', items: 'Product strategy and requirements, digital product development, product operations, workflow design' },
   { group: 'Domains', items: 'Fintech and payment systems, Web3 and blockchain' },
+  { group: 'AI video', items: 'Sora, Veo, Kling, Hailuo, Pika, Luma, Runway, shot prompting, reference images, AI video generation, continuity, dialogue editing, sound design and trailers' },
   { group: 'Content', items: 'Content strategy and SEO, AI-assisted content and video production, training and mentoring, customer experience' },
   { group: 'Tech', items: 'TypeScript, Python, SQL, Next.js, Supabase, Playwright, OpenCV, Git, GitHub Actions, Jenkins, WordPress' },
 ]

@@ -110,10 +110,10 @@ export default function Hero() {
                 href={CV_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => posthog.capture('resume_downloaded', { placement: 'hero' })}
+                onClick={() => posthog.capture('resume_viewed', { placement: 'hero' })}
                 className="inline-flex min-h-12 items-center justify-center border border-ink-border bg-surface px-7 py-4 font-display text-[0.9rem] font-bold text-parchment motion-safe:transition-colors motion-safe:duration-150 hover:border-primary/60 hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
-                Download Resume
+                View résumé
               </a>
             </motion.div>
 

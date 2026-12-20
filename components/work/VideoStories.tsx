@@ -59,7 +59,7 @@ export default function VideoStories({ stories }: { stories: Story[] }) {
         onClick={tap} onKeyDown={e => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'Enter' || e.key === ' ') tap() }}
         className="relative aspect-[4/5] w-full cursor-grab touch-pan-y active:cursor-grabbing">
         {started
-          ? <video ref={video} key={s.src} src={s.src} poster={s.poster} playsInline muted={s.loop} preload="auto"
+          ? <video controlsList="nodownload" disablePictureInPicture ref={video} key={s.src} src={s.src} poster={s.poster} playsInline muted={s.loop} preload="auto"
               onTimeUpdate={e => { const v = e.currentTarget; if (v.duration) setProgress(v.currentTime / v.duration) }}
               onEnded={() => go(i + 1)}
               className={`absolute inset-0 h-full w-full ${s.loop ? 'object-cover' : 'object-contain'}`} />

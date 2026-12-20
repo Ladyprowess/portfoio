@@ -7,8 +7,6 @@ import { KivoraMock } from '@/components/home/Ventures'
 import { products, python } from '@/lib/builds-content'
 import { learning, websites, writing } from '@/lib/work-content'
 import WorkNav from './WorkNav'
-import LazyLoopVideo from './LazyLoopVideo'
-import VideoShowcase from './VideoShowcase'
 import WebsiteMarquee from './WebsiteMarquee'
 import TypingTerminal from './TypingTerminal'
 import ProductSwitcher from './ProductSwitcher'
@@ -23,17 +21,6 @@ const kivora = products.find(p => p.id === 'kivorapay')!
 const otherProducts = products.filter(p => !['kivorapay', 'chidexun', 'portfolio', 'dritchwear'].includes(p.id))
 // Prowess Digital Solutions is shown once, under Products; Dritchwear is a website.
 const sites = websites.filter(w => w.title !== 'Prowess Digital Solutions')
-
-// Videos she made with AI tools (web copies in /public/videos; originals in Downloads/Ai videos).
-// No brand names and no links here, by request.
-const aiVideos = [
-  { src: '/videos/ai-4901.mp4', poster: '/videos/ai-4901.jpg', title: 'How we approach business problems', text: 'AI presenter video with captions.' },
-  { src: '/videos/ai-payments.mp4', poster: '/videos/ai-payments.jpg', title: 'Payments, sorted', text: 'AI presenter video with captions.' },
-  { src: '/videos/ai-bitcoin.mp4', poster: '/videos/ai-bitcoin.jpg', title: 'Buying Bitcoin? Know this first', text: 'AI presenter video for social, vertical format.' },
-  { src: '/videos/ai-4903.mp4', poster: '/videos/ai-4903.jpg', title: 'The health of a business', text: 'AI presenter video with captions.' },
-  { src: '/videos/ai-balance.mp4', poster: '/videos/ai-balance.jpg', title: 'Watching your balance', text: 'AI-generated product scene with captions.' },
-  { src: '/videos/ai-4950.mp4', poster: '/videos/ai-4950.jpg', title: 'A client needs a logo…', text: 'AI-generated story scenes with captions.' },
-]
 
 const sections = [
   { id: 'products', label: 'Products' },
@@ -130,14 +117,12 @@ export default function WorkView() {
 
     {/* ── Videos ───────────────────────────────────────── */}
     <Section id="videos" label="Videos" title="Videos made with AI" tint>
-      <p className="-mt-4 mb-8 max-w-xl text-[15px] leading-7 text-muted">Short explainer videos produced with AI video tools.</p>
-      <VideoShowcase videos={aiVideos} loops={['/videos/cc-1.mp4', '/videos/cc-2.mp4', '/videos/cc-3.mp4']} />
-
-      <p className="mt-12 hidden font-head text-[11px] uppercase tracking-[.16em] text-muted lg:block">Animated explainers</p>
-      <div className="mt-4 hidden max-w-[640px] grid-cols-3 gap-3 lg:grid">
-        {['/videos/cc-1.mp4', '/videos/cc-2.mp4', '/videos/cc-3.mp4'].map(src => <LazyLoopVideo key={src} src={src}
-          className="block aspect-[4/5] w-full rounded-2xl border border-ink-border bg-black object-cover" />)}
-      </div>
+      <a href="/ai-video-producer" className="group grid gap-6 rounded-3xl bg-black p-5 text-white sm:grid-cols-2 sm:items-center">
+        <Image src="/films/market.jpg" width={720} height={405} className="rounded-xl" alt="Market scene from The Akara Seller’s Crown" />
+        <div><h3 className="font-display text-2xl font-semibold">AI Video Producer</h3>
+          <p className="my-4 text-white/80">See my raw AI clips, product explainers, presenter videos and production notes in one collection.</p>
+          <span className="font-semibold group-hover:underline">Explore the video portfolio →</span></div>
+      </a>
     </Section>
 
     {/* ── Teaching ─────────────────────────────────────── */}

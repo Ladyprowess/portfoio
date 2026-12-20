@@ -18,5 +18,5 @@ export default function LazyLoopVideo({ src, className = '' }: { src: string; cl
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  return <video ref={ref} src={near ? src : undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" className={className} />
+  return <video controlsList="nodownload" disablePictureInPicture ref={ref} src={near ? src : undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" className={className} />
 }

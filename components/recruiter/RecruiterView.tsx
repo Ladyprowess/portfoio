@@ -4,7 +4,7 @@ import Image from 'next/image'
 import posthog from 'posthog-js'
 import { useState, type ReactNode } from 'react'
 import Nav from '@/components/Nav'
-import { CV_URL, RECOMMENDATION_URL } from '@/lib/site'
+import { RECOMMENDATION_URL } from '@/lib/site'
 import { achievements, awards, certifications, education, experience, headline, LINKEDIN_URL, pitch, projects, skills } from '@/lib/recruiter-content'
 
 const EMAIL = 'hello@ladyprowess.com'
@@ -50,9 +50,8 @@ export default function RecruiterView() {
         </ul>
       </header>
 
-      {/* Actions. Phones: Download CV full width, then Email and Recommendation side by side. Desktop: one row. */}
       <div className="mt-7 grid grid-cols-2 gap-3 sm:flex print:hidden">
-        <a href={CV_URL} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('recruiter_cv_opened')} className="col-span-2 flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary hover:bg-primary-dim sm:col-span-1">Download CV</a>
+        <a href="/ai-video-producer" className="col-span-2 flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary hover:bg-primary-dim sm:col-span-1">View AI video work</a>
         <a href={`mailto:${EMAIL}?subject=Role%20at%20`} onClick={() => posthog.capture('recruiter_email_clicked')} className="flex items-center justify-center rounded-full border border-ink-border px-5 py-3 text-sm font-semibold hover:border-muted">Email me</a>
         <a href={RECOMMENDATION_URL} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('document_opened', { document_type: 'recommendation' })} className="flex items-center justify-center rounded-full border border-ink-border px-5 py-3 text-sm font-semibold hover:border-muted">Recommendation<span className="hidden sm:inline">&nbsp;letter</span></a>
       </div>
@@ -72,6 +71,7 @@ export default function RecruiterView() {
             <ul className="mt-3 space-y-2">
               {e.points.map(pt => <li key={pt} className="relative pl-4 text-[15px] leading-7 text-parchment/85 before:absolute before:left-0 before:top-[13px] before:h-1 before:w-1 before:rounded-full before:bg-muted">{pt}</li>)}
             </ul>
+            {e.portfolio && <a className="mt-3 inline-block text-sm font-semibold text-primary hover:underline" href={e.portfolio}>Watch raw AI clips →</a>}
           </li>)}
         </ol>
       </Section>
@@ -128,8 +128,6 @@ export default function RecruiterView() {
       </Section>
 
       <p className="mt-14 text-center text-sm text-muted print:hidden">
-        <a href={CV_URL} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('recruiter_cv_opened', { placement: 'footer' })} className="font-semibold text-primary hover:underline">Download the full CV</a>
-        <span className="mx-2" aria-hidden="true">·</span>
         <a href="/" className="font-semibold text-primary hover:underline">See the full portfolio</a>
         <span className="mx-2" aria-hidden="true">·</span>
         <button type="button" onClick={copyLink} className="font-semibold text-primary hover:underline">{copied ? '✓ Link copied' : 'Copy link'}</button>

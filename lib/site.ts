@@ -11,8 +11,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 /** The CV, linked from the hero, about page, contact block and footer. */
-export const CV_URL =
-  "https://drive.google.com/file/d/18jTSouGgg31FUNwetXQgU9vJkg24LhSJ/view?usp=sharing";
+export const CV_URL = "/recruiter";
 
 /** The recommendation letter, linked from the contact block. */
 export const RECOMMENDATION_URL =

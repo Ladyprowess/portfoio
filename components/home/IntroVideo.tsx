@@ -119,7 +119,7 @@ export default function IntroVideo() {
         </div>
 
         <div className="relative overflow-hidden rounded-[1.25rem] bg-black shadow-[0_40px_120px_-30px_rgba(37,99,235,.45)] ring-1 ring-white/10 md:rounded-[1.75rem]">
-          <video ref={video} src={src} poster="/intro/intro-poster.jpg" playsInline preload="auto" muted={muted}
+          <video controlsList="nodownload" disablePictureInPicture ref={video} src={src} poster="/intro/intro-poster.jpg" playsInline preload="auto" muted={muted}
             onEnded={() => { setEnded(true); posthog.capture('intro_video_completed', { muted }) }}
             className="block aspect-video w-full" />
 

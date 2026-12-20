@@ -29,7 +29,7 @@ export default function VideoShowcase({ videos, loops = [] }: { videos: Video[];
   return <>{mobile}<div className="hidden gap-6 lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
     <div ref={player} className="min-w-0 scroll-mt-32">
       <div className="overflow-hidden rounded-[1.75rem] border border-ink-border bg-black shadow-[0_40px_90px_-45px_rgba(17,24,39,.6)]">
-        <video key={v.src} src={v.src} poster={v.poster} controls playsInline preload="none" autoPlay={autoplay}
+        <video controlsList="nodownload" disablePictureInPicture key={v.src} src={v.src} poster={v.poster} controls playsInline preload="none" autoPlay={autoplay}
           className="block aspect-square max-h-[620px] w-full bg-black object-contain" />
       </div>
       <p className="mt-4 font-display text-xl font-semibold tracking-[-.02em]">{v.title}</p>
