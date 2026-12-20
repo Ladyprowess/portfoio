@@ -30,17 +30,7 @@ export default function Cinema() {
       </div>
 
     </header>
-    <nav aria-label="AI video portfolio"><a href="#sample">Brief & handoff</a><a href="#films">Raw clips & films</a><a href="#commercial">Commercial work</a><a href="#process">AI skills</a></nav>
-    <section id="sample">
-      <small>Production sample / Market scene</small>
-      <h2>From brief to handoff</h2>
-      <div className="steps">
-        <article><h3>Shot brief</h3><p>Show the first spark between Nkem and Prince Obinna at a busy akara stand. Keep both faces in frame and make the teasing feel natural.</p></article>
-        <article><h3>Example prompt</h3><p>“Medium two-shot, 16:9. Nkem looks down at the pan as Obinna lifts one piece of akara. Keep his red cap and her patterned headwrap consistent. Warm daylight, soft market activity behind them.”</p></article>
-        <article><h3>Editor notes</h3><p>Check the grip on the akara and the direction of each glance. Keep the reaction in the shot. File the take with the other market clips.</p><code>EP01 / Scene 03 / Clip 03.mp4</code></article>
-      </div>
-      <details><summary>See a real quality check from Bitterness</summary><p>In episode 1, clip 7, Vanessa’s mouth keeps moving after the audio stops. I marked the first 11 seconds for use and excluded the silent mouth movement after the shot change.</p></details>
-    </section>
+    <nav aria-label="AI video portfolio"><a href="#films">Raw clips & films</a><a href="#commercial">Commercial work</a><a href="#process">AI skills</a></nav>
     <section id="films"><small>Frameworld Studios</small><h2>Raw AI clips</h2>
       <p>Choose a scene to view the generated footage before editing. Select an episode to change the Bitterness sample.</p>
       <div className="library">{films.map(f => {

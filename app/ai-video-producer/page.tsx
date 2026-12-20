@@ -18,7 +18,7 @@ const aiVideos = [
 ]
 
 const title = 'Ngozi Peace Unegbu | AI Video Producer'
-const description = 'Explore raw AI footage, product videos, prompt examples and editor handoff notes from Ngozi Peace Unegbu.'
+const description = 'Watch selected AI scenes, films, presenter videos and product stories produced by Ngozi Peace Unegbu.'
 const images = ['/films/market.jpg']
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: '/ai-video-producer' },
