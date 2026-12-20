@@ -30,7 +30,7 @@ export default function Page() {
   return <><Nav /><main className="cinema">
     <Cinema />
     <section id="commercial">
-      <small>Commercial work</small><h2>Presenters & product stories</h2>
+      <small className="eyebrow">Commercial work</small><h2>Presenters & product stories</h2>
       <p className="intro">I produce square explainers, vertical social videos and short animations. I plan the framing for each format so the subject and product stay visible when captions are added.</p>
       <VideoShowcase videos={aiVideos} loops={['/videos/cc-1.mp4', '/videos/cc-2.mp4', '/videos/cc-3.mp4']} />
       <div className="hidden lg:flex gap-4 mt-8">{[1,2,3].map(i =>
@@ -38,21 +38,21 @@ export default function Page() {
       )}</div>
     </section>
     <section id="process">
-      <div className="bio">
-        <Image src="/personal photo/headshot4.png" alt="Ngozi Peace Unegbu" width={112} height={112} />
-        <div><small>My workflow</small><h2>Ngozi Peace Unegbu</h2></div>
+      <div className="profile">
+        <div className="portrait"><Image src="/personal photo/headshot3.png" fill sizes="(max-width: 760px) 90vw, 34vw" alt="Ngozi Peace Unegbu" /></div>
+        <div>
+          <small className="eyebrow">Behind the work</small>
+          <h2>Hi, I’m Ngozi.</h2>
+          <p>I’m a Nigerian AI video producer and technical writer. On <em>The Akara Seller’s Crown</em>, I built the market scene around a small exchange between a prince and an akara seller. I used character references to carry their expressions, wardrobe and surroundings across shots.</p>
+          <dl>
+            <div><dt>Generation</dt><dd>I turn briefs into shot lists and test camera direction, movement and lighting across Sora, Veo, Kling, Hailuo, Pika, Luma and Runway.</dd></div>
+            <div><dt>Review & delivery</dt><dd>I check facial detail, hands, motion and continuity. Editors receive selected takes grouped by scene and version, with timing notes and a record of the prompts that worked.</dd></div>
+            <div><dt>Creative production</dt><dd>I also write ad copy, coordinate UGC creators and edit dialogue, sound, titles and captions. I’ve trained over 200 people in AI and Web3.</dd></div>
+          </dl>
+          <div className="actions"><a href="mailto:hello@ladyprowess.com">Contact me ↗</a><a href="/recruiter">View my CV →</a></div>
+        </div>
       </div>
-      <p className="intro">I’m a Nigerian AI video producer, technical writer and product builder. I’ve trained more than 200 people in AI and Web3. I use the same approach when documenting production workflows, giving editors clear notes on which takes to use and what changed between versions.</p>
-      <div className="steps">
-        <article><small>01 / Brief</small><h3>Plan the shot</h3><p>I turn briefs from Notion and Slack into shot lists. I capture the mood, action, framing and aspect ratio, then choose a model based on the movement and character consistency the scene needs.</p></article>
-        <article><small>02 / Generation</small><h3>Test and refine</h3><p>I use character and location references, change one prompt detail at a time and log successful versions. I test new model features against the same brief so I can compare results.</p></article>
-        <article><small>03 / Quality control</small><h3>Prepare the handoff</h3><p>I check faces, hands, object movement, lip sync and continuity. I separate approved takes from retries, follow the editor’s naming rules and include timing notes in the shared folder.</p></article>
-      </div>
-      <aside><small>Tools I use</small><p>Sora · Veo · Kling · Hailuo · Pika · Luma · Runway</p><p>I also use Claude Code, Python and OpenCV to automate production tasks, including blurring private data in screen recordings. <a className="text-primary underline" href="/work#coding">See my automation projects →</a></p></aside>
-      <p className="intro">I’ve also written ad copy, planned creative concepts, managed UGC creators and edited finished videos, including sound, titles and captions.</p>
+      <p className="rights">© Ngozi Peace Unegbu · Please request permission before reusing any footage.</p>
     </section>
-    <p className="text-center px-6 pt-8 text-sm text-muted">© Ngozi Peace Unegbu · For viewing only. Please ask before copying, reposting or reusing my work.</p>
-    <footer><h2>Have a story in mind?</h2><a href="mailto:hello@ladyprowess.com">hello@ladyprowess.com ↗</a>
-      <a href="/recruiter">View CV →</a></footer>
   </main><Footer /></>
 }
