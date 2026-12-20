@@ -4,9 +4,9 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 const scenes = [
-  { id: 'market', name: 'At the akara stand', start: 134, duration: '0:15', film: 'The Akara Seller’s Crown', release: 'Szwe8tY-DiU', trailer: 'ghOOpyK3P1o' },
-  { id: 'akara', name: 'The shrine', start: 25, duration: '0:15', film: 'The Akara Seller’s Crown', release: 'Szwe8tY-DiU', trailer: 'ghOOpyK3P1o' },
-  { id: 'husband', name: 'Marriage counselling', start: 36, duration: '0:15', film: 'Another Woman’s Husband', release: 'wG2WRZ3iuA8', trailer: 'YIM7bEoEa74' },
+  { id: 'market', name: 'At the akara stand', start: 134, duration: '0:15', film: 'The Akara Seller’s Crown', release: 'Szwe8tY-DiU', youtubeTrailer: 'ghOOpyK3P1o' },
+  { id: 'akara', name: 'The shrine', start: 25, duration: '0:15', film: 'The Akara Seller’s Crown', release: 'Szwe8tY-DiU', youtubeTrailer: 'ghOOpyK3P1o' },
+  { id: 'husband', name: 'Marriage counselling', start: 36, duration: '0:15', film: 'Another Woman’s Husband', release: 'wG2WRZ3iuA8', youtubeTrailer: 'YIM7bEoEa74' },
   { id: 'envelope', name: 'At home', start: 17, duration: '0:08', film: 'The Envelope', release: 'YnALDLuEY3A', silent: true },
   { id: 'bitterness-1', name: 'Episode 1', start: 24, duration: '0:15', film: 'Bitterness', release: 'BcO3DB9NvSQ' },
   { id: 'bitterness-2', name: 'Episode 2', start: 14, duration: '0:08', film: 'Bitterness', release: 'pKErBQvVSpc' },
@@ -15,11 +15,16 @@ const scenes = [
   { id: 'bitterness-5', name: 'Episode 5', start: 19, duration: '0:10', film: 'Bitterness', release: 'PKVPgX6k-EE' },
 ]
 
+// The market and shrine shots are from the same film and share one trailer.
+const trailerId = (id: string) => id === 'market' ? 'akara' : id
+const trailerQueue = scenes.map((_, i) => i).filter(i => scenes[i].id !== 'market')
+const rawQueue = scenes.map((_, i) => i)
+
 const projects = [
-  { first: 1, type: 'Kingdom drama', count: '2 scenes', story: 'A prince meets an akara seller just as the palace is choosing his bride.', craft: 'I directed the market exchange with character references and cut between the couple’s reactions.' },
-  { first: 4, type: 'Drama series', count: '5 episodes', story: 'A courtroom hearing opens a story of love, sacrifice and resentment.', craft: 'I adapted the story for episodic video, matched characters across locations and edited the flashbacks.' },
-  { first: 2, type: 'Short film', count: '15 sec', story: 'A Lagos couple brings a question of trust into a marriage counsellor’s office.', craft: 'I staged the three-person conversation and cut between dialogue and reaction shots.' },
-  { first: 3, type: 'Short film', count: '8 sec · Silent', story: 'A young man takes money from his employer’s handbag without knowing who it was meant for.', craft: 'I generated the domestic scenes and used sound and pacing to hold back the reveal.' },
+  { first: 1, type: 'Kingdom drama', count: '2 scenes', story: 'A prince meets an akara seller just as the palace is choosing his bride.', craft: 'I wrote the script and the AI prompts for each shot. I used character references to direct the market exchange and edited the couple’s reactions.' },
+  { first: 4, type: 'Drama series', count: '5 episodes', story: 'A courtroom hearing opens a story of love, sacrifice and resentment.', craft: 'I wrote the episode scripts and AI prompts for this adaptation of Acrimony. I kept the characters consistent across locations and edited the flashbacks.' },
+  { first: 2, type: 'Short film', count: '15 sec', story: 'A Lagos couple brings a question of trust into a marriage counsellor’s office.', craft: 'I wrote the script and AI prompts. I staged the three-person counselling scene and cut between dialogue and reaction shots.' },
+  { first: 3, type: 'Short film', count: '8 sec · Silent', story: 'A young man takes money from his employer’s handbag without knowing who it was meant for.', craft: 'I wrote the script and AI prompts, generated the domestic scenes and used sound and pacing to hold back the reveal.' },
 ]
 
 function Play() {
@@ -36,6 +41,12 @@ export default function Cinema() {
   const [selected, setSelected] = useState<number | null>(null)
   const [finished, setFinished] = useState(false)
   const active = selected === null ? null : scenes[selected]
+  const queueIndices = finished ? trailerQueue : rawQueue
+  const currentIndex = finished && active ? scenes.findIndex(s => s.id === trailerId(active.id)) : selected
+  const nextIndex = (queueIndices.indexOf(currentIndex ?? -1) + 1) % queueIndices.length
+  const source = active && (finished
+    ? '/films/' + trailerId(active.id) + '-trailer.mp4'
+    : '/films/' + active.id + (active.id === 'market' ? '' : '-raw') + '.mp4')
   useEffect(() => {
     if (selected === null) return
     const queue = dialog.current?.querySelector<HTMLElement>('.queue')
@@ -43,10 +54,15 @@ export default function Cinema() {
     if (queue && current) {
       queue.scrollTop = current.offsetTop - (queue.clientHeight - current.offsetHeight) / 2
     }
-  }, [selected])
+  }, [selected, finished])
 
   function pauseVideos() {
     document.querySelectorAll<HTMLVideoElement>('.cinema video').forEach(video => video.pause())
+  }
+
+  function selectClip(index: number) {
+    if (currentIndex === index) void dialog.current?.querySelector('video')?.play()
+    else setSelected(index)
   }
 
   function play(index: number, showEdit = false) {
@@ -66,7 +82,7 @@ export default function Cinema() {
           <div>Ngozi Peace Unegbu<span>Lady Prowess · AI Video Producer</span></div>
         </div>
         <h1>I turn ideas into <em>cinematic AI videos.</em></h1>
-        <p>I write, direct and edit commercials, product explainers, short films and series. I also deliver raw AI footage for creative teams.</p>
+        <p>I write scripts and AI prompts, direct each shot and edit the final cut for commercials, product explainers, short films and series.</p>
         <div className="actions">
           <button onClick={() => {
             pauseVideos()
@@ -124,37 +140,33 @@ export default function Cinema() {
             <button aria-pressed={!finished} onClick={() => setFinished(false)}>Raw AI clip</button>
             <button aria-pressed={finished} onClick={() => setFinished(true)}>Finished edit</button>
           </div>
-          {finished ? (
-            <iframe key={active.release} title={'Finished edit of ' + active.film + (active.film === 'Bitterness' ? ' · ' + active.name : '')}
-              src={'https://www.youtube-nocookie.com/embed/' + active.release + '?autoplay=1&playsinline=1&rel=0' + (active.id === 'market' ? '' : '&start=' + active.start)}
-              referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
-          ) : (
-            <video key={active.id} aria-label={active.film + ' · ' + active.name} controlsList="nodownload" disablePictureInPicture controls playsInline autoPlay
-              poster={'/films/' + active.id + '.jpg'} src={'/films/' + active.id + (active.id === 'market' ? '' : '-raw') + '.mp4'} />
-          )}
+          {source && <video key={source} aria-label={active.film + ' · ' + (finished ? 'Trailer' : active.name)}
+            controlsList="nodownload" disablePictureInPicture controls playsInline autoPlay
+            poster={finished ? undefined : '/films/' + active.id + '.jpg'} src={source} />}
           <div className="viewer-bar">
             <div aria-live="polite">
-              {finished ? (active.id === 'market' ? active.film : active.name + ' · ' + Math.floor(active.start / 60) + ':' + String(active.start % 60).padStart(2, '0')) : active.name + ' · ' + active.duration + (active.silent ? ' · Silent' : '')}
-              <span>{finished ? (active.id === 'market' ? 'Full film · Market scene at 2:14' : 'Scene in the finished edit') : 'AI generation before editing'}</span>
+              {finished ? (active.film === 'Bitterness' ? active.name + ' trailer' : 'Film trailer') : active.name + ' · ' + active.duration + (active.silent ? ' · Silent' : '')}
+              <span>{finished ? 'Script, AI prompts and edit by Ngozi Peace Unegbu' : 'AI generation before editing'}</span>
             </div>
-            <button onClick={() => { setFinished(false); setSelected((selected + 1) % scenes.length) }}>Next clip →</button>
+            <button onClick={() => selectClip(queueIndices[nextIndex])}>
+              {finished ? 'Next trailer' : 'Next clip'} →
+            </button>
           </div>
           <div className="watch-links">
             {finished && <Release id={active.release} start={active.start} label="Scene on YouTube" />}
             <Release id={active.release} label={active.film === 'Bitterness' ? 'Full episode on YouTube' : 'Full film on YouTube'} />
-            {active.trailer && <Release id={active.trailer} label="Trailer" />}
+            {active.youtubeTrailer && <Release id={active.youtubeTrailer} label="Trailer on YouTube" />}
           </div>
           {active.film === 'Bitterness' && <p className="credit">Adapted from the screenplay of <em>Acrimony</em>.</p>}
         </div>
-        <div className="queue" role="group" aria-label="Select a raw AI scene">
-          {scenes.map((scene,i) => <button key={scene.id} aria-pressed={i === selected} onClick={() => {
-            setFinished(false)
-            if (selected === i && !finished) void dialog.current?.querySelector('video')?.play()
-            else setSelected(i)
-          }}>
-            <Image src={'/films/' + scene.id + '.jpg'} width={78} height={44} alt="" />
-            <span>{scene.name}<small>{scene.film}</small></span>
-          </button>)}
+        <div className="queue" role="group" aria-label={finished ? 'Select a trailer' : 'Select a raw AI scene'}>
+          {queueIndices.map(i => {
+            const scene = scenes[i]
+            return <button key={scene.id} aria-pressed={i === currentIndex} onClick={() => selectClip(i)}>
+              <Image src={'/films/' + scene.id + '.jpg'} width={78} height={44} alt="" />
+              <span>{finished && scene.film !== 'Bitterness' ? 'Film trailer' : scene.name}<small>{scene.film}</small></span>
+            </button>
+          })}
         </div>
       </div>}
     </dialog>

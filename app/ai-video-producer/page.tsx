@@ -7,7 +7,7 @@ import Cinema from './Cinema'
 import './films.css'
 
 const title = 'Ngozi Peace Unegbu | AI Video Producer'
-const description = 'Compare raw AI-generated clips with finished films and episodes edited by Ngozi Peace Unegbu. Watch her presenter videos and product stories.'
+const description = 'Compare raw AI-generated footage with edited trailers from films and series scripted, prompted and edited by Ngozi Peace Unegbu. Watch her presenter videos and product stories.'
 const images = ['/films/market.jpg']
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: '/ai-video-producer' },

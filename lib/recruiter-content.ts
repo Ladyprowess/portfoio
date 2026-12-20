@@ -19,7 +19,7 @@ export const experience: Role[] = [
   {
     role: 'AI Video Producer', org: 'Frameworld Studios', when: '2026', where: '', portfolio: '/ai-video-producer',
     points: [
-      'Produced and edited two short films and six drama episodes across four AI video projects, including The Akara Seller’s Crown and Bitterness.',
+      'Wrote the scripts and AI prompts, produced the footage and edited two short films and six drama episodes across four projects, including The Akara Seller’s Crown and Bitterness.',
       'Translated briefs into shot prompts, tested model outputs, checked faces, hands and motion for artifacts, and organized approved takes with timing notes for editors.',
       'Cut eight trailers for the films and episodes, pairing selected scenes with music, titles and captions.',
     ],

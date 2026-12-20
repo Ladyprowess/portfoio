@@ -21,7 +21,7 @@ export default function Commercial() {
   return <section id="commercial">
     <small className="eyebrow">Commercial work · Finished videos</small>
     <h2>Presenters & product stories</h2>
-    <p className="intro">I produce square explainers, vertical social videos and short animations. I plan the framing for each format so the subject and product stay visible when captions are added.</p>
+    <p className="intro">I write the scripts and AI prompts for my commercials and explainers. I plan each shot around the product, then edit the voiceover, motion and captions for the screen format.</p>
     <div className="formats" role="group" aria-label="Filter commercial work">
       {categories.map((label,i) => <button key={label} aria-pressed={i === category} onClick={() => change(i)}>{label}</button>)}
     </div>

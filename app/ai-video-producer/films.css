@@ -71,7 +71,8 @@ body:has(.cinema dialog[open]) {overflow:hidden}
 .cinema .viewer {display:grid;grid-template-columns:minmax(0,1fr) 288px;padding:0 20px 22px;column-gap:18px}
 .cinema .viewer>.viewer-bar {grid-column:1/-1;padding:10px 0;font-size:19px}
 .cinema .viewer>.viewer-bar button {font-size:27px;width:44px;height:44px}
-.cinema .screen :is(video,iframe) {display:block;width:100%;aspect-ratio:16/9;max-height:55dvh;background:black;border-radius:12px}
+.cinema .screen video {display:block;width:100%;aspect-ratio:16/9;max-height:55dvh;background:black;border-radius:12px}
+.cinema .screen .viewer-bar button {flex-shrink:0}
 .cinema .screen .viewer-bar {font-weight:600;margin:14px 0}
 .cinema .screen .viewer-bar span,.cinema .queue small,.cinema .credit {display:block;font-size:12px;font-weight:400;color:#b6c9e3;margin-top:4px}
 .cinema .screen .viewer-bar button {background:#2563eb;border-radius:30px;padding:11px 18px;font-size:14px}
