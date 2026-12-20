@@ -22,7 +22,7 @@
 .cinema .actions :first-child:is(button,a) {display:inline-flex;align-items:center;gap:10px;background:#2563eb;color:white;padding:14px 21px;border-radius:40px}
 .cinema .actions :first-child:is(button,a):hover {background:#1d4ed8}
 .cinema .actions span {font-size:12px;border-left:1px solid #ffffff60;padding-left:10px}
-.cinema .actions a:last-child:hover,.cinema .release a:hover,.cinema .watch-links a:hover {text-decoration:underline}
+.cinema .actions a:last-child:hover,.cinema .watch-links a:hover {text-decoration:underline}
 .showcase .feature-caption {position:absolute;right:var(--edge);top:calc(var(--lead-height) - 76px);text-align:right;font-size:15px;font-weight:600;text-shadow:0 1px 5px #000}
 .showcase .feature-caption span,.cinema .eyebrow {display:block;font:600 11px var(--font-jetbrains);letter-spacing:.14em;text-transform:uppercase}
 .showcase .feature-caption span {margin-bottom:6px;color:#e2eaff}
@@ -31,7 +31,7 @@
 .showcase h2 {font-size:24px}
 .showcase .covers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .showcase .covers article {display:flex;flex-direction:column;justify-content:space-between}
-.showcase .covers button {width:100%;display:block;text-align:left;border-radius:14px}
+.showcase .covers article>button {width:100%;display:block;text-align:left;border-radius:14px}
 .showcase .still {display:block;width:100%;position:relative;aspect-ratio:1.85;max-height:clamp(185px,23svh,325px);overflow:hidden;border-radius:15px;background:#1c2c48;box-shadow:0 0 0 1px #ffffff26}
 .showcase .still img {object-fit:cover;transition:transform .35s}
 .showcase .still:after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040a16ad,transparent 53%)}
@@ -41,8 +41,13 @@
 .showcase .covers button:hover img {transform:scale(1.05)}
 .showcase .covers button:hover .play {background:#2563eb}
 .showcase .film-title {display:block;font-size:clamp(16px,1.42vw,21px);line-height:1.3;letter-spacing:-.025em;margin:14px 0 7px}
-.showcase .release {font-size:13px;color:#b7c6dd}
-.showcase .release a,.cinema .watch-links a {color:#98c3ff;font-weight:600}
+.showcase .release {gap:6px;margin-top:6px}
+.showcase .release button,.cinema .versions button {flex:1;padding:10px 3px;border-radius:10px;font-size:13px;font-weight:600;color:#e4efff;border:1px solid #ffffff40}
+.showcase .release button:first-child {background:#193460;border-color:#4269a7}
+.showcase .release button:hover,.cinema .versions button:hover {background:#234678}
+.cinema .versions {display:flex;gap:8px;margin:0 0 12px}
+.cinema .versions button[aria-pressed=true] {background:#2563eb;color:white;border-color:#528dff}
+.cinema .watch-links a {color:#98c3ff;font-weight:600}
 .cinema section {padding-inline:max(var(--edge), (100vw - 1440px)/2);padding-block:clamp(44px,5vw,76px)}
 .cinema section h2 {font-size:clamp(31px,3.2vw,50px);margin:14px 0 20px}
 .cinema .eyebrow,.cinema .profile a:last-child {color:rgb(var(--primary))}
@@ -62,10 +67,10 @@ body:has(.cinema dialog[open]) {overflow:hidden}
 .cinema .viewer {display:grid;grid-template-columns:minmax(0,1fr) 288px;padding:0 20px 22px;column-gap:18px}
 .cinema .viewer>.viewer-bar {grid-column:1/-1;padding:10px 0;font-size:19px}
 .cinema .viewer>.viewer-bar button {font-size:27px;width:44px;height:44px}
-.cinema .screen video {width:100%;aspect-ratio:16/9;max-height:55dvh;background:black;border-radius:12px}
+.cinema .screen :is(video,iframe) {display:block;width:100%;aspect-ratio:16/9;max-height:55dvh;background:black;border-radius:12px}
 .cinema .screen .viewer-bar {font-weight:600;margin:14px 0}
 .cinema .screen .viewer-bar span,.cinema .queue small,.cinema .credit {display:block;font-size:12px;font-weight:400;color:#b6c9e3;margin-top:4px}
-.cinema .screen button {background:#2563eb;border-radius:30px;padding:11px 18px;font-size:14px}
+.cinema .screen .viewer-bar button {background:#2563eb;border-radius:30px;padding:11px 18px;font-size:14px}
 .cinema .watch-links {display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
 .cinema .queue {position:relative;display:flex;flex-direction:column;overflow:auto;max-height:66dvh;gap:4px;padding:4px}
 .cinema .queue button {padding:8px;border-radius:10px;display:flex;align-items:center;text-align:left;gap:10px;font-size:13px;font-weight:600}
@@ -75,7 +80,7 @@ body:has(.cinema dialog[open]) {overflow:hidden}
 @media(max-width:1000px){
   .cinema {--edge:4vw}
   .showcase .covers {gap:15px}
-  .showcase .release {font-size:12px}
+  .showcase .release button {font-size:12px}
   .showcase .lead p {width:43vw}
   .showcase .backdrop img {width:68%!important}
   .cinema .profile {grid-template-columns:1fr 2fr;align-items:start;gap:4vw}
@@ -102,8 +107,8 @@ body:has(.cinema dialog[open]) {overflow:hidden}
   .showcase .play {width:30px;height:30px;bottom:8px;left:8px}
   .showcase .count {font-size:11px;right:8px;bottom:12px}
   .showcase .film-title {font-size:15px;margin:10px 0 4px}
-  .showcase .release span {display:none}
-  .showcase .release a {padding-block:6px}
+  .showcase .release {flex-direction:column}
+  .showcase .release button {width:100%;font-size:13px}
   .cinema .profile {grid-template-columns:1fr;gap:24px}
   .cinema .portrait {aspect-ratio:1.35}
   .cinema .viewer {padding:0 12px 14px}

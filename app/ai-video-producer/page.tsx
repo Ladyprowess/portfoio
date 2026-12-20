@@ -18,7 +18,7 @@ const aiVideos = [
 ]
 
 const title = 'Ngozi Peace Unegbu | AI Video Producer'
-const description = 'Watch selected AI scenes, films, presenter videos and product stories produced by Ngozi Peace Unegbu.'
+const description = 'Compare raw AI-generated clips with finished films and episodes edited by Ngozi Peace Unegbu. Watch her presenter videos and product stories.'
 const images = ['/films/market.jpg']
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: '/ai-video-producer' },
@@ -30,7 +30,7 @@ export default function Page() {
   return <><Nav /><main className="cinema">
     <Cinema />
     <section id="commercial">
-      <small className="eyebrow">Commercial work</small><h2>Presenters & product stories</h2>
+      <small className="eyebrow">Commercial work · Finished videos</small><h2>Presenters & product stories</h2>
       <p className="intro">I produce square explainers, vertical social videos and short animations. I plan the framing for each format so the subject and product stay visible when captions are added.</p>
       <VideoShowcase videos={aiVideos} loops={['/videos/cc-1.mp4', '/videos/cc-2.mp4', '/videos/cc-3.mp4']} />
       <div className="hidden lg:flex gap-4 mt-8">{[1,2,3].map(i =>
