@@ -188,10 +188,6 @@ body::before {
   15%, 45%, 75%, 100% { opacity: 0; }
 }
 
-/* ── Homepage welcome screen ───────────────────── */
-html[data-welcome="skip"] .welcome { display: none; }
-html:not([data-welcome]):has(.welcome) body { overflow: hidden; }
-
 /* A soft dot grid behind the homepage hero. */
 .desk-dots {
   background-image: radial-gradient(rgb(var(--muted) / 0.22) 1px, transparent 1.2px);

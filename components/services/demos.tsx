@@ -224,7 +224,36 @@ function BusinessDemo({ active }: { active: boolean }) {
   </Frame>
 }
 
+function VideoDemo() {
+  return <a href="/ai-video-producer" className="block overflow-hidden rounded-3xl bg-[#091326] text-white">
+    <Image src="/films/market.jpg" alt="Market scene from The Akara Seller’s Crown" width={720} height={405} />
+    <span className="block p-5 font-semibold">Compare raw clips and finished edits →</span>
+  </a>
+}
+
+function PromptDemo() {
+  return <a href="/work#prompts" className="block rounded-3xl bg-[#091326] p-7 text-white md:p-10">
+    <p className="font-head text-xs uppercase tracking-widest text-blue-300">Example brief</p>
+    <p className="mt-3 text-xl">Show a customer trying akara at a market.</p>
+    <p className="mb-3 mt-8 font-head text-xs uppercase tracking-widest text-blue-300">Prompt template</p>
+    <p className="font-head leading-7">[Shot size] of [character] in [setting]. Hold for [duration] as [action]. Keep [continuity details] fixed.</p>
+    <span className="mt-8 block font-semibold">See the scene breakdown →</span>
+  </a>
+}
+
+function AutomationDemo() {
+  return <a href="/work#coding" className="block rounded-3xl bg-[#091326] p-7 text-white md:p-10">
+    <p className="font-head text-xs uppercase tracking-widest text-blue-300">Screen recording workflow</p>
+    <ol className="my-6 divide-y divide-white/20">
+      {['Import a screen recording', 'Track sensitive text with OpenCV', 'Blur private details frame by frame', 'Export clips for review'].map((text, i) =>
+        <li key={text} className="py-3"><span className="mr-4 font-head text-blue-300">0{i+1}</span>{text}</li>)}
+    </ol>
+    <span className="font-semibold">Explore my Python tools →</span>
+  </a>
+}
+
 const demos: Record<ServiceKey, (p: { active: boolean }) => JSX.Element> = {
+  video: VideoDemo, prompts: PromptDemo, automation: AutomationDemo,
   product: MarketingDemo, writing: DocsDemo, web: WebsiteDemo, education: TeachingDemo, business: BusinessDemo,
 }
 

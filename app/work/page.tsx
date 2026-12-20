@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import WorkView from '@/components/work/WorkView'
 
-const description = 'Products, documentation, websites, courses and Python tools built and written by Ngozi Peace Unegbu.'
+const description = 'Explore AI videos, prompt examples, documentation, websites, digital products, training, Python tools and brand case studies by Ngozi Peace Unegbu.'
 
 export const metadata: Metadata = {
   title: 'Work',

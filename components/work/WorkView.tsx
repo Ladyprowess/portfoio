@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import { Reveal } from '@/components/home/Motion'
 import { KivoraMock } from '@/components/home/Ventures'
 import { products, python } from '@/lib/builds-content'
-import { learning, websites, writing } from '@/lib/work-content'
+import { caseStudies, learning, websites, writing } from '@/lib/work-content'
 import WorkNav from './WorkNav'
 import WebsiteMarquee from './WebsiteMarquee'
 import TypingTerminal from './TypingTerminal'
@@ -26,9 +26,11 @@ const sections = [
   { id: 'products', label: 'Products' },
   { id: 'writing', label: 'Technical writing' },
   { id: 'websites', label: 'Websites' },
-  { id: 'videos', label: 'Videos' },
+  { id: 'videos', label: 'AI video' },
+  { id: 'prompts', label: 'Prompt engineering' },
   { id: 'teaching', label: 'Teaching' },
-  { id: 'coding', label: 'Coding' },
+  { id: 'coding', label: 'Python' },
+  { id: 'marketing', label: 'Marketing' },
 ]
 
 export default function WorkView() {
@@ -41,8 +43,9 @@ export default function WorkView() {
       <div className={`${wrap} relative grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16`}>
         <div>
           <p className="font-head text-[11px] uppercase tracking-[.18em] text-primary">Work</p>
-          <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-.045em]">Things I’ve built <span className="text-primary">and written.</span></h1>
-          <p className="mt-5 max-w-md text-[15px] leading-7 text-muted md:text-base">Real products, published writing and live websites. Every one is linked, so you can open it and see for yourself.</p>
+          <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-.045em]">Explore <span className="text-primary">my work.</span></h1>
+          <p className="mt-5 max-w-md text-[15px] leading-7 text-muted md:text-base">Watch a film, follow a prompt from brief to shot, or explore the products, websites and documentation I’ve built for teams and customers.</p>
+          <a className="mt-5 inline-block font-semibold text-primary hover:underline" href="/services">Explore my services →</a>
         </div>
 
         {/* Three real screenshots, fanned like cards; they spread apart on hover. */}
@@ -50,7 +53,7 @@ export default function WorkView() {
           {[
             { src: '/projects/chidexun.jpg', cls: 'left-0 top-10 -rotate-[8deg] group-hover:-translate-x-6 group-hover:-rotate-[11deg]' },
             { src: '/service-proof/prowess-digital-solutions.png', cls: 'right-0 top-4 rotate-[7deg] group-hover:translate-x-6 group-hover:rotate-[10deg]' },
-            { src: '/projects/velantrii.jpg', cls: 'left-1/2 top-16 -translate-x-1/2 group-hover:-translate-y-3' },
+            { src: '/films/market.jpg', cls: 'left-1/2 top-16 -translate-x-1/2 group-hover:-translate-y-3' },
           ].map(c => <div key={c.src} className={`absolute w-[72%] overflow-hidden rounded-2xl border border-ink-border bg-surface shadow-[0_30px_70px_-30px_rgba(17,24,39,.45)] transition duration-500 ${c.cls}`}>
             <div className="flex gap-1 border-b border-ink-border px-3 py-2"><span className="h-1.5 w-1.5 rounded-full bg-[#F87171]" /><span className="h-1.5 w-1.5 rounded-full bg-[#FBBF24]" /><span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" /></div>
             <div className="relative aspect-[16/10]"><Image src={c.src} alt="" fill sizes="380px" className="object-cover object-top" /></div>
@@ -125,6 +128,23 @@ export default function WorkView() {
       </a>
     </Section>
 
+    <Section id="prompts" label="AI prompt engineering" title="Directing a market scene">
+      <div className="grid items-center gap-8 md:grid-cols-2">
+        <figure>
+          <Image src="/films/market.jpg" width={720} height={405} className="rounded-2xl" alt="An akara seller and her customer at a market" />
+          <figcaption className="mt-3 text-sm text-muted">The Akara Seller’s Crown</figcaption>
+        </figure>
+        <div className="space-y-4 leading-7">
+          <h3 className="font-display text-xl font-bold">Example brief</h3>
+          <p>Show a customer trying akara at a market.</p>
+          <h3 className="font-display text-xl font-bold">Illustrative video prompt</h3>
+          <blockquote className="border-l-2 border-primary pl-4 text-muted">Frame both characters at eye level in a busy outdoor market. Keep the seller in a yellow headwrap on the left. On the right, a man in a red cap raises a piece of akara and pauses. Hold the camera steady for five seconds in warm daylight.</blockquote>
+          <p>I check the hand movement, eyelines and wardrobe against the reference frame. If the gesture feels rushed, I change the timing and compare the next take.</p>
+          <a href="/services#prompts" className="inline-block font-semibold text-primary hover:underline">Explore prompt engineering services →</a>
+        </div>
+      </div>
+    </Section>
+
     {/* ── Teaching ─────────────────────────────────────── */}
     <Section id="teaching" label="Teaching" title="Courses and resources">
       <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:block sm:overflow-visible sm:border-t sm:border-ink-border sm:px-0 sm:pb-0">
@@ -153,6 +173,10 @@ export default function WorkView() {
       </p>
     </Section>
 
+    <Section id="marketing" label="Product marketing" title="Brand case studies" tint>
+      <Grid>{caseStudies.map(c => <Card key={c.name} href={c.href} image={c.image} title={c.name} text={c.desc} />)}</Grid>
+    </Section>
+
     {/* ── Next step ────────────────────────────────────── */}
     {/* A light list (no boxes), the same style as the homepage's "Where would you like to start?". */}
     <section className={`${wrap} pb-24`}>
@@ -174,7 +198,7 @@ export default function WorkView() {
 }
 
 function Section({ id, label, title, tint = false, children }: { id: string; label: string; title: string; tint?: boolean; children: ReactNode }) {
-  return <section id={id} className={`scroll-mt-20 ${tint ? 'border-y border-ink-border bg-surface-2/50' : ''}`}>
+  return <section id={id} className={`scroll-mt-36 ${tint ? 'border-y border-ink-border bg-surface-2/50' : ''}`}>
     <div className={`${wrap} py-16 md:py-24`}>
       <p className="font-head text-[11px] uppercase tracking-[.16em] text-primary">{label}</p>
       <h2 className="mb-10 mt-3 max-w-2xl font-display text-3xl font-semibold tracking-[-.035em] md:text-[2.4rem] md:leading-[1.1]">{title}</h2>

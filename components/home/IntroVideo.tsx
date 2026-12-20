@@ -4,17 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import posthog from 'posthog-js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-// Ngozi's video introduction, in a popup. Homepage only: it opens on every
-// load or reload of the homepage, after the welcome screen closes. The
-// "Watch my intro" button in the hero reopens it any time
-// (by dispatching OPEN_INTRO_EVENT).
-//
-// Browsers only autoplay muted video, so it starts muted; the captions are
-// burned into the video, and "Tap for sound" turns the audio on.
-
 export const OPEN_INTRO_EVENT = 'lp:open-intro'
-// Module state resets on every full page load, so a reload shows it again.
-let shownThisLoad = false
 const DURATION = '57 sec'
 
 export function openIntro() {
@@ -31,18 +21,15 @@ export default function IntroVideo() {
   const video = useRef<HTMLVideoElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
   const opener = useRef<Element | null>(null)
-  const how = useRef<'auto' | 'button'>('auto')
 
-  const show = useCallback((by: 'auto' | 'button') => {
-    how.current = by
+  const show = useCallback(() => {
     opener.current = document.activeElement
     setSrc(window.matchMedia('(max-width: 767px)').matches ? '/intro/intro-720.mp4' : '/intro/intro-1080.mp4')
     setEnded(false); setBlocked(false)
     // Opened by a click, the visitor chose to watch: start with sound.
-    setMuted(by === 'auto')
+    setMuted(false)
     setOpen(true)
-    if (by === 'auto') shownThisLoad = true
-    posthog.capture('intro_video_opened', { trigger: by })
+    posthog.capture('intro_video_opened', { trigger: 'button' })
   }, [])
 
   const close = useCallback(() => {
@@ -53,18 +40,9 @@ export default function IntroVideo() {
     window.setTimeout(() => (opener.current as HTMLElement | null)?.focus?.(), 0)
   }, [ended])
 
-  // Open automatically on each page load, after the welcome screen (homepage only) is out of the way.
   useEffect(() => {
-    let timer = 0
-    const html = document.documentElement
-    const ready = () => html.dataset.welcome === 'done' || html.dataset.welcome === 'skip' || !document.querySelector('.welcome')
-    const go = () => { if (!shownThisLoad) timer = window.setTimeout(() => { if (!shownThisLoad) show('auto') }, 700) }
-    const observer = new MutationObserver(() => { if (ready()) { observer.disconnect(); go() } })
-    if (ready()) go(); else observer.observe(html, { attributes: true, attributeFilter: ['data-welcome'] })
-
-    const onOpen = () => show('button')
-    window.addEventListener(OPEN_INTRO_EVENT, onOpen)
-    return () => { observer.disconnect(); window.clearTimeout(timer); window.removeEventListener(OPEN_INTRO_EVENT, onOpen) }
+    window.addEventListener(OPEN_INTRO_EVENT, show)
+    return () => window.removeEventListener(OPEN_INTRO_EVENT, show)
   }, [show])
 
   // While open: start playback, lock page scroll, Escape closes, keep focus inside.
@@ -151,7 +129,7 @@ export default function IntroVideo() {
         </div>
 
         <div className="mt-3 flex justify-end">
-          <button type="button" onClick={close} className="text-sm text-white/60 transition hover:text-white">Skip to the website →</button>
+          <button type="button" onClick={close} className="text-sm text-white/60 transition hover:text-white">Back to the portfolio</button>
         </div>
       </motion.div>
     </motion.div>}

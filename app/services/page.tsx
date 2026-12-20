@@ -1,6 +1,12 @@
 import ServicesPage from '@/components/services/ServicesPage'
 
-export const metadata = { title: 'Services', description: 'Product marketing, technical writing, website design, Web3 and AI training, and business building by Ngozi Peace Unegbu (Lady Prowess), shown live.', alternates: { canonical: '/services' }, openGraph: { title: 'Services | Lady Prowess', description: 'What Ngozi Peace Unegbu can do for your brand: product marketing, technical writing, websites, training and business building.', url: '/services', images: ['/opengraph-image'] } }
+const description = 'Work with Ngozi Peace Unegbu on AI video production, prompt engineering, technical writing, websites, digital products, automation, training and marketing.'
+
+export const metadata = {
+  title: 'Services', description,
+  alternates: { canonical: '/services' },
+  openGraph: { title: 'Services | Lady Prowess', description, url: '/services', images: ['/opengraph-image'] },
+}
 
 export default function Page() {
   return <ServicesPage />

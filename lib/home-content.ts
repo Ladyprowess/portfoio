@@ -68,6 +68,9 @@ export const editorTabs: { key: EditorKey; short: string }[] = [
 
 /** "What brings you here?" - each answer points the page at one craft. */
 export const intents: { key: string; label: string; facet: EditorKey | null; reply: string }[] = [
+  { key: 'video', label: 'I need an AI video for my project', facet: null, reply: 'Tell me about your audience and the shots you need.' },
+  { key: 'prompts', label: 'I need help developing reusable AI prompts', facet: null, reply: 'What do you want the model to produce?' },
+  { key: 'automation', label: 'I want to automate a repetitive task with Python', facet: null, reply: 'Walk me through the steps you repeat.' },
   { key: 'explain', label: 'My product is hard to explain', facet: 'product', reply: 'Then we start with the words your users need to hear.' },
   { key: 'docs', label: 'I need docs developers can follow', facet: 'writing', reply: 'Good docs are a feature. I have written them for zkSync and TxFusion.' },
   { key: 'support', label: 'My customers keep asking the same questions', facet: 'support', reply: 'I cut repeat support issues by 45%. Let’s answer it once, properly.' },

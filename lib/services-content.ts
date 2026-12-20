@@ -2,7 +2,9 @@
 // their problem, in their words, then shows the fix being made live.
 import { caseStudies, learning, lwCommercePages, websites, writing } from './work-content'
 
-export type ServiceKey = 'product' | 'writing' | 'web' | 'education' | 'business'
+import type { specialties } from './specialties'
+
+export type ServiceKey = (typeof specialties)[number]['key']
 
 export type Proof = { label: string; href: string }
 
@@ -18,6 +20,30 @@ export const services: {
   proofTitle: string
   proof: Proof[]
 }[] = [
+  {
+    key: 'video', intent: 'video', name: 'AI video production',
+    problem: 'I need footage that matches my brief.',
+    title: 'From a written brief to a finished video.',
+    body: 'I write scripts and prompts, generate each shot and check continuity across takes. I can hand off organised raw clips to your editor or cut the final video myself.',
+    includes: ['Scripts and storyboards', 'AI footage and visual review', 'Product demos and ads', 'Editing and sound design'],
+    proofTitle: 'Video samples', proof: [{ label: 'Raw clips and finished edits', href: '/ai-video-producer' }],
+  },
+  {
+    key: 'prompts', intent: 'prompts', name: 'AI prompt engineering',
+    problem: 'The same prompt gives us inconsistent results.',
+    title: 'Give your team a prompt they can reuse.',
+    body: 'I break the brief into fixed instructions and details your team can change. I test variations, compare outputs and document which settings to keep.',
+    includes: ['Prompt templates', 'Model selection', 'Output checks', 'Usage notes and examples'],
+    proofTitle: 'Prompt example', proof: [{ label: 'From brief to scene', href: '/work#prompts' }],
+  },
+  {
+    key: 'automation', intent: 'automation', name: 'Python automation',
+    problem: 'We repeat the same manual checks on every file.',
+    title: 'Automate repetitive production tasks.',
+    body: 'I build Python tools to process recordings, render videos and check colour contrast. I test each tool against real files and document how to run it.',
+    includes: ['Workflow review', 'Python scripts', 'File processing', 'Testing and instructions'],
+    proofTitle: 'Automation examples', proof: [{ label: 'Python projects', href: '/work#coding' }],
+  },
   {
     key: 'education',
     intent: 'learn',
