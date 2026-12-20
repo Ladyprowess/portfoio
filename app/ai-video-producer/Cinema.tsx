@@ -16,10 +16,10 @@ const scenes = [
 ]
 
 const projects = [
-  { first: 1, cover: 1, count: '2 scenes' },
-  { first: 4, cover: 4, count: '5 episodes' },
-  { first: 2, cover: 2, count: '15 sec' },
-  { first: 3, cover: 3, count: '8 sec · Silent' },
+  { first: 1, type: 'Kingdom drama', count: '2 scenes', story: 'A prince meets an akara seller just as the palace is choosing his bride.', craft: 'I directed the market exchange with character references and cut between the couple’s reactions.' },
+  { first: 4, type: 'Drama series', count: '5 episodes', story: 'A courtroom hearing opens a story of love, sacrifice and resentment.', craft: 'I adapted the story for episodic video, matched characters across locations and edited the flashbacks.' },
+  { first: 2, type: 'Short film', count: '15 sec', story: 'A Lagos couple brings a question of trust into a marriage counsellor’s office.', craft: 'I staged the three-person conversation and cut between dialogue and reaction shots.' },
+  { first: 3, type: 'Short film', count: '8 sec · Silent', story: 'A young man takes money from his employer’s handbag without knowing who it was meant for.', craft: 'I generated the domestic scenes and used sound and pacing to hold back the reveal.' },
 ]
 
 function Play() {
@@ -31,6 +31,7 @@ function Release({ id, label, start }: { id: string, label: string, start?: numb
 }
 
 export default function Cinema() {
+  const showreel = useRef<HTMLDialogElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const [finished, setFinished] = useState(false)
@@ -44,8 +45,12 @@ export default function Cinema() {
     }
   }, [selected])
 
-  function play(index: number, showEdit = false) {
+  function pauseVideos() {
     document.querySelectorAll<HTMLVideoElement>('.cinema video').forEach(video => video.pause())
+  }
+
+  function play(index: number, showEdit = false) {
+    pauseVideos()
     setFinished(showEdit)
     setSelected(index)
     dialog.current?.showModal()
@@ -58,30 +63,40 @@ export default function Cinema() {
       <div className="lead">
         <div className="byline">
           <Image src="/personal photo/headshot4.png" width={44} height={44} alt="" />
-          <div>Ngozi Peace Unegbu<span>Lady Prowess</span></div>
+          <div>Ngozi Peace Unegbu<span>Lady Prowess · AI Video Producer</span></div>
         </div>
-        <h1>AI Video <em>Producer</em></h1>
-        <p>I generate AI footage for ads, short films and series. I direct the action and camera movement, then edit the shots into stories with dialogue, music and sound design.</p>
+        <h1>I turn ideas into <em>cinematic AI videos.</em></h1>
+        <p>I write, direct and edit commercials, product explainers, short films and series. I also deliver raw AI footage for creative teams.</p>
         <div className="actions">
-          <button onClick={() => play(0)}><Play />Play raw clip <span>0:15</span></button>
-          <a href="#commercial">Commercial work ↓</a>
+          <button onClick={() => {
+            pauseVideos()
+            showreel.current?.showModal()
+            void showreel.current?.querySelector('video')?.play().catch(() => {})
+          }}><Play />Watch my showreel <span>0:48</span></button>
+          <a href="#projects">Explore projects ↓</a>
         </div>
       </div>
       <button className="feature-caption" onClick={() => play(0)} aria-label="Play the market scene from The Akara Seller’s Crown">
         <span>Featured scene</span>The Akara Seller’s Crown
       </button>
       <div className="collection">
-        <h2 className="collection-heading">Selected films</h2>
-        <div className="covers">{projects.map(({ first, cover, count }) => {
+        <div id="projects" className="collection-heading"><h2>AI films & series</h2><a href="#commercial">Commercial work ↓</a></div>
+        <div className="covers">{projects.map(({ first, type, count, story, craft }) => {
           const scene = scenes[first]
           return <article key={scene.film}>
             <button onClick={() => play(first)} aria-label={'Play raw footage from ' + scene.film}>
               <span className="still">
-                <Image fill src={'/films/' + scenes[cover].id + '.jpg'} sizes="(max-width: 760px) 45vw, 23vw" alt="" />
+                <Image fill src={'/films/' + scene.id + '.jpg'} sizes="(max-width: 760px) 45vw, 23vw" alt="" />
                 <span className="play"><Play /></span><span className="count">{count}</span>
               </span>
               <span className="film-title">{scene.film}</span>
             </button>
+            <div className="details">
+              <p>{story}</p>
+              <details><summary>My role · {type}</summary><p>{craft}</p>
+                <Release id={scene.release} label={scene.film === 'Bitterness' ? 'Full episode 1' : 'Full film'} />
+              </details>
+            </div>
             <div className="release">
               <button onClick={() => play(first)} aria-label={'Watch raw AI clip from ' + scene.film}>Raw AI clip</button>
               <button onClick={() => play(first, true)} aria-label={'Watch finished edit of ' + scene.film}>Finished edit</button>
@@ -90,6 +105,14 @@ export default function Cinema() {
         })}</div>
       </div>
     </header>
+    <dialog ref={showreel} className="reel" aria-label="AI video showreel"
+      onClose={() => { const v = showreel.current?.querySelector('video'); if (v) { v.pause(); v.currentTime = 0 } }}
+      onClick={e => { if (e.target === showreel.current) showreel.current.close() }}>
+      <div className="viewer-bar"><strong>Ngozi Peace Unegbu · Showreel</strong><button aria-label="Close showreel" onClick={() => showreel.current?.close()}>×</button></div>
+      <video controls controlsList="nodownload" playsInline disablePictureInPicture preload="none" src="/films/showreel.mp4">
+        <track kind="captions" src="/films/showreel.vtt" srcLang="en" label="English" />
+      </video>
+    </dialog>
     <dialog ref={dialog} aria-label="Film scene player" onClose={() => setSelected(null)}
       onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       {active && selected !== null && <div className="viewer">
@@ -103,7 +126,7 @@ export default function Cinema() {
           </div>
           {finished ? (
             <iframe key={active.release} title={'Finished edit of ' + active.film + (active.film === 'Bitterness' ? ' · ' + active.name : '')}
-              src={'https://www.youtube-nocookie.com/embed/' + active.release + '?autoplay=1&playsinline=1&rel=0&start=' + active.start}
+              src={'https://www.youtube-nocookie.com/embed/' + active.release + '?autoplay=1&playsinline=1&rel=0' + (active.id === 'market' ? '' : '&start=' + active.start)}
               referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
           ) : (
             <video key={active.id} aria-label={active.film + ' · ' + active.name} controlsList="nodownload" disablePictureInPicture controls playsInline autoPlay
@@ -111,8 +134,8 @@ export default function Cinema() {
           )}
           <div className="viewer-bar">
             <div aria-live="polite">
-              {finished ? active.name + ' · ' + Math.floor(active.start / 60) + ':' + String(active.start % 60).padStart(2, '0') : active.name + ' · ' + active.duration + (active.silent ? ' · Silent' : '')}
-              <span>{finished ? 'Scene in the finished edit' : 'AI generation before editing'}</span>
+              {finished ? (active.id === 'market' ? active.film : active.name + ' · ' + Math.floor(active.start / 60) + ':' + String(active.start % 60).padStart(2, '0')) : active.name + ' · ' + active.duration + (active.silent ? ' · Silent' : '')}
+              <span>{finished ? (active.id === 'market' ? 'Full film · Market scene at 2:14' : 'Scene in the finished edit') : 'AI generation before editing'}</span>
             </div>
             <button onClick={() => { setFinished(false); setSelected((selected + 1) % scenes.length) }}>Next clip →</button>
           </div>

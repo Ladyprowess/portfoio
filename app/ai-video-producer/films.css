@@ -15,7 +15,7 @@
 .showcase .byline {display:flex;align-items:center;gap:13px;font-size:16px;letter-spacing:-.015em}
 .showcase .byline img {border-radius:50%;object-fit:cover;object-position:center 18%;height:44px;border:1px solid #ffffff66}
 .showcase .byline span {display:block;color:#b7c9e2;font:500 12px var(--font-inter);margin-top:4px}
-.showcase h1 {font-size:clamp(60px,6.35vw,98px);margin:24px 0 16px;line-height:.99;letter-spacing:-.06em}
+.showcase h1 {font-size:clamp(42px,4.05vw,86px);margin:24px 0 16px;line-height:1.06;letter-spacing:-.055em}
 .showcase h1 em {display:block;color:#83b5ff;font-style:normal}
 .showcase .lead p {font-size:clamp(15px,1.22vw,18px);color:#e1e8f4;line-height:1.65;width:min(38vw,490px);text-wrap:pretty}
 .cinema .actions {display:flex;align-items:center;gap:22px;margin-top:25px;font-size:14px;font-weight:600}
@@ -27,10 +27,14 @@
 .showcase .feature-caption span,.cinema .eyebrow {display:block;font:600 11px var(--font-jetbrains);letter-spacing:.14em;text-transform:uppercase}
 .showcase .feature-caption span {margin-bottom:6px;color:#e2eaff}
 .showcase .release,.cinema .viewer-bar {display:flex;align-items:center;justify-content:space-between;gap:8px}
-.showcase .collection-heading {margin:6px 0 20px}
+.showcase .collection-heading {position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;scroll-margin-top:100px;margin:6px 0 20px}
+.showcase .collection-heading a {color:#98c3ff;font-size:14px;font-weight:600}
 .showcase h2 {font-size:24px}
 .showcase .covers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.showcase .covers article {display:flex;flex-direction:column;justify-content:space-between}
+.showcase .covers article {display:flex;flex-direction:column}
+.showcase .details {flex:1;font-size:14px;color:#c5d3e7;line-height:1.55;margin:2px 0 12px}
+.showcase summary {font-weight:600;color:#a5cbff;cursor:pointer;margin:9px 0;font-size:13px}
+.showcase details a {display:inline-block;margin:8px 0;color:#a5cbff}
 .showcase .covers article>button {width:100%;display:block;text-align:left;border-radius:14px}
 .showcase .still {display:block;width:100%;position:relative;aspect-ratio:1.85;max-height:clamp(185px,23svh,325px);overflow:hidden;border-radius:15px;background:#1c2c48;box-shadow:0 0 0 1px #ffffff26}
 .showcase .still img {object-fit:cover;transition:transform .35s}
@@ -60,7 +64,7 @@
 .cinema dl {margin-top:24px}
 .cinema dl div {display:grid;grid-template-columns:145px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgb(var(--border))}
 .cinema dt {font-weight:700;letter-spacing:-.02em}
-.cinema .rights {text-align:center;font-size:13px;color:rgb(var(--muted));margin-top:50px}
+.cinema .rights {text-align:center;font-size:13px;color:rgb(var(--muted));padding:22px}
 body:has(.cinema dialog[open]) {overflow:hidden}
 .cinema dialog {background:var(--night);color:white;width:min(95vw,1130px);max-height:92dvh;margin:auto;border-radius:20px;overscroll-behavior:contain}
 .cinema dialog::backdrop {background:#020612dc}
@@ -95,8 +99,8 @@ body:has(.cinema dialog[open]) {overflow:hidden}
   .showcase .backdrop:after {background:linear-gradient(0deg,var(--night) 1%,rgba(9,19,38,.84) 13%,transparent 55%)}
   .showcase .lead {padding:46vw 0 30px;min-height:0}
   .showcase .feature-caption {display:none}
-  .showcase h1 {font-size:clamp(34px,9.5vw,60px);margin:18px 0 12px}
-  .showcase h1 em {display:inline}
+  .showcase h1 {font-size:clamp(30px,9.6vw,56px);margin:18px 0 12px}
+  .showcase h1 em {display:block}
   .showcase .lead p {width:100%;max-width:52ch;font-size:15px}
   .cinema .actions {font-size:13px;gap:16px;margin-top:18px;flex-wrap:wrap}
   .cinema .actions :first-child:is(button,a) {padding:13px 16px;gap:7px}
@@ -116,3 +120,38 @@ body:has(.cinema dialog[open]) {overflow:hidden}
   .cinema .screen .viewer-bar {font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.showcase .still img {transition:none}}
+.cinema .reel {max-width:1000px}
+.cinema .reel .viewer-bar {padding:10px 18px}
+.cinema .reel button {height:44px;width:44px;font-size:26px}
+.cinema .reel video {width:100%;max-height:76dvh;aspect-ratio:16/9;background:black}
+.cinema .formats {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.cinema .formats button {padding:10px 17px;border-radius:26px;font-weight:600;font-size:14px;border:1px solid rgb(var(--border))}
+.cinema .formats button:hover {border-color:rgb(var(--primary))}
+.cinema .formats [aria-pressed=true] {background:rgb(var(--primary));color:rgb(var(--on-primary))}
+.cinema .workflow {counter-reset:phase;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:40px 0 80px}
+.cinema .workflow li {counter-increment:phase;border-top:2px solid rgb(var(--primary)/.35);padding-top:20px}
+.cinema .workflow li:before {content:counter(phase,decimal-leading-zero);font:600 13px var(--font-jetbrains);color:rgb(var(--primary))}
+.cinema .workflow h3 {margin:12px 0 8px;font:700 20px var(--font-jakarta);letter-spacing:-.035em}
+.cinema .workflow p {line-height:1.7;color:rgb(var(--parchment)/.76)}
+.cinema #hire {background:linear-gradient(115deg,#091326 36%,#123781);color:white;padding-block:64px}
+.cinema #hire small {color:#98c3ff}
+.cinema #hire p {max-width:62ch;font-size:17px;line-height:1.7;color:#d2e4ff}
+.cinema #hire a {display:inline-block;border-radius:32px;background:#2563eb;color:white;padding:15px 22px;font-weight:600;margin-top:24px}
+.cinema #hire a:hover {background:#1d4ed8}
+@media(max-width:1100px) {
+  .cinema .workflow {grid-template-columns:1fr 1fr}
+  .showcase .covers {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .showcase .details {font-size:13px}
+  .showcase h1 {font-size:4.1vw}
+}
+@media(max-width:760px){
+  .showcase h1 {font-size:9.4vw}
+  .showcase .collection-heading a,.showcase summary {font-size:12px}
+  .showcase .lead .actions {gap:12px}
+  .showcase .lead .actions button {padding-inline:13px}
+  .cinema .formats button {font-size:12px;padding:10px 12px}
+  .cinema .workflow {grid-template-columns:1fr;margin:28px 0 46px;gap:18px}
+  .cinema .workflow li {padding-top:14px}
+  .cinema .workflow h3 {display:inline;margin-left:14px;font-size:18px}
+  .cinema .workflow p {margin-top:8px}
+}

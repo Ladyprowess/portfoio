@@ -16,6 +16,10 @@ export default function VideoShowcase({ videos, loops = [] }: { videos: Video[];
   const v = videos[active]
 
   const pick = (i: number) => {
+    if (i === active) {
+      void player.current?.querySelector("video")?.play().catch(() => {})
+      return
+    }
     setActive(i); setAutoplay(true)
     // On phones the player is above the list: bring it into view.
     if (window.matchMedia('(max-width: 1023px)').matches) player.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
