@@ -117,10 +117,10 @@ export default function WorkView() {
 
     {/* ── Videos ───────────────────────────────────────── */}
     <Section id="videos" label="Videos" title="Videos made with AI" tint>
-      <a href="/ai-video-producer" className="group grid gap-6 rounded-3xl bg-black p-5 text-white sm:grid-cols-2 sm:items-center">
+      <a href="/ai-video-producer" className="group grid gap-6 rounded-3xl bg-panel p-5 text-on-panel sm:grid-cols-2 sm:items-center">
         <Image src="/films/market.jpg" width={720} height={405} className="rounded-xl" alt="Market scene from The Akara Seller’s Crown" />
         <div><h3 className="font-display text-2xl font-semibold">AI Video Producer</h3>
-          <p className="my-4 text-white/80">See my raw AI clips, product explainers, presenter videos and production notes in one collection.</p>
+          <p className="my-4 text-white/80">Explore my AI workflow, raw clips, finished films, product explainers and presenter videos.</p>
           <span className="font-semibold group-hover:underline">Explore the video portfolio →</span></div>
       </a>
     </Section>

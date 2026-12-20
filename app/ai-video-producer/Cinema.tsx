@@ -4,10 +4,10 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 
 const films = [
-  { id: 'akara', title: 'The Akara Seller’s Crown', label: 'Kingdom drama · Episode 1', times: ['0:15'], story: 'A prince has until the New Yam Festival to choose a wife. Then he meets Nkem at her akara stand.' },
-  { id: 'bitterness', title: 'Bitterness', label: 'Drama series · 5 episodes', times: ['0:15','0:08','0:25','0:04','0:10'], story: 'Years of sacrifice turn into resentment as a relationship unravels. Adapted from the screenplay of Acrimony.' },
-  { id: 'husband', title: 'Another Woman’s Husband', label: 'Short film · Lagos', times: ['0:15'], story: 'A marriage counsellor hears two sides of a broken relationship. A choice made for short-term comfort has lasting consequences.' },
-  { id: 'envelope', title: 'The Envelope', label: 'Short film · Family drama', times: ['0:08'], story: 'Tired of being mocked about his phone, a young man takes ₦50,000 from his employer’s handbag. He has no idea who the money is for.' },
+  { id: 'akara', youtube: ['Szwe8tY-DiU'], trailer: 'ghOOpyK3P1o', title: 'The Akara Seller’s Crown', label: 'Kingdom drama · Episode 1', times: ['0:15'], story: 'A prince has until the New Yam Festival to choose a wife. Then he meets Nkem at her akara stand.' },
+  { id: 'bitterness', youtube: ['BcO3DB9NvSQ', 'pKErBQvVSpc', 'iite9kOm5R4', 'ENYYD48E5eo', 'PKVPgX6k-EE'], trailer: '', title: 'Bitterness', label: 'Drama series · 5 episodes', times: ['0:15','0:08','0:25','0:04','0:10'], story: 'Years of sacrifice turn into resentment as a relationship unravels. Adapted from the screenplay of Acrimony.' },
+  { id: 'husband', youtube: ['wG2WRZ3iuA8'], trailer: 'YIM7bEoEa74', title: 'Another Woman’s Husband', label: 'Short film · Lagos', times: ['0:15'], story: 'A marriage counsellor hears two sides of a broken relationship. A choice made for short-term comfort has lasting consequences.' },
+  { id: 'envelope', youtube: ['YnALDLuEY3A'], trailer: '', title: 'The Envelope', label: 'Short film · Family drama', times: ['0:08'], story: 'Tired of being mocked about his phone, a young man takes ₦50,000 from his employer’s handbag. He has no idea who the money is for.' },
 ]
 
 export default function Cinema() {
@@ -19,15 +19,18 @@ export default function Cinema() {
     dialog.current?.showModal()
   }
   return <>
-    <header>
-      <Image priority fill sizes="(max-width: 760px) 100vw, 64vw" src="/films/market.jpg" alt="Nkem serving akara to Prince Obinna at the market" />
+    <header className="desk-dots">
+      <figure>
+      <Image priority fill sizes="(max-width: 760px) 100vw, 48vw" src="/films/market.jpg" alt="Nkem serving akara to Prince Obinna at the market" />
+      <figcaption>The Akara Seller’s Crown · Episode 1</figcaption></figure>
       <div><small>Ngozi Peace Unegbu</small>
         <h1>AI Video<br/><em>Producer</em></h1>
         <p>I turn written briefs into AI video clips for ads and films. I test prompts, check each take and deliver organized footage to editors.</p>
         <button className="watch" onClick={() => play('market', films[0].title)}>▶ &nbsp; Watch raw clip &nbsp; · &nbsp; 0:15</button>
       </div>
-      <span>The Akara Seller’s Crown &nbsp; / &nbsp; Ep. 01</span>
+
     </header>
+    <nav aria-label="AI video portfolio"><a href="#sample">Brief & handoff</a><a href="#films">Raw clips & films</a><a href="#commercial">Commercial work</a><a href="#process">AI skills</a></nav>
     <section id="sample">
       <small>Production sample / Market scene</small>
       <h2>From brief to handoff</h2>
@@ -52,7 +55,10 @@ export default function Cinema() {
           </button>
           <small>{f.label}</small><h3>{f.title}</h3><p>{f.story}</p>
           {series && <div className="episodes">{f.times.map((_, i) => <button key={i} aria-pressed={episode === i} onClick={() => setEpisode(i)}>Ep {i+1}</button>)}</div>}
-          <div className="choices"><button onClick={() => play(id,title)}>▶ &nbsp; Raw clip{f.id === 'envelope' && ' (silent)'}</button></div>
+          <div className="choices"><button onClick={() => play(id,title)}>▶ &nbsp; Raw clip{f.id === 'envelope' && ' (silent)'}</button>
+            <a href={'https://www.youtube.com/watch?v=' + f.youtube[n]} target="_blank" rel="noopener noreferrer">{series ? 'Episode ' + (n + 1) : 'Full film'} on YouTube ↗</a>
+            {f.trailer && <a href={'https://www.youtube.com/watch?v=' + f.trailer} target="_blank" rel="noopener noreferrer">Trailer ↗</a>}
+          </div>
         </article>
       })}</div>
     </section>
