@@ -1,5 +1,6 @@
 'use client'
 
+import HolidayMarquee from '@/components/HolidayMarquee'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -62,7 +63,8 @@ export default function DocsView() {
   return (
     <ShellProvider go={go} pages={pages}><main className="min-h-screen bg-bg pb-20 text-parchment">
       {/* One header for the docs: like a real documentation site, it replaces the portfolio menu. */}
-      <header className="sticky top-0 z-50 border-b border-ink-border bg-surface/95 backdrop-blur">
+      <HolidayMarquee />
+      <header className="sticky top-[var(--holiday-height,0px)] z-50 border-b border-ink-border bg-surface/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <a href="/" aria-label="Lady Prowess home" className="hidden shrink-0 sm:block"><Image src="/Logo-blue.png" alt="Lady Prowess" width={130} height={34} className="site-logo h-7 w-auto" /></a>
           <span aria-hidden="true" className="hidden h-6 w-px bg-ink-border sm:block" />
@@ -79,7 +81,7 @@ export default function DocsView() {
 
       <div className={`mx-auto grid max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:px-8 ${page.wide ? '' : 'xl:grid-cols-[250px_minmax(0,1fr)_210px]'}`}>
         <aside className="hidden lg:block">
-          <div className="sticky top-[5.5rem] max-h-[calc(100vh-7rem)] overflow-y-auto py-8 pr-2">
+          <div className="sticky top-[calc(5.5rem+var(--holiday-height,0px))] max-h-[calc(100vh-7rem-var(--holiday-height,0px))] overflow-y-auto py-8 pr-2">
             <Sidebar active={page.id} go={go} />
           </div>
         </aside>
@@ -101,7 +103,7 @@ export default function DocsView() {
         </article>
 
         <aside className={page.wide ? 'hidden' : 'hidden xl:block'}>
-          <div className="sticky top-[5.5rem] py-8"><Toc key={page.id} page={page} /></div>
+          <div className="sticky top-[calc(5.5rem+var(--holiday-height,0px))] py-8"><Toc key={page.id} page={page} /></div>
         </aside>
       </div>
 

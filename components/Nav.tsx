@@ -25,11 +25,12 @@ export default function Nav() {
 
   return (
     <>
+      <HolidayMarquee />
       <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 sm:px-8 md:px-20 py-5 bg-bg/[0.92] backdrop-blur-2xl border-b border-ink-border"
+        className="fixed top-[var(--holiday-height,0px)] left-0 right-0 z-50 flex items-center justify-between px-6 sm:px-8 md:px-20 py-5 bg-bg/[0.92] backdrop-blur-2xl border-b border-ink-border"
       >
         <a
           href="/"
@@ -77,8 +78,6 @@ export default function Nav() {
           </button>
         </div>
       </motion.nav>
-
-      <HolidayMarquee />
 
       {/* Mobile drawer */}
       <AnimatePresence>

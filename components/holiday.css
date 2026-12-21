@@ -1,34 +1,38 @@
-.holiday {display:none}
+.holiday-space { display:none }
 @media screen {
-  html[data-holiday] .holiday {
-    display:flex;
-    position:relative;
-    top:85px;
-    z-index:2;
-    color:white;
-    background:linear-gradient(105deg,#0b2559,#164dbe 50%,#0b2559);
-    font:600 14px/1 var(--font-jakarta),sans-serif;
+  html[data-holiday]:has(.holiday-space) {
+    --holiday-height:42px;
+    --nav-h:calc(85px + var(--holiday-height));
+    scroll-padding-top:var(--holiday-height);
   }
+  html[data-holiday] .holiday-space {display:block;height:var(--holiday-height)}
 }
-@media (min-width:1280px) { html[data-holiday] .holiday {top:81px} }
+@media screen and (min-width:1280px) {
+  html[data-holiday]:has(.holiday-space) {--nav-h:calc(81px + var(--holiday-height))}
+}
+.holiday {
+  position:fixed;
+  inset:0 0 auto;
+  height:var(--holiday-height);
+  display:flex;
+  z-index:50;
+  color:white;
+  background:linear-gradient(105deg,#0b2559,#164dbe 50%,#0b2559);
+  font:italic 500 19px/1 var(--font-newsreader),Georgia,serif;
+}
 .holiday-window {overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.holiday-track,.holiday-set,.holiday-line,.holiday-line span {display:flex;width:max-content;align-items:center}
-.holiday-track {animation:holiday-scroll 54s linear infinite}
-.holiday-line span {gap:24px;padding-left:24px;height:42px;white-space:nowrap}
-.holiday-line span:nth-child(odd) {font:italic 500 20px/1 var(--font-newsreader),Georgia,serif;padding-top:3px}
-.holiday-line svg {color:#ffdb83}
-html[data-holiday="january"] .holiday-december {display:none}
+.holiday-track,.holiday-set,.holiday-set span {display:flex;width:max-content;height:100%;align-items:center}
+.holiday-track {animation:holiday-scroll 72s linear infinite}
+.holiday-set span {gap:26px;padding:3px 0 0 26px;white-space:nowrap}
+.holiday-set svg {color:#ffdb83}
 .holiday button {display:grid;place-items:center;width:46px;border-left:1px solid #ffffff40}
 .holiday button:hover {background:#ffffff1a}
 .holiday button:focus-visible {outline:2px solid #ffdb83;outline-offset:-4px}
 .holiday[data-paused="true"] .holiday-track {animation-play-state:paused}
 @keyframes holiday-scroll {to {transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce) {
-  .holiday-track {animation:none}
-  .holiday button,.holiday-set[aria-hidden="true"],.holiday-line[aria-hidden="true"] {display:none}
+  .holiday-track {animation:none;margin:auto}
+  .holiday button,.holiday-set[aria-hidden="true"],.holiday-set span[aria-hidden="true"] {display:none}
   .holiday-window {mask-image:none}
-  .holiday-track,.holiday-set,.holiday-line {width:100%;flex-wrap:wrap;justify-content:center}
-  .holiday-line {padding:5px 8px;column-gap:14px}
-  .holiday-line span {padding-left:0;gap:6px;height:30px;font-size:12px}
-  .holiday-line span:nth-child(odd) {font-size:16px}
+  .holiday-set span {padding-left:0;gap:6px;font-size:clamp(13px,4vw,19px)}
 }

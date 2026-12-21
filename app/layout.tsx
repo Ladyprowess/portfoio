@@ -68,11 +68,23 @@ export const metadata: Metadata = {
 // Use Lagos time before first paint, including on statically generated pages.
 const holidayScript = `
 (function () {
-  var now = new Date(Date.now() + 3600000);
-  var month = now.getUTCMonth();
-  if (month === 11 || (month === 0 && now.getUTCDate() <= 7)) {
-    document.documentElement.dataset.holiday = month === 11 ? 'december' : 'january';
+  function update() {
+    var now = new Date(Date.now() + 3600000);
+    var month = now.getUTCMonth(), day = now.getUTCDate();
+    var greeting = '';
+    if (month === 11) {
+      if (day === 25) greeting = 'Merry Christmas';
+      else if (day === 26) greeting = 'Happy Boxing Day';
+      else if (day === 31) greeting = 'Happy New Year’s Eve';
+      else greeting = day < 25 ? 'Season’s Greetings' : 'Happy Holidays';
+    } else if (month === 0 && day <= 7) greeting = 'Happy New Year';
+    var root = document.documentElement;
+    if (greeting) root.dataset.holiday = greeting;
+    else delete root.dataset.holiday;
+    window.dispatchEvent(new Event('holiday-change'));
+    setTimeout(update, 86400000 - now.getTime() % 86400000);
   }
+  update();
 })();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
