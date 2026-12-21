@@ -11,13 +11,13 @@ import YourTurn from './YourTurn'
 export default function HomePage() {
   return <>
     <Nav home />
-    <main className="min-h-screen bg-bg text-parchment">
+    <main className="home-layout min-h-screen bg-bg text-parchment">
       <div id="top" className="portfolio-home">
         <HomeHero />
         <Welcome />
       </div>
       <Proof />
-      <section className="mx-auto max-w-[1320px] px-5 pb-20 md:px-8 md:pb-28 [&>div]:mt-0"><Testimonials /></section>
+      <Testimonials />
       <YourTurn intent={null} />
     </main>
     <Footer />

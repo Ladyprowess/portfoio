@@ -1,66 +1,106 @@
 .home-proof {
-  width:90%;
-  max-width:1440px;
-  margin:0 auto clamp(48px,5vw,80px);
+  width:var(--home-width);
+  margin:var(--section-space) auto;
   font-family:var(--font-jakarta),sans-serif;
 }
-.home-proof h2 {
+.home-proof h2,.quote-controls h2 {
   font-size:clamp(22px,2vw,30px);
   font-weight:700;
   letter-spacing:-.035em;
-  margin-bottom:18px;
+  line-height:1.2;
+  margin-bottom:16px;
 }
 .proof-stats {
   display:grid;
   grid-template-columns:repeat(5,1fr);
-  padding:24px 0;
+  padding:20px 0;
   background:#0c2042;
   color:#fff;
-  border-radius:18px 18px 0 0;
+  border-radius:12px;
 }
 .proof-stats li {display:grid;align-content:start;gap:6px;padding:0 1.8vw}
 .proof-stats li+li {border-left:1px solid #fff3}
-.proof-stats strong {font-size:clamp(30px,3vw,46px);line-height:1.1;letter-spacing:-.04em}
+.proof-stats strong {font-size:clamp(30px,2.55vw,42px);line-height:1.1;letter-spacing:-.04em}
 .proof-stats span {font-size:clamp(13px,1vw,16px);color:#d9e6ff}
+.client-band {
+  margin:24px 0;
+  padding:28px 4%;
+  background:#fff;
+  color:#384761;
+  border-radius:12px;
+}
+.client-band h3 {
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
 .proof-clients {
   display:flex;
-  align-items:center;
-  overflow-x:auto;
-  padding:14px 1%;
-  background:white;
-  border:1px solid #dfe5ef;
-  border-top:0;
-  border-radius:0 0 18px 18px;
-  scrollbar-width:thin;
-  scroll-snap-type:x proximity;
+  flex-wrap:wrap;
+  justify-content:center;
+  max-width:1320px;
+  margin:auto;
+  row-gap:24px;
 }
-.proof-clients li {flex:1 0 108px;min-width:0;scroll-snap-align:start}
-.proof-clients a {display:grid;place-items:center;gap:7px;padding:4px 6px;font-size:11px;font-weight:600;color:#33435c;white-space:nowrap}
-.proof-clients a span {display:grid;place-items:center;width:100%;height:32px;overflow:hidden}
-.proof-clients img {height:30px;width:100%;object-fit:contain;filter:grayscale(1) brightness(.72) contrast(2.4)}
-.proof-clients [data-client="Xcentrique Media"] img {transform:scale(3.15)}
+.proof-clients li {flex:0 0 calc(100% / 6);min-width:0}
+.proof-clients a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:54px;
+  overflow:hidden;
+  border-radius:6px;
+}
+.proof-clients img {
+  width:min(74%,148px);
+  height:40px;
+  object-fit:contain;
+  filter:grayscale(1) contrast(1.35);
+}
+.proof-clients [data-client="Xcentrique Media"] img {width:100%;height:auto;filter:grayscale(1) contrast(2)}
 .proof-clients [data-client="Cwallet"] img {transform:scale(1.25)}
 .proof-clients [data-client="Bullring Finance"] img {filter:grayscale(1) brightness(.46)}
+.proof-clients [data-client="txFusion"] img {clip-path:inset(0 0 0 6%)}
+.proof-clients :is([data-client="CoinTime ATM"],[data-client="UEEx"],[data-client="UPay"]) img {filter:grayscale(1) brightness(.65) contrast(3.5)}
 .proof-clients a:is(:hover,:focus-visible) img {filter:none}
+@media(max-width:1100px) {
+  .proof-clients li {flex-basis:25%}
+  .proof-clients {row-gap:16px}
+}
+@media(max-width:740px) {
+  .client-band {padding:20px 2%;margin:16px 0}
+  .client-band h3 {margin-bottom:14px;font-size:11px}
+  .proof-clients li {flex-basis:calc(100% / 3)}
+  .proof-clients {row-gap:10px}
+  .proof-clients img {height:30px;width:80%}
+
+}
+@media(max-width:480px) {
+  .proof-clients li {flex-basis:50%}
+  .proof-clients img {width:72%}
+}
 .proof-routes,.proof-ventures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.proof-routes {margin:20px 0 clamp(30px,3vw,48px)}
+.proof-routes {margin:14px 0 var(--section-space)}
 .proof-routes a {
   display:flex;
   align-items:center;
   gap:16px;
-  padding:16px 20px;
+  padding:14px 18px;
   border:1px solid rgb(var(--border));
-  border-radius:14px;
+  border-radius:12px;
   background:rgb(var(--surface));
 }
 .proof-routes svg,.proof-routes a>span:last-child,.proof-ventures strong span {color:rgb(var(--primary));flex:none}
 .proof-routes a>span:last-child {margin-left:auto;font-size:22px}
-.home-proof small {display:block;margin-top:4px;font:400 14px/1.5 var(--font-inter),sans-serif;color:rgb(var(--parchment)/.72)}
+.home-proof small {display:block;margin-top:4px;max-width:48ch;font:400 14px/1.55 var(--font-inter),sans-serif;color:rgb(var(--parchment)/.72)}
 .proof-routes strong,.proof-ventures strong {font-size:18px;letter-spacing:-.02em}
-.proof-ventures a {display:block;height:100%;padding:16px 8px 0 0;border-top:2px solid rgb(var(--border))}
+.proof-ventures a {display:block;height:100%;padding:16px 8px 0 0;border-top:1px solid rgb(var(--border))}
 .proof-ventures strong {display:flex;justify-content:space-between;gap:6px}
 .home-proof :is(.proof-ventures,.proof-routes) a:is(:hover,:focus-visible) {border-color:rgb(var(--primary));color:rgb(var(--primary))}
-.home-proof a:focus-visible {outline:3px solid #2563eb;outline-offset:-3px}
+.home-proof .proof-clients a:focus-visible {outline:3px solid #2563eb;outline-offset:-3px}
 @media(max-width:900px) {
   .proof-routes a {padding:14px;gap:8px}
   .proof-routes small {display:none}
@@ -78,5 +118,5 @@
   .proof-routes a>span:last-child {display:none}
   .proof-ventures {grid-template-columns:1fr}
   .proof-ventures a {padding:12px 0 0;border-top-width:1px}
-  .proof-clients {padding:6px}
+
 }

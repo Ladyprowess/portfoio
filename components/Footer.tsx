@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { CV_URL } from '@/lib/site'
 
 const columns = [
   {
@@ -28,10 +27,7 @@ const columns = [
     links: [
       { label: 'Media', href: '/media' },
       { label: 'Awards', href: '/awards' },
-      {
-        label: 'CV (PDF)',
-        href: CV_URL,
-      },
+      { label: 'Blog', href: '/blog' },
     ],
   },
   {
@@ -47,10 +43,10 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink-border bg-surface px-6 pb-8 pt-14 sm:px-8 md:px-20">
-      <div className="max-w-[1480px] mx-auto">
+    <footer className="border-t border-ink-border bg-surface pb-6 pt-10">
+      <div className="w-[90%] max-w-[1560px] mx-auto">
         {/* Phones: link lists in two columns, with the logo and blurb across the top */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-b border-ink-border pb-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] lg:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-b border-ink-border pb-8 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] lg:gap-8">
           <div className="col-span-2 lg:col-span-1">
             <Image src="/Logo-blue.png" alt="Lady Prowess" width={170} height={44} className="site-logo h-8 w-auto" />
             <p className="mt-5 max-w-xs text-[0.88rem] leading-[1.8] text-muted">
@@ -61,17 +57,17 @@ export default function Footer() {
 
           {columns.map((col) => (
             <div key={col.title}>
-              <p className="mb-5 font-head text-[0.62rem] font-bold uppercase tracking-[0.14em] text-parchment">
+              <p className="mb-3 font-head text-xs font-bold uppercase tracking-[0.14em] text-parchment">
                 {col.title}
               </p>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-2">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <a
                       href={l.href}
                       target={l.href.startsWith('http') || l.href.startsWith('mailto') ? '_blank' : undefined}
                       rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="font-body text-[0.84rem] text-muted transition-colors duration-200 hover:text-primary"
+                      className="font-body text-sm leading-6 text-parchment/75 transition-colors duration-200 hover:text-primary"
                     >
                       {l.label}
                     </a>
@@ -82,7 +78,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span className="font-body text-[0.72rem] tracking-[0.04em] text-muted">
             © 2026 Ngozi Peace Unegbu. All rights reserved.
           </span>

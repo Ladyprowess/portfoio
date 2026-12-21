@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import HolidayMarquee from './HolidayMarquee'
@@ -19,9 +19,39 @@ export default function Nav({ home = false }: { home?: boolean }) {
   const menuLinks = home ? links.filter(link => link.href !== '/recruiter') : links
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const trigger = useRef<HTMLButtonElement>(null)
+  const drawer = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    if (!menuOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const links = drawer.current?.querySelectorAll('a')
+    const first = links?.[0]
+    const last = links?.[links.length - 1]
+    first?.focus()
+    const close = () => { setMenuOpen(false); trigger.current?.focus() }
+    const keydown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+      if (e.key !== 'Tab') return
+      const current = document.activeElement
+      if (current === trigger.current) {
+        e.preventDefault()
+        if (e.shiftKey) last?.focus()
+        else first?.focus()
+      } else if ((current === first && e.shiftKey) || (current === last && !e.shiftKey)) {
+        e.preventDefault()
+        trigger.current?.focus()
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 1280px)')
+    document.addEventListener('keydown', keydown)
+    desktop.addEventListener('change', close)
+    return () => {
+      document.body.style.overflow = previous
+      document.removeEventListener('keydown', keydown)
+      desktop.removeEventListener('change', close)
+    }
   }, [menuOpen])
 
   return (
@@ -31,7 +61,7 @@ export default function Nav({ home = false }: { home?: boolean }) {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-[var(--holiday-height,0px)] left-0 right-0 z-50 flex items-center justify-between px-6 sm:px-8 md:px-20 py-5 bg-bg/[0.92] backdrop-blur-2xl border-b border-ink-border"
+        className="fixed top-[var(--holiday-height,0px)] left-0 right-0 z-50 flex items-center justify-between px-[max(5%,calc((100%-1560px)/2))] py-5 bg-bg/[0.92] backdrop-blur-2xl border-b border-ink-border"
       >
         <a
           href="/"
@@ -48,7 +78,7 @@ export default function Nav({ home = false }: { home?: boolean }) {
                 href={l.href}
                 target={l.href.startsWith('http') ? '_blank' : undefined}
                 rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="font-head text-[0.67rem] font-bold tracking-[0.14em] uppercase text-muted hover:text-parchment focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg transition-colors duration-200"
+                className="font-display text-sm font-semibold text-parchment/80 hover:text-parchment focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg transition-colors duration-200"
               >
                 {l.label}
               </a>
@@ -72,7 +102,10 @@ export default function Nav({ home = false }: { home?: boolean }) {
           <button
             className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-ink-border bg-surface px-3 py-2 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
+            ref={trigger}
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? 'site-menu' : undefined}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           >
             <span>{menuOpen ? 'Close' : 'Menu'}</span>
             <span className="flex w-5 flex-col gap-1" aria-hidden="true"><span className={`block h-px bg-parchment transition-transform ${menuOpen ? 'translate-y-[5px] rotate-45' : ''}`} /><span className={`block h-px bg-parchment transition-opacity ${menuOpen ? 'opacity-0' : ''}`} /><span className={`block h-px bg-parchment transition-transform ${menuOpen ? '-translate-y-[5px] -rotate-45' : ''}`} /></span>
@@ -85,6 +118,10 @@ export default function Nav({ home = false }: { home?: boolean }) {
         {menuOpen && (
           <motion.div
             key="mobile-menu"
+            ref={drawer}
+            id="site-menu"
+            role="navigation"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
