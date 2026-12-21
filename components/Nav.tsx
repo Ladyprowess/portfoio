@@ -15,7 +15,8 @@ const links = [
   { href: '/blog',         label: 'Blog' },
 ]
 
-export default function Nav() {
+export default function Nav({ home = false }: { home?: boolean }) {
+  const menuLinks = home ? links.filter(link => link.href !== '/recruiter') : links
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function Nav() {
 
         {/* Desktop */}
         <ul className="hidden xl:flex items-center gap-8">
-          {links.map((l) => (
+          {menuLinks.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
@@ -57,12 +58,12 @@ export default function Nav() {
 
         <div className="hidden xl:flex xl:items-center xl:gap-3">
           <ThemeToggle />
-          <a
+          {!home && <a
             href="mailto:hello@ladyprowess.com"
             className="inline-flex items-center gap-2 font-display text-[0.85rem] font-bold text-on-primary bg-primary px-5 py-2.5 hover:bg-primary-dim focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg transition-colors duration-200"
           >
             Let&apos;s Work Together →
-          </a>
+          </a>}
         </div>
 
         {/* Mobile controls */}
@@ -91,7 +92,7 @@ export default function Nav() {
             className="fixed inset-0 z-40 bg-bg/[0.98] backdrop-blur-2xl xl:hidden overflow-y-auto px-8 pt-32 pb-28"
           >
             <div className="min-h-full flex flex-col items-center justify-center gap-2">
-              {links.map((l, i) => (
+              {menuLinks.map((l, i) => (
                 <motion.a
                   key={l.href}
                   href={l.href}
@@ -106,7 +107,7 @@ export default function Nav() {
                   {l.label}
                 </motion.a>
               ))}
-              <motion.a
+              {!home && <motion.a
                 href="mailto:hello@ladyprowess.com"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -115,7 +116,7 @@ export default function Nav() {
                 className="mt-6 min-h-11 inline-flex items-center justify-center font-head text-[0.7rem] font-bold tracking-[0.14em] uppercase text-on-primary bg-primary px-8 py-4 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
                 Let&apos;s Work Together
-              </motion.a>
+              </motion.a>}
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

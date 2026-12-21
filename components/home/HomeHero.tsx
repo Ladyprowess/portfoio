@@ -2,25 +2,30 @@
 
 import Image from 'next/image'
 import { openIntro } from './IntroVideo'
-import Welcome from './Welcome'
-import './studio.css'
+
+const skills = ['AI Strategy', 'Technical Writing', 'Product & Web Builds', 'Support & Docs']
 
 export default function HomeHero() {
-  return <section id="top" className="portfolio-home">
-    <header className="portfolio-intro">
-      <button aria-label="Watch my video introduction" onClick={openIntro} className="intro-portrait">
-        <Image src="/personal photo/headshot4.png" alt="" fill priority sizes="140px" className="object-cover object-[50%_30%]" />
-        <span aria-hidden="true">▶</span>
-      </button>
-      <div>
-        <h1>Ngozi Peace Unegbu<span className="text-primary">.</span></h1>
-        <p>I build digital products, write documentation and produce AI films.<br className="hidden xl:block" /> I also teach teams how to use AI in their work.</p>
-      </div>
+  return <header className="portfolio-intro">
+    <div className="intro-byline">Ngozi Peace Unegbu</div>
+    <div className="intro-copy">
+      <h1>I make complex products <span className="text-primary">easier to use.</span></h1>
+      <p>I write clear docs, build websites and design AI workflows.</p>
+      <ul aria-label="Core skills" className="intro-skills">
+        {skills.map(skill => <li key={skill}>{skill}</li>)}
+      </ul>
       <div className="intro-actions">
-        <button onClick={openIntro}>Watch intro</button>
-        <a href="/recruiter">View CV ↗</a>
+        <a href="/work">See my work <span aria-hidden="true">→</span></a>
+        <a href="#contact">Let’s work together</a>
       </div>
-    </header>
-    <Welcome />
-  </section>
+      <a className="intro-recruiter" href="/recruiter">Recruiter view <span aria-hidden="true">↗</span></a>
+    </div>
+    <button type="button" aria-label="Watch my video introduction" className="intro-portrait" onClick={openIntro}>
+      <Image src="/personal photo/headshot3.png" alt="" fill priority sizes="(max-width: 800px) 64px, (max-width: 1800px) 34vw, 630px" />
+      <span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6 3v18l15-9z" /></svg>
+        <b>Watch intro</b>
+      </span>
+    </button>
+  </header>
 }

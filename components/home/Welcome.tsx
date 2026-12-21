@@ -1,3 +1,5 @@
+'use client'
+
 import Image from 'next/image'
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -45,7 +47,6 @@ export default function Welcome() {
       <div role="group" aria-label="Filter projects by specialty">
         {filters.map(f => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}
       </div>
-      <a href="/services">Explore services →</a>
     </div>
     <nav className="project-gallery" aria-label="Browse my portfolio by specialty">
       {visible.map(item => <motion.a layout={!reduce} initial={false} transition={{duration:.35}} href={item.href} key={item.key}>
