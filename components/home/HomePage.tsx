@@ -17,7 +17,7 @@ export default function HomePage() {
         <Welcome />
       </div>
       <Proof />
-      <Testimonials />
+      <section className="mx-auto max-w-[1320px] px-5 pb-20 md:px-8 md:pb-28 [&>div]:mt-0"><Testimonials /></section>
       <YourTurn intent={null} />
     </main>
     <Footer />
