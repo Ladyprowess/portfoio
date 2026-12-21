@@ -51,7 +51,7 @@ export default function Welcome() {
       {visible.map(item => <motion.a layout={!reduce} initial={false} transition={{duration:.35}} href={item.href} key={item.key}>
         <div className={'project-preview preview-' + item.key} aria-hidden="true"><Preview skill={item.key} /></div>
         <h2>{item.name}<span aria-hidden="true">↗</span></h2>
-        <p>{item.project}</p>
+        <p>{item.description}</p>
       </motion.a>)}
     </nav>
   </>

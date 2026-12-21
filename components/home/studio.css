@@ -19,7 +19,7 @@
 .portfolio-controls a {color:rgb(var(--primary))}
 .project-gallery {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4vw 1.4vw}
 .project-gallery h2 {margin-top:14px;justify-content:space-between;gap:4px;font:700 clamp(15px,1.18vw,21px)/1.35 var(--font-jakarta),sans-serif;letter-spacing:-.03em}
-.project-gallery p {margin-top:5px;color:rgb(var(--muted));font-size:clamp(13px,1vw,16px)}
+.project-gallery p {margin-top:7px;color:rgb(var(--parchment) / .72);font-size:clamp(14px,1vw,16px);line-height:1.5;text-wrap:pretty}
 .project-gallery a:hover h2,.project-gallery a:focus-visible h2 {color:rgb(var(--primary))}
 .project-preview {position:relative;aspect-ratio:1.45;overflow:hidden;border-radius:14px;container-type:inline-size;display:grid;place-items:center;background:#e4eaff}
 .project-preview>* {transition:scale .55s cubic-bezier(.25,.85,.4,1)}
@@ -46,8 +46,13 @@
 .tool-preview {display:grid;width:90%;padding:4cqw;gap:3cqw;background:#0d0d1e;color:#cec6f5;font:4cqw var(--font-jetbrains);border-radius:10px}
 .tool-preview code {color:white}
 .preview-product {background:#f1c487}
+@supports (grid-template-rows:subgrid) {
+  .project-gallery {row-gap:0}
+  .project-gallery a {display:grid;grid-row:span 3;grid-template-rows:subgrid;padding-bottom:clamp(24px,2.4vw,42px)}
+  .project-gallery h2 {align-items:flex-start}
+}
 @media(max-width:1099px) {
-  .project-gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 2vw}
+  .project-gallery {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2vw}
   .intro-actions {flex-direction:column}
   .portfolio-controls {flex-wrap:wrap;gap:12px}
 }
@@ -65,10 +70,10 @@
   .portfolio-controls button {padding:9px 10px}
 }
 @media(max-width:639px) {
-  .project-gallery {gap:22px 12px}
+  .project-gallery {column-gap:12px}
   .project-preview {aspect-ratio:1.25;border-radius:9px}
   .project-gallery h2 {font-size:14px;margin-top:10px;align-items:flex-start}
-  .project-gallery p {font-size:12px}
+  .project-gallery p {font-size:13px}
   .portfolio-controls {gap:5px}
   .portfolio-controls button {padding:10px 7px}
   .portfolio-controls a {padding:7px 0}
