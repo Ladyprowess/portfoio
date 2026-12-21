@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
@@ -32,7 +33,7 @@ function Play() {
 }
 
 function Release({ id, label, start }: { id: string, label: string, start?: number }) {
-  return <a target="_blank" rel="noopener noreferrer" href={'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start : '')}>{label} ↗</a>
+  return <a target="_blank" rel="noopener noreferrer" href={'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start : '')}>{label} <Glyph name="external" /></a>
 }
 
 export default function Cinema() {
@@ -89,14 +90,14 @@ export default function Cinema() {
             showreel.current?.showModal()
             void showreel.current?.querySelector('video')?.play().catch(() => {})
           }}><Play />Watch my showreel <span>0:48</span></button>
-          <a href="#projects">Explore projects ↓</a>
+          <a href="#projects">Explore projects <Glyph name="down" /></a>
         </div>
       </div>
       <button className="feature-caption" onClick={() => play(0)} aria-label="Play the market scene from The Akara Seller’s Crown">
         <span>Featured scene</span>The Akara Seller’s Crown
       </button>
       <div className="collection">
-        <div id="projects" className="collection-heading"><h2>AI films & series</h2><a href="#commercial">Commercial work ↓</a></div>
+        <div id="projects" className="collection-heading"><h2>AI films & series</h2><a href="#commercial">Commercial work <Glyph name="down" /></a></div>
         <div className="covers">{projects.map(({ first, type, count, story, craft }) => {
           const scene = scenes[first]
           return <article key={scene.film}>
@@ -124,7 +125,7 @@ export default function Cinema() {
     <dialog ref={showreel} className="reel" aria-label="AI video showreel"
       onClose={() => { const v = showreel.current?.querySelector('video'); if (v) { v.pause(); v.currentTime = 0 } }}
       onClick={e => { if (e.target === showreel.current) showreel.current.close() }}>
-      <div className="viewer-bar"><strong>Ngozi Peace Unegbu · Showreel</strong><button aria-label="Close showreel" onClick={() => showreel.current?.close()}>×</button></div>
+      <div className="viewer-bar"><strong>Ngozi Peace Unegbu · Showreel</strong><button aria-label="Close showreel" onClick={() => showreel.current?.close()}><Glyph name="close" /></button></div>
       <video controls controlsList="nodownload" playsInline disablePictureInPicture preload="none" src="/films/showreel.mp4">
         <track kind="captions" src="/films/showreel.vtt" srcLang="en" label="English" />
       </video>
@@ -133,7 +134,7 @@ export default function Cinema() {
       onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       {active && selected !== null && <div className="viewer">
         <div className="viewer-bar"><strong>{active.film}</strong>
-          <button aria-label="Close player" onClick={() => dialog.current?.close()}>×</button>
+          <button aria-label="Close player" onClick={() => dialog.current?.close()}><Glyph name="close" /></button>
         </div>
         <div className="screen">
           <div className="versions" role="group" aria-label="Compare versions">
@@ -149,7 +150,7 @@ export default function Cinema() {
               <span>{finished ? 'Script, AI prompts and edit by Ngozi Peace Unegbu' : 'AI generation before editing'}</span>
             </div>
             <button onClick={() => selectClip(queueIndices[nextIndex])}>
-              {finished ? 'Next trailer' : 'Next clip'} →
+              {finished ? 'Next trailer' : 'Next clip'} <Glyph name="right" />
             </button>
           </div>
           <div className="watch-links">

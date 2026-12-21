@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -42,7 +43,7 @@ function Frame({ label, step, total, onReplay, children }: { label: string; step
       <span className="hidden gap-1.5 sm:flex" aria-hidden="true">{['#F87171', '#FBBF24', '#34D399'].map(c => <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />)}</span>
       <span className="truncate text-[13px] font-semibold">{label}</span>
       <span className="ml-auto flex shrink-0 items-center gap-1.5 rounded-full bg-[#EF4444]/10 px-2.5 py-0.5 font-head text-[9px] font-semibold uppercase tracking-wider text-[#DC2626]"><span className="h-1.5 w-1.5 rounded-full bg-[#EF4444] motion-safe:animate-pulse" />Live</span>
-      <button type="button" onClick={onReplay} className="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold text-primary hover:bg-primary/10">↺ Replay</button>
+      <button type="button" onClick={onReplay} className="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold text-primary hover:bg-primary/10"><Glyph name="replay" /> Replay</button>
     </div>
     <div className="h-[2px] bg-surface-2"><motion.div className="h-full bg-primary" animate={{ width: `${((step + 1) / total) * 100}%` }} transition={{ duration: 0.5 }} /></div>
     {children}
@@ -64,7 +65,7 @@ function MarketingDemo({ active }: { active: boolean }) {
           {step >= 1 && <motion.span className="absolute left-0 top-[48%] h-[2px] w-full origin-left bg-muted" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.5 }} />}
         </div>
         {step >= 2 && <p className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-.03em] text-primary md:text-[2rem]"><Typed text="Pay your bills with crypto in 30 seconds." speed={34} /></p>}
-        <motion.span layout className={`mt-5 inline-flex rounded-full px-4 py-2 text-xs font-semibold ${step >= 2 ? 'bg-primary text-on-primary' : 'border border-ink-border text-muted'}`}>{step >= 2 ? 'Pay my first bill →' : 'Learn more'}</motion.span>
+        <motion.span layout className={`mt-5 inline-flex rounded-full px-4 py-2 text-xs font-semibold ${step >= 2 ? 'bg-primary text-on-primary' : 'border border-ink-border text-muted'}`}>{step >= 2 ? <>Pay my first bill <Glyph name="right" /></> : 'Learn more'}</motion.span>
       </div>
 
       {/* Ngozi's note */}
@@ -106,11 +107,11 @@ function DocsDemo({ active }: { active: boolean }) {
           </> : <p className="text-[#475569]">{'// code sample'}</p>}
         </div>
         <div className="mt-3 flex items-center gap-2">
-          <motion.span animate={step === 3 ? { scale: [1, 0.92, 1] } : {}} transition={{ duration: 0.3 }} className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold ${step >= 3 ? 'bg-primary text-on-primary' : 'bg-surface-2 text-muted'}`}>▶ Try it</motion.span>
+          <motion.span animate={step === 3 ? { scale: [1, 0.92, 1] } : {}} transition={{ duration: 0.3 }} className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold ${step >= 3 ? 'bg-primary text-on-primary' : 'bg-surface-2 text-muted'}`}><Glyph name="play" /> Try it</motion.span>
           <AnimatePresence>{step >= 3 && <motion.span {...fade} className="rounded-full bg-success/10 px-2.5 py-1 font-head text-[10px] font-semibold text-success">200 OK · 84 ms</motion.span>}</AnimatePresence>
         </div>
         <AnimatePresence>{step >= 3 && <motion.pre {...fade} className="mt-2 overflow-hidden rounded-xl border border-ink-border bg-surface p-3 font-mono text-[11px] leading-5">{'{ "id": "pay_81x", "status": "succeeded" }'}</motion.pre>}</AnimatePresence>
-        <AnimatePresence>{step >= 4 && <motion.p {...fade} className="mt-3 text-xs font-semibold text-success">✓ A developer can copy, paste and ship in one sitting.</motion.p>}</AnimatePresence>
+        <AnimatePresence>{step >= 4 && <motion.p {...fade} className="mt-3 text-xs font-semibold text-success"><Glyph name="check" /> A developer can copy, paste and ship in one sitting.</motion.p>}</AnimatePresence>
       </div>
     </div>
   </Frame>
@@ -129,12 +130,12 @@ function WebsiteDemo({ active }: { active: boolean }) {
         <div className={`space-y-3 ${phone ? 'p-3.5' : 'p-4 md:p-5'}`}>
           <div className="flex items-center justify-between">
             {real ? <motion.span {...fade} className="font-display text-sm font-extrabold tracking-[-.03em]">your<span className="text-primary">brand</span></motion.span> : <span className="h-3 w-16 rounded bg-surface-2" />}
-            {phone ? <span className="text-xs text-muted">☰</span> : <span className="flex gap-2">{['Shop', 'About', 'Contact'].map(n => real ? <span key={n} className="text-[10px] text-muted">{n}</span> : <span key={n} className="h-2 w-8 rounded bg-surface-2" />)}</span>}
+            {phone ? <span className="text-xs text-muted"><Glyph name="menu" /></span> : <span className="flex gap-2">{['Shop', 'About', 'Contact'].map(n => real ? <span key={n} className="text-[10px] text-muted">{n}</span> : <span key={n} className="h-2 w-8 rounded bg-surface-2" />)}</span>}
           </div>
           {real ? <motion.p {...fade} className={`font-display font-bold leading-tight tracking-[-.03em] ${phone ? 'text-lg' : 'text-xl md:text-2xl'}`}>Fresh bread, delivered by 8am.</motion.p> : <div className="space-y-2"><span className="block h-5 w-3/4 rounded bg-surface-2" /><span className="block h-5 w-1/2 rounded bg-surface-2" /></div>}
           <motion.span layout className={`relative inline-flex rounded-full px-3.5 py-1.5 text-[11px] font-semibold ${real ? 'bg-primary text-on-primary' : 'h-7 w-24 bg-surface-2'}`}>
-            {real && 'Order today →'}
-            {step === 2 && <motion.span className="absolute -bottom-3 -right-3 text-lg" initial={{ opacity: 0, x: 18, y: 18 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 0.6 }}>👆</motion.span>}
+            {real && <>Order today <Glyph name="right" /></>}
+            {step === 2 && <motion.span className="absolute -bottom-3 -right-3 text-lg" initial={{ opacity: 0, x: 18, y: 18 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 0.6 }}><Glyph name="pointer" /></motion.span>}
           </motion.span>
           <div className={`grid gap-2 ${phone ? 'grid-cols-1' : 'grid-cols-3'}`}>
             {['Sourdough', 'Croissants', 'Wholegrain'].map((c, i) => <motion.div layout key={c} className="overflow-hidden rounded-lg border border-ink-border">
@@ -143,9 +144,9 @@ function WebsiteDemo({ active }: { active: boolean }) {
             </motion.div>)}
           </div>
         </div>
-        <AnimatePresence>{step === 2 && <motion.div {...fade} className="absolute inset-x-3 bottom-3 rounded-lg bg-success px-3 py-2 text-center text-[11px] font-semibold text-white">✓ Order placed</motion.div>}</AnimatePresence>
+        <AnimatePresence>{step === 2 && <motion.div {...fade} className="absolute inset-x-3 bottom-3 rounded-lg bg-success px-3 py-2 text-center text-[11px] font-semibold text-white"><Glyph name="check" /> Order placed</motion.div>}</AnimatePresence>
       </motion.div>
-      <AnimatePresence>{phone && <motion.p {...fade} className="absolute bottom-4 left-4 rounded-full bg-surface px-3 py-1.5 text-[11px] font-semibold shadow md:bottom-6 md:left-6">📱 Works just as well on a phone</motion.p>}</AnimatePresence>
+      <AnimatePresence>{phone && <motion.p {...fade} className="absolute bottom-4 left-4 rounded-full bg-surface px-3 py-1.5 text-[11px] font-semibold shadow md:bottom-6 md:left-6"><Glyph name="phone" /> Works just as well on a phone</motion.p>}</AnimatePresence>
     </div>
   </Frame>
 }
@@ -155,8 +156,8 @@ const teachSteps = [2500, 2500, 2800, 3200]
 function TeachingDemo({ active }: { active: boolean }) {
   const { step, replay } = useLoop(teachSteps, active)
   const slides = [
-    { icon: '🧭', title: 'Start with the work, not the tool.', body: 'List the tasks your team repeats every week.' },
-    { icon: '⚡', title: 'Then pick where AI saves real time.', body: 'Drafting replies, summarising reports, first drafts of documents.' },
+    { icon: <Glyph name="compass" />, title: 'Start with the work, not the tool.', body: 'List the tasks your team repeats every week.' },
+    { icon: <Glyph name="bolt" />, title: 'Then pick where AI saves real time.', body: 'Drafting replies, summarising reports, first drafts of documents.' },
   ]
   return <Frame label="AI adoption · Workshop 3 of 5" step={step} total={teachSteps.length} onReplay={replay}>
     <div className="relative flex min-h-[380px] flex-col bg-paper p-5 md:min-h-[420px] md:p-7">
@@ -171,11 +172,11 @@ function TeachingDemo({ active }: { active: boolean }) {
           <p className="mt-2 font-display text-lg font-semibold">Which task should AI do first?</p>
           <div className="mt-3 space-y-2">{['Final pricing decisions', 'Drafting replies to common questions', 'Signing contracts'].map((o, i) => <motion.div key={o} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }}
             className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-[13px] transition-colors delay-1000 duration-300 ${i === 1 ? 'border-success/50 bg-success/10' : 'border-ink-border bg-surface'}`}>
-            {o}{i === 1 && <motion.span initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 }} className="text-xs font-semibold text-success">✓ Correct</motion.span>}
+            {o}{i === 1 && <motion.span initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 }} className="text-xs font-semibold text-success"><Glyph name="check" /> Correct</motion.span>}
           </motion.div>)}</div>
         </motion.div>}
         {step === 3 && <motion.div key="done" {...fade} className="flex flex-1 flex-col items-center justify-center text-center">
-          <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 14 }} className="flex h-16 w-16 items-center justify-center rounded-full bg-success text-2xl text-white">✓</motion.span>
+          <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 14 }} className="flex h-16 w-16 items-center justify-center rounded-full bg-success text-2xl text-white"><Glyph name="check" /></motion.span>
           <p className="mt-4 font-display text-xl font-semibold">Team trained</p>
           <p className="mt-1 text-sm text-muted">They know when to use AI, and when not to.</p>
           <div className="mt-5 flex -space-x-2">{['/hero/mine.jpeg', '/personal photo/headshot6.jpg', '/personal photo/headshot2.png'].map(s => <span key={s} className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-paper"><Image src={s} alt="" fill sizes="32px" className="object-cover object-top" /></span>)}<span className="flex h-8 items-center rounded-full bg-primary px-3 text-[11px] font-semibold text-on-primary ring-2 ring-paper">200+ trained</span></div>
@@ -213,7 +214,7 @@ function BusinessDemo({ active }: { active: boolean }) {
             </div>)}
             {step >= 2 && [0, 1].map(k => <motion.span key={k} aria-hidden="true" className="absolute top-1/2 h-[2px] w-2 origin-left bg-primary" style={{ left: `calc(${(k + 1) * 33.33}% - 5px)` }} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: k * 0.3 }} />)}
           </div>
-          <AnimatePresence>{step >= 2 && <motion.p {...fade} className="mt-3 text-xs font-semibold text-success">✓ Live, tested and monitored.</motion.p>}</AnimatePresence>
+          <AnimatePresence>{step >= 2 && <motion.p {...fade} className="mt-3 text-xs font-semibold text-success"><Glyph name="check" /> Live, tested and monitored.</motion.p>}</AnimatePresence>
           <AnimatePresence>{step >= 3 && <motion.div {...fade} className="mt-3 rounded-xl border border-ink-border bg-surface p-3">
             <div className="flex justify-between text-[11px]"><span className="font-semibold">Weekly active users</span></div>
             <div className="mt-2 flex h-16 items-end gap-1.5">{[30, 42, 38, 55, 63, 71, 86].map((h, i) => <motion.span key={i} className="flex-1 rounded-t bg-primary/80" initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: i * 0.08, duration: 0.5 }} />)}</div>
@@ -227,7 +228,7 @@ function BusinessDemo({ active }: { active: boolean }) {
 function VideoDemo() {
   return <a href="/ai-video-producer" className="block overflow-hidden rounded-3xl bg-[#091326] text-white">
     <Image src="/films/market.jpg" alt="Market scene from The Akara Seller’s Crown" width={720} height={405} />
-    <span className="block p-5 font-semibold">Compare raw clips and finished edits →</span>
+    <span className="block p-5 font-semibold">Compare raw clips and finished edits <Glyph name="right" /></span>
   </a>
 }
 
@@ -237,7 +238,7 @@ function PromptDemo() {
     <p className="mt-3 text-xl">Show a customer trying akara at a market.</p>
     <p className="mb-3 mt-8 font-head text-xs uppercase tracking-widest text-blue-300">Prompt template</p>
     <p className="font-head leading-7">[Shot size] of [character] in [setting]. Hold for [duration] as [action]. Keep [continuity details] fixed.</p>
-    <span className="mt-8 block font-semibold">See the scene breakdown →</span>
+    <span className="mt-8 block font-semibold">See the scene breakdown <Glyph name="right" /></span>
   </a>
 }
 
@@ -248,7 +249,7 @@ function AutomationDemo() {
       {['Import a screen recording', 'Track sensitive text with OpenCV', 'Blur private details frame by frame', 'Export clips for review'].map((text, i) =>
         <li key={text} className="py-3"><span className="mr-4 font-head text-blue-300">0{i+1}</span>{text}</li>)}
     </ol>
-    <span className="font-semibold">Explore my Python tools →</span>
+    <span className="font-semibold">Explore my Python tools <Glyph name="right" /></span>
   </a>
 }
 

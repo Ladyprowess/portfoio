@@ -1,4 +1,5 @@
 'use client'
+import Glyph from '@/components/Glyph'
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { insertEditorContent } from '@/lib/insert-editor-content'
@@ -101,7 +102,7 @@ export default function IgboTranslationEditor(props: Props) {
  }
  const tools: [string, string, string?][] = [['Bold','bold'],['Italic','italic'],['Underline','underline'],['Strikethrough','strikeThrough'],['Quote','formatBlock','blockquote'],['Code','formatBlock','pre'],['Align left','justifyLeft'],['Align centre','justifyCenter'],['Align right','justifyRight'],['Justify','justifyFull'],['Bullets','insertUnorderedList'],['Numbered list','insertOrderedList'],['Indent','indent'],['Outdent','outdent'],['Divider','insertHorizontalRule'],['Undo','undo'],['Redo','redo'],['Clear formatting','removeFormat']]
  return <>
-  <button ref={trigger} type="button" onClick={open} className={`${button} shrink-0`}>Igbo translation{props.approved ? ' ✓' : ''}</button>
+  <button ref={trigger} type="button" onClick={open} className={`${button} shrink-0`}>Igbo translation{props.approved ? <> <Glyph name="check" /></> : ''}</button>
   <dialog ref={dialog} onCancel={event => { if (uploading) event.preventDefault() }} onClose={() => trigger.current?.focus()} className="fixed inset-0 m-auto h-[90dvh] max-h-[90dvh] w-[min(72rem,96vw)] max-w-none overflow-hidden rounded-2xl border border-ink-border bg-bg p-0 text-parchment backdrop:bg-black/50" aria-labelledby="igbo-editor-title">
    <div className="flex h-full flex-col">
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-border px-5 py-4"><div><h2 id="igbo-editor-title" className="text-xl font-semibold">Igbo translation</h2><p className="mt-1 text-xs text-muted">Changes are included when you save or publish the post.</p></div><div className="flex gap-2"><button type="button" disabled={uploading} onClick={() => { setPreview(!preview); setInsert(null) }} className={button}>{preview ? 'Edit' : 'Preview'}</button><button type="button" disabled={uploading} onClick={() => dialog.current?.close()} className={button}>Done</button></div></header>

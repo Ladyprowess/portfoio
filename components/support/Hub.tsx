@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
@@ -31,7 +32,7 @@ export function FounderHero() {
           <Reveal>
             <a href="#invest" className="inline-flex items-center gap-2.5 rounded-full border border-ink-border bg-surface py-1.5 pl-1.5 pr-4 text-xs font-semibold shadow-sm transition hover:border-primary/40">
               <span className="relative flex h-6 items-center gap-1.5 rounded-full bg-primary px-2.5 text-[0.68rem] font-bold text-on-primary"><span className="relative flex h-1.5 w-1.5"><span className="absolute inset-0 animate-ping rounded-full bg-white/80" /><span className="h-1.5 w-1.5 rounded-full bg-white" /></span>Raising</span>
-              KivoraPay $500K seed round <span className="text-muted">→</span>
+              KivoraPay $500K seed round <span className="text-muted"><Glyph name="right" /></span>
             </a>
           </Reveal>
           <h1 className="mt-7 font-display text-[clamp(2.6rem,5vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
@@ -205,7 +206,7 @@ export function Theatre() {
             </dl>
             <div className="flex items-center justify-between gap-4 border-t border-ink-border bg-bg/60 px-5 py-4 md:px-7">
               <span />
-              <Link href={`/support/${order[i]}`} className="t-ink text-sm font-bold hover:underline">Read the {film.short} investment story →</Link>
+              <Link href={`/support/${order[i]}`} className="t-ink text-sm font-bold hover:underline">Read the {film.short} investment story <Glyph name="right" /></Link>
             </div>
           </div>
         </Reveal>
@@ -265,7 +266,7 @@ function VentureCard({ v, n }: { v: Venture; n: number }) {
         </div>
         <div className="mt-4 hidden flex-wrap gap-2 md:flex">{v.model.slice(0, 3).map(m => <span key={m} className="t-soft rounded-full px-3 py-1 text-[0.74rem] font-semibold">{m}</span>)}</div>
         <div className="mt-auto flex flex-wrap gap-3 pt-5 md:pt-7">
-          <Link href={`/support/${v.slug}`} className={`${btn} min-h-11 flex-1 bg-[var(--t)] px-5 py-3 text-white hover:-translate-y-0.5 hover:opacity-95 sm:flex-none`}>Explore {f.short} →</Link>
+          <Link href={`/support/${v.slug}`} className={`${btn} min-h-11 flex-1 bg-[var(--t)] px-5 py-3 text-white hover:-translate-y-0.5 hover:opacity-95 sm:flex-none`}>Explore {f.short} <Glyph name="right" /></Link>
           {v.raise ? <a href={DECK} target="_blank" rel="noopener noreferrer" className={`${btn} hidden border border-ink-border hover:border-[var(--t)] sm:inline-flex`}>View the pitch deck</a> : <a href={partner(v.name)} className={`${btn} hidden border border-ink-border hover:border-[var(--t)] sm:inline-flex`}>Discuss a partnership</a>}
         </div>
       </div>
@@ -372,7 +373,7 @@ export function Conversation() {
                   <span className={`font-head text-xs font-bold ${o.main ? 'text-on-primary/70' : 'text-primary'}`}>0{n + 1}</span>
                   <h3 className="mt-6 font-display text-2xl font-extrabold">{o.title}</h3>
                   <p className={`mt-3 text-sm leading-7 ${o.main ? 'text-on-primary/85' : 'text-muted'}`}>{o.body}</p>
-                  <span className="mt-auto pt-8 text-sm font-bold">{o.cta} <span className="inline-block transition group-hover:translate-x-1">→</span></span>
+                  <span className="mt-auto pt-8 text-sm font-bold">{o.cta} <span className="inline-block transition group-hover:translate-x-1"><Glyph name="right" /></span></span>
                 </>
                 return o.donate ? <Donate className={cls}>{body}</Donate> : <a href={o.href} className={cls}>{body}</a>
               })()}

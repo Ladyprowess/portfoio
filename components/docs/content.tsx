@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Callout, Code, CodeTabs, Endpoint, Faq, H2, Hotspots, Lifecycle, P, Params, Playground, RunCommand, Steps, Table } from './blocks'
@@ -123,7 +124,7 @@ export const pages: DocPage[] = [
             ['changelog', 'Release notes', 'What changed, who it affects and what to do next.'],
           ].map(([id, t, b]) => (
             <button key={id} type="button" onClick={() => go(id)} className="group rounded-xl border border-ink-border bg-surface p-5 text-left transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg">
-              <p className="font-display font-extrabold">{t} <span className="inline-block text-primary transition group-hover:translate-x-1">→</span></p>
+              <p className="font-display font-extrabold">{t} <span className="inline-block text-primary transition group-hover:translate-x-1"><Glyph name="right" /></span></p>
               <p className="mt-1 text-sm leading-6 text-muted">{b}</p>
             </button>
           ))}
@@ -140,7 +141,7 @@ export const pages: DocPage[] = [
             ['jenkins', 'Jenkins', 'Open source · She Code Africa', 'Documentation contributions'],
           ].map(([id, name, org, wrote]) => (
             <button key={id} type="button" onClick={() => go('projects', id)} className="group rounded-xl border border-ink-border bg-surface p-5 text-left transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lg">
-              <p className="font-display font-extrabold">{name} <span className="inline-block text-primary transition group-hover:translate-x-1">→</span></p>
+              <p className="font-display font-extrabold">{name} <span className="inline-block text-primary transition group-hover:translate-x-1"><Glyph name="right" /></span></p>
               <p className="mt-0.5 text-xs font-semibold text-muted">{org}</p>
               <p className="mt-2 text-sm leading-6 text-parchment/80">{wrote}</p>
             </button>
@@ -204,8 +205,8 @@ jobs:
               <p className="mt-2 text-[0.98rem] leading-7">{p.body}</p>
               <div className="mt-4 flex flex-wrap gap-2">{p.areas.map(a => <span key={a} className="rounded-full bg-primary/[0.08] px-3 py-1 text-xs font-semibold text-primary">{a}</span>)}</div>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink-border pt-4 text-sm">
-                <a href={p.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">{p.site} ↗</a>
-                <a href={EMAIL} className="text-muted hover:text-parchment">Ask me about this work →</a>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">{p.site} <Glyph name="external" /></a>
+                <a href={EMAIL} className="text-muted hover:text-parchment">Ask me about this work <Glyph name="right" /></a>
               </div>
             </div>
           </section>
@@ -567,8 +568,8 @@ main()` }} />
       <>
         <H2 id="get-in-touch">Get in touch</H2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <a href={EMAIL} className="rounded-xl bg-primary p-5 text-on-primary transition hover:-translate-y-0.5 hover:bg-primary-dim"><p className="font-display font-extrabold">Email me →</p><p className="mt-1 text-sm text-on-primary/80">hello@ladyprowess.com</p></a>
-          <Link href="/recruiter" className="rounded-xl border border-ink-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-primary/50"><p className="font-display font-extrabold">Recruiter view →</p><p className="mt-1 text-sm text-muted">Experience, CV and contact on one page.</p></Link>
+          <a href={EMAIL} className="rounded-xl bg-primary p-5 text-on-primary transition hover:-translate-y-0.5 hover:bg-primary-dim"><p className="font-display font-extrabold">Email me <Glyph name="right" /></p><p className="mt-1 text-sm text-on-primary/80">hello@ladyprowess.com</p></a>
+          <Link href="/recruiter" className="rounded-xl border border-ink-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-primary/50"><p className="font-display font-extrabold">Recruiter view <Glyph name="right" /></p><p className="mt-1 text-sm text-muted">Experience, CV and contact on one page.</p></Link>
         </div>
       </>
     ),

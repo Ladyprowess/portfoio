@@ -14,7 +14,7 @@ import { highlight } from './highlight'
 
 const KEY = 'sk_test_relay_4eC39HqLyjWD'
 
-export type Line = { kind: 'in' | 'out' | 'err' | 'ok' | 'dim' | 'json'; text: string }
+export type Line = { kind: 'in' | 'out' | 'err' | 'ok' | 'dim' | 'json'; text: string; passed?: boolean }
 type ShellApi = { run: (cmd: string) => void; open: () => void; exec: (cmd: string, onLines: (lines: Line[]) => void) => Promise<void> }
 
 const ShellContext = createContext<ShellApi>({ run: () => {}, open: () => {}, exec: async () => {} })
@@ -201,7 +201,7 @@ export function ShellProvider({ go, pages, children }: { go: (id: string) => voi
         if (sub === 'test') {
           await wait(500)
           print({ kind: 'out', text: '\n  Counter' })
-          await wait(600); print({ kind: 'ok', text: '    ✔ increases by one (38ms)' })
+          await wait(600); print({ kind: 'ok', passed: true, text: 'increases by one (38ms)' })
           print({ kind: 'out', text: '\n  1 passing (412ms)' })
           return
         }

@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -13,7 +14,7 @@ function Preview({ skill }: { skill: typeof specialties[number]['key'] }) {
     case 'video': return <>
       <Image src="/films/bitterness-3.jpg" alt="" fill sizes={sizes} priority className="object-cover" />
       <Image src="/films/bitterness-5.jpg" alt="" fill sizes={sizes} className="alternate-shot object-cover" />
-      <span className="film-play">▶</span>
+      <span className="film-play"><Glyph name="play" /></span>
     </>
     case 'writing': return <div className="relay-preview">
       <strong>Relay API</strong><span>Developer documentation</span>
@@ -24,7 +25,7 @@ function Preview({ skill }: { skill: typeof specialties[number]['key'] }) {
       <span className="prompt-overlay">Hold on the customer’s reaction.<i /></span>
     </>
     case 'automation': return <div className="tool-preview">
-      <span>● ● ●</span><code><b>$</b> python process-recordings.py</code>
+      <span><Glyph name="dot" /> <Glyph name="dot" /> <Glyph name="dot" /></span><code><b>$</b> python process-recordings.py</code>
       <span>Track sensitive text</span><span>Blur private details</span><span>Export video</span>
     </div>
     case 'business': return <div className="pay-preview">
@@ -51,7 +52,7 @@ export default function Welcome() {
     <nav className="project-gallery" aria-label="Browse my portfolio by specialty">
       {visible.map(item => <motion.a layout={!reduce} initial={false} transition={{duration:.35}} href={item.href} key={item.key}>
         <div className={'project-preview preview-' + item.key} aria-hidden="true"><Preview skill={item.key} /></div>
-        <h2>{item.name}<span aria-hidden="true">↗</span></h2>
+        <h2>{item.name}<span aria-hidden="true"><Glyph name="external" /></span></h2>
         <p>{item.description}</p>
       </motion.a>)}
     </nav>

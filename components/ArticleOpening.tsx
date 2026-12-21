@@ -1,3 +1,4 @@
+import Glyph from '@/components/Glyph'
 import { ArticleLanguageSwitch, ArticleLanguageText } from '@/components/ArticleLanguage'
 import Link from 'next/link'
 import ScrollCue from '@/components/ScrollCue'
@@ -29,7 +30,7 @@ export default function ArticleOpening({
         href="/blog"
         className="inline-flex min-h-11 self-start items-center font-head text-xs font-bold uppercase tracking-widest text-muted transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
       >
-        ← All posts
+        <Glyph name="left" /> All posts
       </Link>
       <ArticleLanguageSwitch />
 

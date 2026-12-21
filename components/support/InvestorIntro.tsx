@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -22,14 +23,14 @@ export function InvestorIntro() {
       <div className="mx-auto max-w-[1240px]">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ink-border pb-5 text-xs">
           <p className="font-head font-bold uppercase tracking-[0.18em]">The venture portfolio <span className="mx-3 text-muted">/</span> Ngozi Peace Unegbu</p>
-          <a href="#invest" className="flex min-h-10 items-center gap-2 font-semibold text-primary"><span className="h-2 w-2 rounded-full bg-primary" />KivoraPay · Seed round open ↗</a>
+          <a href="#invest" className="flex min-h-10 items-center gap-2 font-semibold text-primary"><span className="h-2 w-2 rounded-full bg-primary" />KivoraPay · Seed round open <Glyph name="external" /></a>
         </div>
         <div className="grid gap-12 pb-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted">Three businesses. Practical problems. Room to grow.</p>
             <h1 className="mt-6 font-display text-[clamp(3rem,6.4vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.045em]">Built from life.<br /><span className="text-primary">Ready for<br className="hidden lg:block" /> what’s next.</span></h1>
             <p className="mt-7 max-w-lg text-base leading-8 text-muted">Making crypto useful. Helping people build businesses and careers. Bringing brands into the real world. Explore what I’m building-and where your support can make a difference.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><a href="#films" className={`${button} bg-primary text-on-primary hover:bg-primary-dim`}>See the ventures <span aria-hidden>↓</span></a><a href={MEETING} className={`${button} border border-ink-border hover:bg-bg`}>Let’s talk <span aria-hidden>↗</span></a></div>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#films" className={`${button} bg-primary text-on-primary hover:bg-primary-dim`}>See the ventures <span aria-hidden><Glyph name="down" /></span></a><a href={MEETING} className={`${button} border border-ink-border hover:bg-bg`}>Let’s talk <span aria-hidden><Glyph name="external" /></span></a></div>
             <div className="mt-10 flex items-center gap-4 border-t border-ink-border pt-6"><Image src="/personal%20photo/headshot2.png" alt="Ngozi Peace Unegbu" width={52} height={52} className="h-14 w-14 rounded-full object-cover object-top" /><p className="text-sm"><b className="block">Ngozi Peace Unegbu</b><span className="mt-1 block text-muted">Founder · 9+ years writing, marketing and building</span></p></div>
           </Reveal>
           <Reveal delay={0.15}>
@@ -38,7 +39,7 @@ export function InvestorIntro() {
               {ventures.map((v, n) => {
                 const story = investmentStories[v.slug]
                 return <Link href={`/support/${v.slug}`} key={v.slug} style={toneVars(films[v.slug].tone)} className="group block border-b border-ink-border py-6 last:border-0 last:pb-2">
-                  <div className="flex items-center justify-between gap-4"><span className="t-ink text-xs font-bold uppercase tracking-widest">0{n + 1} / {story.category}</span><span className="text-muted transition-transform group-hover:translate-x-1" aria-hidden>↗</span></div>
+                  <div className="flex items-center justify-between gap-4"><span className="t-ink text-xs font-bold uppercase tracking-widest">0{n + 1} / {story.category}</span><span className="text-muted transition-transform group-hover:translate-x-1" aria-hidden><Glyph name="external" /></span></div>
                   <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight">{v.name}</h2>
                   <p className="mt-2 text-sm leading-6 text-muted">{n === 0 ? 'From crypto in a wallet to bills paid and business moving.' : n === 1 ? 'From a business or career goal to tools, skills and practical help.' : 'From a brand idea to merchandise people can wear, use and keep.'}</p>
                   <span className="t-ink mt-4 inline-block text-xs font-bold">{v.raise ? `${v.raise.amount} seed round` : 'Partnership opportunities'}</span>
@@ -59,9 +60,9 @@ export function SupportImpact({ slug }: { slug?: string }) {
   const v = ventures.find(item => item.slug === (slug ?? selected))!
   const story = investmentStories[v.slug]
   const steps = [
-    { title: 'You bring', text: story.support, icon: '↗' },
-    { title: 'We put it to work', text: story.work, icon: '◎' },
-    { title: 'The goal', text: story.outcome, icon: '→' },
+    { title: 'You bring', text: story.support, icon: <Glyph name="external" /> },
+    { title: 'We put it to work', text: story.work, icon: <Glyph name="target" /> },
+    { title: 'The goal', text: story.outcome, icon: <Glyph name="right" /> },
   ]
   return <section id="support-impact" style={toneVars(films[v.slug].tone)} className="scroll-mt-24 border-y border-ink-border bg-surface px-6 py-20 sm:px-8 md:px-16 md:py-24">
     <div className="mx-auto max-w-[1240px]">
@@ -73,7 +74,7 @@ export function SupportImpact({ slug }: { slug?: string }) {
           {active === n && <motion.span key={v.slug} initial={{ scaleX: reduce ? 1 : 0 }} animate={{ scaleX: 1 }} transition={{ duration: reduce ? 0 : 0.7 }} className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[var(--t)]" />}
         </button>)}
       </div>
-      <div className="mt-6 grid gap-6 rounded-2xl bg-bg p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center"><div><p className="text-xs font-bold uppercase tracking-widest text-muted">A useful first conversation</p><p className="mt-2 max-w-2xl text-sm leading-7">{story.question}. Let’s discuss the evidence, priorities and the role you could play.</p></div><a href={v.raise ? DECK : partner(v.name)} target={v.raise ? '_blank' : undefined} rel="noopener noreferrer" className={`${button} bg-[var(--t)] text-white hover:opacity-90`}>{v.raise ? 'View the investor deck' : 'Explore a partnership'} ↗</a></div>
+      <div className="mt-6 grid gap-6 rounded-2xl bg-bg p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center"><div><p className="text-xs font-bold uppercase tracking-widest text-muted">A useful first conversation</p><p className="mt-2 max-w-2xl text-sm leading-7">{story.question}. Let’s discuss the evidence, priorities and the role you could play.</p></div><a href={v.raise ? DECK : partner(v.name)} target={v.raise ? '_blank' : undefined} rel="noopener noreferrer" className={`${button} bg-[var(--t)] text-white hover:opacity-90`}>{v.raise ? 'View the investor deck' : 'Explore a partnership'} <Glyph name="external" /></a></div>
     </div>
   </section>
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { motion } from 'framer-motion'
 import { useEffect, type ReactNode } from 'react'
 import { SOURCES, type Lead, type LeadStatus } from '@/lib/outreach'
@@ -93,12 +94,12 @@ export function Pager({ page, total, onPage }: { page: number; total: number; on
   return <nav aria-label="Pages" className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
     <span className="text-xs text-muted">{from}–{to} of {total}</span>
     <span className="flex items-center gap-1">
-      <button onClick={() => onPage(page - 1)} disabled={page === 1} className="rounded-full border border-ink-border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">← Prev</button>
+      <button onClick={() => onPage(page - 1)} disabled={page === 1} className="rounded-full border border-ink-border px-3 py-1.5 text-xs font-semibold disabled:opacity-40"><Glyph name="left" /> Prev</button>
       {nums.map((n, i) => <span key={n} className="flex items-center gap-1">
         {i > 0 && n - nums[i - 1] > 1 && <span className="px-1 text-muted">…</span>}
         <button onClick={() => onPage(n)} aria-current={n === page ? 'page' : undefined} className={`h-8 min-w-8 rounded-full px-2 text-xs font-semibold ${n === page ? 'bg-primary text-on-primary' : 'hover:bg-surface-2'}`}>{n}</button>
       </span>)}
-      <button onClick={() => onPage(page + 1)} disabled={page === pages} className="rounded-full border border-ink-border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">Next →</button>
+      <button onClick={() => onPage(page + 1)} disabled={page === pages} className="rounded-full border border-ink-border px-3 py-1.5 text-xs font-semibold disabled:opacity-40">Next <Glyph name="right" /></button>
     </span>
   </nav>
 }

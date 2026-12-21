@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -73,7 +74,7 @@ export default function Awards() {
         {selectedAward && (
           <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0D1117]/90 p-4 backdrop-blur-sm md:p-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={selectedAward.title} onClick={() => setSelectedAward(null)}>
             <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.2 }} className="w-full max-w-5xl overflow-hidden rounded-3xl bg-surface" onClick={(event) => event.stopPropagation()}>
-              <div className="flex items-center justify-between gap-5 border-b border-ink-border px-5 py-4 md:px-7"><div><p className="text-xs font-semibold text-primary">{selectedAward.brand}</p><h2 className="mt-1 font-display text-lg font-bold">{selectedAward.title}</h2></div><button type="button" onClick={() => setSelectedAward(null)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink-border text-xl" aria-label="Close certificate">×</button></div>
+              <div className="flex items-center justify-between gap-5 border-b border-ink-border px-5 py-4 md:px-7"><div><p className="text-xs font-semibold text-primary">{selectedAward.brand}</p><h2 className="mt-1 font-display text-lg font-bold">{selectedAward.title}</h2></div><button type="button" onClick={() => setSelectedAward(null)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink-border text-xl" aria-label="Close certificate"><Glyph name="close" /></button></div>
               <div className="relative max-h-[78vh] aspect-[2000/1414] bg-surface-2"><Image src={selectedAward.src} alt={selectedAward.alt} fill priority className="object-contain p-3 md:p-6" sizes="(max-width: 1024px) 100vw, 1024px" /></div>
             </motion.div>
           </motion.div>

@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { motion, useReducedMotion } from 'framer-motion'
 import { services } from '@/lib/services-content'
 import { TypeHeading } from '@/components/home/Motion'
@@ -22,15 +23,15 @@ export default function ServiceScene({ service: s, index, onStart }: { service: 
 
         <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
           {s.includes.map((item, i) => <motion.li key={item} initial={reduce ? false : { opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: i * 0.1 }}
-            className="flex items-start gap-2.5 text-sm"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-primary text-[11px] text-on-primary">✓</span>{item}</motion.li>)}
+            className="flex items-start gap-2.5 text-sm"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-primary text-[11px] text-on-primary"><Glyph name="check" /></span>{item}</motion.li>)}
         </ul>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => onStart(s.intent)} className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-[0_10px_30px_-10px_rgb(var(--primary)/.6)] transition hover:bg-primary-dim">I need this →</button>
+          <button type="button" onClick={() => onStart(s.intent)} className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-[0_10px_30px_-10px_rgb(var(--primary)/.6)] transition hover:bg-primary-dim">I need this <Glyph name="right" /></button>
           <details className="group">
-            <summary className="cursor-pointer list-none rounded-full border border-ink-border px-5 py-3 text-sm font-semibold transition hover:border-muted">{s.proofTitle} <span className="inline-block text-primary transition-transform group-open:rotate-45">+</span></summary>
+            <summary className="cursor-pointer list-none rounded-full border border-ink-border px-5 py-3 text-sm font-semibold transition hover:border-muted">{s.proofTitle} <span className="inline-block text-primary transition-transform group-open:rotate-45"><Glyph name="add" /></span></summary>
             <ul className="mt-3 flex max-w-xl flex-wrap gap-2">
-              {s.proof.map(p => <li key={p.href}><a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-ink-border bg-bg px-3 py-1.5 text-xs transition hover:border-primary hover:text-primary">{p.label} ↗</a></li>)}
+              {s.proof.map(p => <li key={p.href}><a href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-ink-border bg-bg px-3 py-1.5 text-xs transition hover:border-primary hover:text-primary">{p.label} <Glyph name="external" /></a></li>)}
             </ul>
           </details>
         </div>

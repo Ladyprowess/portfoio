@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -67,7 +68,7 @@ export default function Journey() {
       <div className="mx-auto w-full max-w-[1320px] px-5 pt-14 md:px-8 md:pt-20 lg:pt-16">
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end md:gap-4">
           <div><p className="font-head text-[11px] uppercase tracking-[.14em] text-accent-invert">My story</p><TypeHeading className="mt-3 max-w-xl font-display text-3xl font-semibold tracking-[-.04em] md:text-[2.9rem] md:leading-[1.05]" text="It started on a phone screen." /></div>
-          <a href="/blog/from-a-phone-screen-to-a-movement" className="text-sm font-semibold text-accent-invert hover:underline">Read the full story →</a>
+          <a href="/blog/from-a-phone-screen-to-a-movement" className="text-sm font-semibold text-accent-invert hover:underline">Read the full story <Glyph name="right" /></a>
         </div>
       </div>
 
@@ -82,13 +83,13 @@ export default function Journey() {
       </motion.div>
       {/* Carousel controls (phones and tablets) */}
       <div className="-mt-6 flex items-center gap-3 px-5 pb-14 md:-mt-10 md:px-8 lg:hidden" role="group" aria-label="Choose a year">
-        <button type="button" onClick={() => { hold(); release(); goTo((index - 1 + journey.length) % journey.length) }} aria-label="Previous year" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-invert transition hover:border-accent-invert">←</button>
+        <button type="button" onClick={() => { hold(); release(); goTo((index - 1 + journey.length) % journey.length) }} aria-label="Previous year" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border-invert transition hover:border-accent-invert"><Glyph name="left" /></button>
         <div className="flex flex-1 items-center justify-center gap-1.5">
           {journey.map((m, i) => <button key={m.year} type="button" onClick={() => { hold(); release(); goTo(i) }} aria-label={`Show ${m.year}`} aria-pressed={i === index}
             className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-6 bg-accent-invert' : 'w-1.5 bg-on-panel/25'}`} />)}
         </div>
         <span className="w-12 text-center font-head text-xs text-accent-invert">{journey[index].year}</span>
-        <button type="button" onClick={() => { hold(); release(); goTo((index + 1) % journey.length) }} aria-label="Next year" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-invert text-panel transition hover:opacity-90">→</button>
+        <button type="button" onClick={() => { hold(); release(); goTo((index + 1) % journey.length) }} aria-label="Next year" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-invert text-panel transition hover:opacity-90"><Glyph name="right" /></button>
       </div>
 
       {/* Progress: the pen nib writes along the line as you scroll */}

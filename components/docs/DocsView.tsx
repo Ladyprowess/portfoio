@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import HolidayMarquee from '@/components/HolidayMarquee'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -68,14 +69,14 @@ export default function DocsView() {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <a href="/" aria-label="Lady Prowess home" className="hidden shrink-0 sm:block"><Image src="/Logo-blue.png" alt="Lady Prowess" width={130} height={34} className="site-logo h-7 w-auto" /></a>
           <span aria-hidden="true" className="hidden h-6 w-px bg-ink-border sm:block" />
-          <button type="button" onClick={() => setMenu(true)} className="flex h-10 items-center gap-2 rounded-lg border border-ink-border px-3 text-sm font-semibold lg:hidden" aria-label="Open documentation menu">☰ <span className="max-w-[40vw] truncate">{page.title}</span></button>
+          <button type="button" onClick={() => setMenu(true)} className="flex h-10 items-center gap-2 rounded-lg border border-ink-border px-3 text-sm font-semibold lg:hidden" aria-label="Open documentation menu"><Glyph name="menu" /> <span className="max-w-[40vw] truncate">{page.title}</span></button>
           <p className="hidden text-sm font-semibold lg:block">Documentation</p>
           <span className="hidden items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1 text-[0.7rem] font-bold text-success sm:flex"><span className="relative flex h-1.5 w-1.5"><span className="absolute inset-0 animate-ping rounded-full bg-success" /><span className="h-1.5 w-1.5 rounded-full bg-success" /></span>Live</span>
           <button type="button" onClick={() => setSearch(true)} className="ml-auto flex h-10 w-full max-w-[280px] items-center gap-2 rounded-lg border border-ink-border bg-bg px-3 text-sm text-muted transition hover:border-primary/40">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
-            Search docs<kbd className="ml-auto hidden rounded border border-ink-border px-1.5 font-head text-[0.65rem] sm:inline">⌘K</kbd>
+            Search docs<kbd className="ml-auto hidden rounded border border-ink-border px-1.5 font-head text-[0.65rem] sm:inline"><span className="sr-only">Command </span><Glyph name="command" />K</kbd>
           </button>
-          <a href="/work" className="hidden shrink-0 text-sm font-semibold text-muted transition hover:text-parchment md:block">← Back to portfolio</a>
+          <a href="/work" className="hidden shrink-0 text-sm font-semibold text-muted transition hover:text-parchment md:block"><Glyph name="left" /> Back to portfolio</a>
         </div>
       </header>
 
@@ -89,7 +90,7 @@ export default function DocsView() {
         <article className="min-w-0 py-10 md:py-14">
           <AnimatePresence mode="wait">
             <motion.div key={page.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className={page.wide ? 'max-w-none' : 'max-w-[760px]'}>
-              <p className="text-xs font-semibold text-muted">{page.group} <span className="mx-1">›</span> <span className="text-parchment">{page.title}</span></p>
+              <p className="text-xs font-semibold text-muted">{page.group} <span className="mx-1"><Glyph name="chevron" /></span> <span className="text-parchment">{page.title}</span></p>
               <h1 className="mt-3 font-display text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.02em]">{page.title}</h1>
               <p className="mt-4 text-[1.08rem] leading-8 text-muted">{page.lead}</p>
               <div className="mt-10">{page.body({ lang, setLang, go, origin })}</div>
@@ -111,7 +112,7 @@ export default function DocsView() {
         {menu && (
           <motion.div className="fixed inset-0 z-[90] bg-black/40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenu(false)}>
             <motion.div onClick={e => e.stopPropagation()} initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="h-full w-[82%] max-w-[320px] overflow-y-auto bg-surface p-6 shadow-2xl">
-              <div className="mb-6 flex items-center justify-between"><p className="font-bold">Documentation</p><button type="button" onClick={() => setMenu(false)} aria-label="Close menu" className="h-9 w-9 rounded-full bg-surface-2">✕</button></div>
+              <div className="mb-6 flex items-center justify-between"><p className="font-bold">Documentation</p><button type="button" onClick={() => setMenu(false)} aria-label="Close menu" className="h-9 w-9 rounded-full bg-surface-2"><Glyph name="close" /></button></div>
               <Sidebar active={page.id} go={go} />
             </motion.div>
           </motion.div>
@@ -193,7 +194,7 @@ function PageLink({ p, dir, go }: { p: DocPage; dir: 'Previous' | 'Next'; go: (i
   return (
     <button type="button" onClick={() => go(p.id)} className={`group rounded-xl border border-ink-border p-4 transition hover:border-primary/50 hover:shadow-md ${dir === 'Next' ? 'text-right sm:col-start-2' : 'text-left'}`}>
       <p className="text-xs text-muted">{dir}</p>
-      <p className="mt-1 font-bold text-primary">{dir === 'Previous' && '← '}{p.title}{dir === 'Next' && ' →'}</p>
+      <p className="mt-1 font-bold text-primary">{dir === 'Previous' && <><Glyph name="left" /> </>}{p.title}{dir === 'Next' && <> <Glyph name="right" /></>}</p>
     </button>
   )
 }
@@ -237,12 +238,12 @@ function Search({ onClose, go }: { onClose: () => void; go: (id: string, anchor?
               <button type="button" onMouseEnter={() => setSel(n)} onClick={() => go(r.pid, r.anchor)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left ${n === sel ? 'bg-primary/[0.08]' : ''}`}>
                 <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-head text-[0.7rem] ${r.anchor ? 'bg-surface-2 text-muted' : 'bg-primary/10 text-primary'}`}>{r.anchor ? '#' : '¶'}</span>
                 <span className="min-w-0"><b className="block truncate text-[0.88rem]">{r.title}</b><span className="block truncate text-xs text-muted">{r.sub}</span></span>
-                {n === sel && <span className="ml-auto text-xs text-muted">↵</span>}
+                {n === sel && <span className="ml-auto text-xs text-muted"><Glyph name="enter" /></span>}
               </button>
             </li>
           ))}
         </ul>
-        <p className="border-t border-ink-border px-4 py-2.5 text-[0.7rem] text-muted">↑ ↓ to move · ↵ to open · <Link href="/" className="hover:text-parchment">Back to portfolio</Link></p>
+        <p className="border-t border-ink-border px-4 py-2.5 text-[0.7rem] text-muted"><span className="sr-only">Up and Down arrows</span><Glyph name="up" /> <Glyph name="down" /> to move · <span className="sr-only">Enter</span><Glyph name="enter" /> to open · <Link href="/" className="hover:text-parchment">Back to portfolio</Link></p>
       </motion.div>
     </motion.div>
   )

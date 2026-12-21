@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { openIntro } from './IntroVideo'
 
@@ -15,10 +16,10 @@ export default function HomeHero() {
         {skills.map(skill => <li key={skill}>{skill}</li>)}
       </ul>
       <div className="intro-actions">
-        <a href="/work">See my work <span aria-hidden="true">→</span></a>
+        <a href="/work">See my work <span aria-hidden="true"><Glyph name="right" /></span></a>
         <a href="#contact">Let’s work together</a>
       </div>
-      <a className="intro-recruiter" href="/recruiter">Recruiter view <span aria-hidden="true">↗</span></a>
+      <a className="intro-recruiter" href="/recruiter">Recruiter view <span aria-hidden="true"><Glyph name="external" /></span></a>
     </div>
     <button type="button" aria-label="Watch my video introduction" className="intro-portrait" onClick={openIntro}>
       <Image src="/personal photo/headshot3.png" alt="" fill priority sizes="(max-width: 800px) 64px, (max-width: 1800px) 34vw, 630px" />

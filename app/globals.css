@@ -256,7 +256,8 @@ body::before {
 .blog-quiz .blog-quiz-options { margin: 0; list-style: upper-alpha; padding-left: 1.5rem; }
 .blog-quiz .blog-quiz-options li { margin: 0.3rem 0; line-height: 1.6; }
 .blog-editor .blog-quiz .blog-quiz-correct { color: rgb(var(--success)); font-weight: 700; }
-.blog-editor .blog-quiz .blog-quiz-correct::after { content: "  ✓ correct answer"; font-size: 0.75rem; }
+.blog-editor .blog-quiz .blog-quiz-correct::after { content: "correct answer"; margin-inline-start: .4em; padding-inline-start: 1.3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l5 5L20 6' stroke='%2316a34a' stroke-width='3' fill='none'/%3E%3C/svg%3E") left center / 1em no-repeat; font-size: 0.75rem; }
 .blog-quiz .blog-quiz-explanation { margin: 0.8rem 0 0; font-size: 0.92rem; line-height: 1.7; color: rgb(var(--muted)); }
 
 @media (max-width: 640px) {

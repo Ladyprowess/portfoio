@@ -1,3 +1,4 @@
+import Glyph from '@/components/Glyph'
 import { specialties } from '@/lib/specialties'
 
 export default function ServicesHero() {
@@ -9,7 +10,7 @@ export default function ServicesHero() {
       <p className="mt-4 text-muted">Choose a service to see what I deliver, explore examples or start a project.</p>
       <nav aria-label="Choose a service" className="mt-8 grid gap-x-12 md:grid-cols-2">
         {specialties.map((s) => <a key={s.key} href={`#${s.key}`} className="flex items-center justify-between gap-4 border-b border-ink-border py-4 text-base font-semibold hover:text-primary md:text-xl">
-          {s.name}<span aria-hidden="true" className="text-primary">↓</span>
+          {s.name}<span aria-hidden="true" className="text-primary"><Glyph name="down" /></span>
         </a>)}
       </nav>
     </div>

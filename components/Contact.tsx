@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import posthog from 'posthog-js'
@@ -102,7 +103,7 @@ export default function Contact() {
               className="group self-start inline-flex items-center gap-3 font-head text-[0.7rem] font-bold tracking-[0.14em] uppercase bg-primary text-bg px-8 py-4 hover:bg-primary/85 transition-colors duration-200"
             >
               Get In Touch
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1"><Glyph name="right" /></span>
             </a>
 
             {/* CV + Recommendation */}
@@ -117,7 +118,7 @@ export default function Contact() {
                   className="group inline-flex items-center gap-2 font-head text-[0.65rem] font-bold tracking-[0.12em] uppercase text-muted border border-ink-border px-4 py-2 hover:border-primary/40 hover:text-parchment transition-all duration-200"
                 >
                   {d.label}
-                  <span className="opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-200">↗</span>
+                  <span className="opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-200"><Glyph name="external" /></span>
                 </a>
               ))}
             </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
@@ -30,7 +31,7 @@ export default function VentureDetail({ venture: v }: { venture: Venture }) {
         <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(60% 70% at 100% 0%, color-mix(in srgb, var(--t) 14%, transparent), transparent 70%), radial-gradient(50% 60% at 0% 100%, color-mix(in srgb, var(--a) 12%, transparent), transparent 70%)' }} />
         <div className="relative mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <Link href="/support" className="text-xs font-semibold text-muted hover:text-parchment">← Founder portfolio</Link>
+            <Link href="/support" className="text-xs font-semibold text-muted hover:text-parchment"><Glyph name="left" /> Founder portfolio</Link>
             <Reveal><span className="relative mt-8 block h-12 w-48"><Image src={v.logo} alt={v.name} fill priority sizes="192px" className="object-contain object-left" /></span></Reveal>
             <Reveal delay={0.1}><p className={`${label} t-ink mt-8`}>{v.eyebrow}</p></Reveal>
             <Reveal delay={0.15}><h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">{v.tagline}</h1></Reveal>
@@ -38,7 +39,7 @@ export default function VentureDetail({ venture: v }: { venture: Venture }) {
             <Reveal delay={0.35}>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href={primary.href} className={`${btn} bg-[var(--t)] text-white shadow-[0_14px_30px_-12px_var(--t)] hover:-translate-y-0.5`}>{primary.text}</a>
-                {v.raise ? <a href={DECK} target="_blank" rel="noopener noreferrer" className={`${btn} border border-ink-border bg-surface hover:border-[var(--t)]`}>View the pitch deck</a> : <a href={v.website} target="_blank" rel="noopener noreferrer" className={`${btn} border border-ink-border bg-surface hover:border-[var(--t)]`}>Visit the website ↗</a>}
+                {v.raise ? <a href={DECK} target="_blank" rel="noopener noreferrer" className={`${btn} border border-ink-border bg-surface hover:border-[var(--t)]`}>View the pitch deck</a> : <a href={v.website} target="_blank" rel="noopener noreferrer" className={`${btn} border border-ink-border bg-surface hover:border-[var(--t)]`}>Visit the website <Glyph name="external" /></a>}
               </div>
               <p className="mt-6 inline-flex items-center gap-2 rounded-full t-soft px-3.5 py-1.5 text-xs font-semibold"><span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-[var(--t)] opacity-60" /><span className="h-2 w-2 rounded-full bg-[var(--t)]" /></span>{v.status}</p>
             </Reveal>
@@ -50,7 +51,7 @@ export default function VentureDetail({ venture: v }: { venture: Venture }) {
         </div>
       </section>
 
-      <nav aria-label="Venture sections" className="border-b border-ink-border bg-surface px-6 py-3"><div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-8 gap-y-1 text-sm font-semibold"><a className="inline-flex min-h-11 items-center" href="#how-it-works">How it works ↓</a><a className="inline-flex min-h-11 items-center" href="#business-case">Business model ↓</a><a className="inline-flex min-h-11 items-center" href="#support-impact">Where you fit ↓</a><a className="inline-flex min-h-11 items-center text-primary" href={v.website} target="_blank" rel="noopener noreferrer">Visit {f.short} ↗</a></div></nav>
+      <nav aria-label="Venture sections" className="border-b border-ink-border bg-surface px-6 py-3"><div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-8 gap-y-1 text-sm font-semibold"><a className="inline-flex min-h-11 items-center" href="#how-it-works">How it works <Glyph name="down" /></a><a className="inline-flex min-h-11 items-center" href="#business-case">Business model <Glyph name="down" /></a><a className="inline-flex min-h-11 items-center" href="#support-impact">Where you fit <Glyph name="down" /></a><a className="inline-flex min-h-11 items-center text-primary" href={v.website} target="_blank" rel="noopener noreferrer">Visit {f.short} <Glyph name="external" /></a></div></nav>
 
       {/* Why I built it */}
       <section className={`bg-bg ${wrap} py-20 md:py-28`}>
@@ -143,7 +144,7 @@ export default function VentureDetail({ venture: v }: { venture: Venture }) {
       <section className={`border-t border-ink-border bg-surface ${wrap} py-16`}>
         <Link href={`/support/${next.slug}`} style={toneVars(films[next.slug].tone)} className="group mx-auto flex max-w-[1240px] flex-col gap-6 rounded-[1.8rem] border border-ink-border bg-bg p-7 transition hover:border-[var(--t)] hover:shadow-xl md:flex-row md:items-center md:justify-between md:p-10">
           <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Next venture</p><p className="mt-3 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-tight">{next.tagline}</p></div>
-          <div className="flex items-center gap-5"><span className="relative block h-10 w-40"><Image src={next.logo} alt={next.name} fill sizes="160px" className="object-contain" /></span><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--t)] text-xl text-white transition group-hover:translate-x-1.5">→</span></div>
+          <div className="flex items-center gap-5"><span className="relative block h-10 w-40"><Image src={next.logo} alt={next.name} fill sizes="160px" className="object-contain" /></span><span className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--t)] text-xl text-white transition group-hover:translate-x-1.5"><Glyph name="right" /></span></div>
         </Link>
         <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-6 text-muted">Information on this page is provided for general discussion. It is not investment advice or a public offer.</p>
       </section>

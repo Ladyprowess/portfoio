@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { highlight } from './highlight'
@@ -85,7 +86,7 @@ function Result({ lines, running, onClear, dark = true }: { lines: Line[] | null
     </div>
     <div className="max-h-[360px] overflow-y-auto px-4 pb-4 font-head text-[0.78rem] leading-6">
       {(lines ?? []).filter(l => l !== status).map((l, n) => <div key={n} className={`whitespace-pre-wrap break-words ${l.kind === 'err' ? 'text-[#F87171]' : l.kind === 'ok' ? 'text-[#4ADE80]' : l.kind === 'dim' ? 'text-white/45' : 'text-white/85'}`}>
-        {l.kind === 'json' ? highlight(l.text) : l.text}
+        {l.kind === 'json' ? highlight(l.text) : l.passed ? <>{'    '}<Glyph name="check" /> {l.text}</> : l.text}
       </div>)}
     </div>
   </div>
@@ -115,7 +116,7 @@ export function CodeTabs({ samples, title, lang, onLang }: { samples: Record<str
           ))}
         </div>
         <div className="flex items-center gap-2">
-          {cmd && <button type="button" disabled={runner.running} onClick={() => runner.run(cmd)} className="rounded-md bg-[#4ADE80]/15 px-2.5 py-1 text-[0.7rem] font-bold text-[#4ADE80] transition hover:bg-[#4ADE80]/25 disabled:opacity-50">{runner.running ? 'Running…' : 'Run ▸'}</button>}
+          {cmd && <button type="button" disabled={runner.running} onClick={() => runner.run(cmd)} className="rounded-md bg-[#4ADE80]/15 px-2.5 py-1 text-[0.7rem] font-bold text-[#4ADE80] transition hover:bg-[#4ADE80]/25 disabled:opacity-50">{runner.running ? 'Running…' : <>Run <Glyph name="play" /></>}</button>}
           <CopyButton text={samples[active]} />
         </div>
       </div>
@@ -232,7 +233,7 @@ export function RunCommand({ cmd, label }: { cmd: string; label?: string }) {
   const runner = useRunner()
   return <div className="w-full">
     <button type="button" disabled={runner.running} onClick={() => runner.run(cmd)} className="group inline-flex max-w-full items-center gap-2 rounded-lg bg-[rgb(var(--code-bg))] px-3 py-2 text-left font-head text-[0.78rem] text-[rgb(var(--code-ink))] transition hover:ring-2 hover:ring-[#4ADE80]/50 disabled:opacity-60">
-      <span className="text-[#4ADE80]">$</span><span className="truncate">{label && label !== 'Run' ? label : cmd}</span><span className="ml-1 shrink-0 text-[0.68rem] font-bold text-[#4ADE80] opacity-80 group-hover:opacity-100">{runner.running ? 'Running…' : 'Run ▸'}</span>
+      <span className="text-[#4ADE80]">$</span><span className="truncate">{label && label !== 'Run' ? label : cmd}</span><span className="ml-1 shrink-0 text-[0.68rem] font-bold text-[#4ADE80] opacity-80 group-hover:opacity-100">{runner.running ? 'Running…' : <>Run <Glyph name="play" /></>}</span>
     </button>
     <Result lines={runner.lines} running={runner.running} onClear={runner.clear} dark={false} />
   </div>
@@ -246,7 +247,7 @@ export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
       {items.map((it, n) => (
         <div key={it.q}>
           <button type="button" aria-expanded={open === n} onClick={() => setOpen(open === n ? null : n)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[0.95rem] font-bold">
-            {it.q}<motion.span animate={{ rotate: open === n ? 45 : 0 }} className="text-xl text-muted">+</motion.span>
+            {it.q}<motion.span animate={{ rotate: open === n ? 45 : 0 }} className="text-xl text-muted"><Glyph name="add" /></motion.span>
           </button>
           <AnimatePresence initial={false}>
             {open === n && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden"><div className="px-5 pb-5 text-[0.92rem] leading-7 text-parchment/80">{it.a}</div></motion.div>}

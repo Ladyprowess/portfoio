@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { animate, motion, useInView, useMotionValue, useReducedMotion, type PanInfo } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { testimonials } from '@/lib/home-content'
@@ -68,8 +69,8 @@ export default function Testimonials() {
     <div className="flex items-end justify-between gap-4">
       <TypeHeading as="h3" className="font-display text-2xl font-semibold tracking-[-.03em] md:text-3xl" text="In their words" />
       <div className="flex gap-2">
-        <button type="button" onClick={() => go(index - 1)} aria-label="Previous testimonial" className="flex h-11 w-11 items-center justify-center rounded-full border border-ink-border bg-bg transition hover:border-primary hover:text-primary">←</button>
-        <button type="button" onClick={() => go(index + 1)} aria-label="Next testimonial" className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-on-primary transition hover:bg-primary-dim">→</button>
+        <button type="button" onClick={() => go(index - 1)} aria-label="Previous testimonial" className="flex h-11 w-11 items-center justify-center rounded-full border border-ink-border bg-bg transition hover:border-primary hover:text-primary"><Glyph name="left" /></button>
+        <button type="button" onClick={() => go(index + 1)} aria-label="Next testimonial" className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-on-primary transition hover:bg-primary-dim"><Glyph name="right" /></button>
       </div>
     </div>
 

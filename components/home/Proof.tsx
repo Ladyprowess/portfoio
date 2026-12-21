@@ -1,3 +1,4 @@
+import Glyph from '@/components/Glyph'
 import { ventures } from '@/lib/home-content'
 import HeroStats from './HeroStats'
 import LogoStrip from './LogoStrip'
@@ -15,7 +16,7 @@ export default function Proof() {
       <ul className="proof-ventures">
         {ventures.map(v => <li key={v.name}>
           <a href={v.href} target="_blank" rel="noopener noreferrer">
-            <strong>{v.name === 'KivoraPay' ? 'Kivora Pay' : v.name} <span aria-hidden="true">↗</span></strong>
+            <strong>{v.name === 'KivoraPay' ? 'Kivora Pay' : v.name} <span aria-hidden="true"><Glyph name="external" /></span></strong>
             <small>{v.body}</small>
           </a>
         </li>)}

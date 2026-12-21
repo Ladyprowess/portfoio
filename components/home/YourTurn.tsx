@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import posthog from 'posthog-js'
@@ -59,7 +60,7 @@ export default function YourTurn({ intent }: { intent: string | null }) {
         <div className="mt-7 flex flex-wrap gap-3 text-sm">
           <a href="mailto:hello@ladyprowess.com" className="font-semibold text-primary hover:underline">hello@ladyprowess.com</a>
           <span className="text-muted">·</span>
-          <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-primary">View my résumé ↗</a>
+          <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-primary">View my résumé <Glyph name="external" /></a>
         </div>
       </div>
 
@@ -84,14 +85,14 @@ export default function YourTurn({ intent }: { intent: string | null }) {
 
         <form onSubmit={e => { e.preventDefault(); send() }} className="border-t border-ink-border p-4 md:p-5">
           <div className="contact-prompts -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
-            {intents.map(i => <button key={i.key} type="button" onClick={() => setMessage(m => (m.trim() ? `${m.trim()} ${i.label}.` : `${i.label}.`))} className="shrink-0 max-w-full whitespace-normal rounded-full border border-ink-border px-3 py-1.5 text-xs text-muted transition hover:border-primary hover:text-primary">+ {i.label}</button>)}
+            {intents.map(i => <button key={i.key} type="button" onClick={() => setMessage(m => (m.trim() ? `${m.trim()} ${i.label}.` : `${i.label}.`))} className="shrink-0 max-w-full whitespace-normal rounded-full border border-ink-border px-3 py-1.5 text-xs text-muted transition hover:border-primary hover:text-primary"><Glyph name="add" /> {i.label}</button>)}
           </div>
           <label htmlFor="your-turn-message" className="sr-only">Your message</label>
           <textarea id="your-turn-message" value={message} onChange={e => setMessage(e.target.value)} rows={3} placeholder="Type your message…" className="w-full resize-none rounded-2xl border border-ink-border bg-bg px-4 py-3 text-[15px] leading-6 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
           <div className="mt-3 flex flex-col gap-3 sm:flex-row">
             <label htmlFor="your-turn-name" className="sr-only">Your name</label>
             <input id="your-turn-name" value={name} onChange={e => setName(e.target.value)} placeholder="Your name" className="min-w-0 flex-1 rounded-full border border-ink-border bg-bg px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10" />
-            <button type="submit" disabled={!ready} className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition hover:bg-primary-dim disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted">Send →</button>
+            <button type="submit" disabled={!ready} className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition hover:bg-primary-dim disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted">Send <Glyph name="right" /></button>
           </div>
           <p className="mt-2.5 text-[11px] text-muted">Opens in your email app so you can check it before it goes.</p>
         </form>

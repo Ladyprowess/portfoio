@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import posthog from 'posthog-js'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -122,7 +123,7 @@ export default function IntroVideo() {
               <div className="flex flex-wrap justify-center gap-3">
                 <button type="button" onClick={() => goTo('#contact')} className="rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8]">Let’s talk</button>
                 <a href="/work" className="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold hover:border-white/60">See what I’ve built</a>
-                <button type="button" onClick={play} className="rounded-full px-5 py-3 text-sm font-semibold text-white/70 hover:text-white">↻ Replay</button>
+                <button type="button" onClick={play} className="rounded-full px-5 py-3 text-sm font-semibold text-white/70 hover:text-white"><Glyph name="refresh" /> Replay</button>
               </div>
             </motion.div>}
           </AnimatePresence>

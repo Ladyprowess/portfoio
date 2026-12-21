@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import posthog from 'posthog-js'
 import { useState, type ReactNode } from 'react'
@@ -71,7 +72,7 @@ export default function RecruiterView() {
             <ul className="mt-3 space-y-2">
               {e.points.map(pt => <li key={pt} className="relative pl-4 text-[15px] leading-7 text-parchment/85 before:absolute before:left-0 before:top-[13px] before:h-1 before:w-1 before:rounded-full before:bg-muted">{pt}</li>)}
             </ul>
-            {e.portfolio && <a className="mt-3 inline-block text-sm font-semibold text-primary hover:underline" href={e.portfolio}>Watch raw AI clips →</a>}
+            {e.portfolio && <a className="mt-3 inline-block text-sm font-semibold text-primary hover:underline" href={e.portfolio}>Watch raw AI clips <Glyph name="right" /></a>}
           </li>)}
         </ol>
       </Section>
@@ -98,12 +99,12 @@ export default function RecruiterView() {
         <ul className="space-y-4">
           {projects.map(p => <li key={p.title}>
             <p className="text-[15px] font-semibold">
-              {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title} ↗</a> : p.title}
+              {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title} <Glyph name="external" /></a> : p.title}
             </p>
             <p className="mt-0.5 text-[15px] leading-6 text-muted">{p.text}</p>
           </li>)}
         </ul>
-        <a href="/work" className="mt-5 inline-block text-sm font-semibold text-primary hover:underline print:hidden">See my work →</a>
+        <a href="/work" className="mt-5 inline-block text-sm font-semibold text-primary hover:underline print:hidden">See my work <Glyph name="right" /></a>
       </Section>
 
       <Section title="Education">
@@ -130,7 +131,7 @@ export default function RecruiterView() {
       <p className="mt-14 text-center text-sm text-muted print:hidden">
         <a href="/" className="font-semibold text-primary hover:underline">See the full portfolio</a>
         <span className="mx-2" aria-hidden="true">·</span>
-        <button type="button" onClick={copyLink} className="font-semibold text-primary hover:underline">{copied ? '✓ Link copied' : 'Copy link'}</button>
+        <button type="button" onClick={copyLink} className="font-semibold text-primary hover:underline">{copied ? <><Glyph name="check" /> Link copied</> : 'Copy link'}</button>
       </p>
     </article>
   </main>

@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Image from 'next/image'
@@ -91,7 +92,7 @@ export default function About() {
                 className="group inline-flex items-center gap-2 font-head text-[0.68rem] font-bold tracking-[0.14em] uppercase text-primary hover:text-parchment focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg transition-colors duration-200 mt-8"
               >
                 Read My Full Story
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                <span className="transition-transform duration-300 group-hover:translate-x-1"><Glyph name="right" /></span>
               </a>
             </Reveal>
           </div>

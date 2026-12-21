@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
@@ -92,7 +93,7 @@ export default function Nav({ home = false }: { home?: boolean }) {
             href="mailto:hello@ladyprowess.com"
             className="inline-flex items-center gap-2 font-display text-[0.85rem] font-bold text-on-primary bg-primary px-5 py-2.5 hover:bg-primary-dim focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg transition-colors duration-200"
           >
-            Let&apos;s Work Together →
+            Let&apos;s Work Together <Glyph name="right" />
           </a>}
         </div>
 

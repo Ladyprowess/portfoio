@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -197,7 +198,7 @@ export default function EmailWorkspace() {
         <p className="font-head text-[11px] uppercase tracking-[.14em] text-primary">Private · Email</p>
         <h1 className="mt-3 font-display text-2xl font-semibold tracking-[-.03em]">Your email isn’t set up yet</h1>
         <p className="mt-3 text-sm leading-6 text-muted">{setupError}</p>
-        <p className="mt-3 text-sm leading-6 text-muted">If this is the first time, open Supabase → SQL Editor, paste everything in <code className="rounded bg-surface-2 px-1.5 py-0.5 text-xs">supabase/outreach.sql</code> and press Run. Then try again.</p>
+        <p className="mt-3 text-sm leading-6 text-muted">If this is the first time, open Supabase <Glyph name="right" /> SQL Editor, paste everything in <code className="rounded bg-surface-2 px-1.5 py-0.5 text-xs">supabase/outreach.sql</code> and press Run. Then try again.</p>
         <button onClick={() => { setSetupError(''); load() }} className="mt-5 flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-dim"><Icon name="refresh" />Try again</button>
       </div> : <div className="space-y-3">{[0, 1, 2, 3].map(i => <div key={i} className="h-16 animate-pulse rounded-2xl bg-surface-2" />)}</div>}
     </div>
@@ -420,7 +421,7 @@ function SentList({ emails, events, leads, onOpen, onAdd }: { emails: (SentEmail
               {clicked.has(e.id) && <span className="rounded-full bg-primary px-2 py-0.5 font-semibold text-on-primary">Clicked</span>}
             </span>}
             <button onClick={() => onOpen(e.id)} aria-label="View email" className="hidden shrink-0 text-muted hover:text-primary md:block"><Icon name="chevronRight" /></button>
-            {addable && <button onClick={() => onAdd(e.id, e.recipients![0])} className="shrink-0 rounded-full border border-ink-border px-3 py-1.5 text-[11px] font-semibold hover:border-primary hover:text-primary">+ Add to contacts</button>}
+            {addable && <button onClick={() => onAdd(e.id, e.recipients![0])} className="shrink-0 rounded-full border border-ink-border px-3 py-1.5 text-[11px] font-semibold hover:border-primary hover:text-primary"><Glyph name="add" /> Add to contacts</button>}
           </li>
         })}
       </ul>

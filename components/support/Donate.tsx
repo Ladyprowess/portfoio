@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
@@ -75,7 +76,7 @@ export default function Donate({ className, children }: { className: string; chi
                   <h2 id="donate-title" className="mt-2 font-display text-2xl font-extrabold">Donate to our cause</h2>
                   <p className="mt-2 text-sm leading-6 text-muted">Choose how you would like to give. Every contribution goes into building the ventures.</p>
                 </div>
-                <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted transition hover:text-parchment">✕</button>
+                <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted transition hover:text-parchment"><Glyph name="close" /></button>
               </div>
               <ul className="mt-6 space-y-3">
                 {methods.map((m, n) => (

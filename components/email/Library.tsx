@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useEffect, useRef, useState } from 'react'
 import { apolloToLead, parseCsv } from '@/lib/csv'
 import { personalise, SOURCES, type Lead, type OutreachSettings, type Template } from '@/lib/outreach'
@@ -25,7 +26,7 @@ export function TemplatesView({ templates, sample, onSave, onDelete }: { templat
   return <div className="space-y-4">
     <div className="flex flex-wrap gap-2">
       {templates.map(t => <button key={t.id} onClick={() => setId(t.id)} className={`rounded-full border px-3.5 py-2 text-sm transition ${t.id === id ? 'border-primary bg-primary/10 font-semibold text-primary' : 'border-ink-border bg-surface hover:border-muted'}`}>{t.name}</button>)}
-      <button onClick={() => { setId(null); setDraft({ name: 'New template', subject: '', body: '' }) }} className="rounded-full border border-dashed border-ink-border px-3.5 py-2 text-sm font-semibold text-primary hover:border-primary">+ New template</button>
+      <button onClick={() => { setId(null); setDraft({ name: 'New template', subject: '', body: '' }) }} className="rounded-full border border-dashed border-ink-border px-3.5 py-2 text-sm font-semibold text-primary hover:border-primary"><Glyph name="add" /> New template</button>
     </div>
     <div className="grid gap-4 xl:grid-cols-2">
       <div className="space-y-3 rounded-2xl border border-ink-border bg-surface p-5">
@@ -95,7 +96,7 @@ export function AddContactsPanel({ onClose, onAdd, onImport }: {
           <input type="email" value={x} onChange={e => setExtra(extra.map((v, j) => j === i ? e.target.value : v))} placeholder="Another email address" className={field} />
           <button type="button" onClick={() => setExtra(extra.filter((_, j) => j !== i))} aria-label="Remove this email" className="shrink-0 rounded-full p-2 text-muted hover:text-[#DC2626]"><Icon name="x" className="h-4 w-4" /></button>
         </div>)}
-        {extra.length < 5 && <button type="button" onClick={() => setExtra([...extra, ''])} className="text-sm font-semibold text-primary hover:underline">+ Add another email</button>}
+        {extra.length < 5 && <button type="button" onClick={() => setExtra([...extra, ''])} className="text-sm font-semibold text-primary hover:underline"><Glyph name="add" /> Add another email</button>}
         {extra.length > 0 && <p className="text-xs text-muted">Every email to them goes to all of these addresses at once.</p>}
         <div className="grid grid-cols-2 gap-3">
           {([['first_name', 'First name'], ['last_name', 'Last name'], ['company', 'Company'], ['title', 'Job title']] as const).map(([k, t]) => <input key={k} value={f[k]} onChange={e => setF({ ...f, [k]: e.target.value })} placeholder={t} className={field} />)}

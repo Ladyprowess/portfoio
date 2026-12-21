@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import posthog from 'posthog-js'
 
 const doors = [
@@ -13,7 +14,7 @@ export default function Doors() {
     {doors.map(d => <a key={d.href} href={d.href} onClick={() => posthog.capture('home_door_clicked', { door: d.href })}>
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"><path d={d.icon} /></svg>
       <span><strong>{d.title}</strong><small>{d.text}</small></span>
-      <span aria-hidden="true">→</span>
+      <span aria-hidden="true"><Glyph name="right" /></span>
     </a>)}
   </nav>
 }

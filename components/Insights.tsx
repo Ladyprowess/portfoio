@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { blogPosts } from '@/lib/blog-posts'
@@ -61,7 +62,7 @@ export default function Insights() {
           <p className="mt-4 text-[0.95rem] text-muted leading-[1.8] max-w-2xl">{post.excerpt}</p>
           <div className="flex items-center gap-2 mt-6 text-primary">
             <span className="font-head text-[0.65rem] font-bold tracking-[0.1em] uppercase">Read the Story</span>
-            <span className="text-sm transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="text-sm transition-transform duration-300 group-hover:translate-x-1"><Glyph name="right" /></span>
           </div>
         </motion.a>
 

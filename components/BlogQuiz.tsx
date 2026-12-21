@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from '@/components/Glyph'
 import { useRef, useState } from "react";
 import posthog from "posthog-js";
 import { quizLetters, type BlogQuiz as BlogQuizData } from "@/lib/blog-quiz";
@@ -81,7 +82,7 @@ export default function BlogQuiz({ quiz }: { quiz: BlogQuizData }) {
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-head text-xs font-bold ${badge}`}
                 aria-hidden
               >
-                {answered && isAnswer ? "✓" : answered && isChoice ? "✕" : quizLetters[index]}
+                {answered && isAnswer ? <Glyph name="check" /> : answered && isChoice ? <Glyph name="close" /> : quizLetters[index]}
               </span>
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{option}</span>
             </button>
@@ -95,7 +96,7 @@ export default function BlogQuiz({ quiz }: { quiz: BlogQuizData }) {
             className={`mt-5 rounded-xl border p-4 md:p-5 ${correct ? "border-emerald-200 bg-emerald-50" : "border-red-200 bg-red-50"}`}
           >
             <p className={`font-display text-lg font-extrabold ${correct ? "text-emerald-900" : "text-red-900"}`}>
-              {correct ? `🎉 Correct! ${message}` : "Not quite. That answer is wrong."}
+              {correct ? <><Glyph name="celebrate" /> Correct! {message}</> : "Not quite. That answer is wrong."}
             </p>
             {!correct && (
               <p className="mt-1.5 text-[0.95rem] leading-7 text-parchment">

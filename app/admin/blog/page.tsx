@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from '@/components/Glyph'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import IgboTranslationEditor from "@/components/IgboTranslationEditor";
 import { normaliseGoogleDocsPaste, prepareBlogPaste } from "@/lib/blog-editor-paste";
@@ -1282,7 +1283,7 @@ export default function BlogCmsPage() {
                 rel="noopener noreferrer"
                 className="rounded-full border border-primary/25 bg-primary/[0.07] px-6 py-3 text-sm font-semibold text-primary"
               >
-                View live post ↗
+                View live post <Glyph name="external" />
               </a>
             )}
             {editingStatus === "published" && (
@@ -1423,7 +1424,7 @@ export default function BlogCmsPage() {
                             aria-label={`Remove option ${quizLetters[index]}`}
                             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-lg text-muted hover:bg-red-50 hover:text-red-600"
                           >
-                            ×
+                            <Glyph name="close" />
                           </button>
                         )}
                       </div>
@@ -1440,7 +1441,7 @@ export default function BlogCmsPage() {
                       }
                       className="mt-3 rounded-full border border-ink-border px-4 py-2 text-xs font-semibold hover:border-primary"
                     >
-                      + Add option
+                      <Glyph name="add" /> Add option
                     </button>
                   )}
                 </fieldset>

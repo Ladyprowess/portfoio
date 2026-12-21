@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { AnimatePresence, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
@@ -148,7 +149,7 @@ export function Film({ scenes, tone, label, onEnded, autoplay = true, chapters =
           {scenes.map((s, n) => (
             <li key={s.key}>
               <button type="button" aria-pressed={n === i} onClick={() => go(n)} className={`relative flex min-h-11 w-full items-center gap-3 overflow-hidden rounded-xl px-3 py-2 text-left text-sm transition ${n === i ? 't-soft font-bold' : 'text-muted hover:bg-surface-2'}`}>
-                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-head text-[0.62rem] font-bold ${n < i ? 'bg-[var(--t)] text-white' : n === i ? 'bg-surface text-parchment ring-2 ring-[var(--t)]' : 'bg-surface-2'}`}>{n < i ? '✓' : n + 1}</span>
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-head text-[0.62rem] font-bold ${n < i ? 'bg-[var(--t)] text-white' : n === i ? 'bg-surface text-parchment ring-2 ring-[var(--t)]' : 'bg-surface-2'}`}>{n < i ? <Glyph name="check" /> : n + 1}</span>
                 <span className="flex-1">{s.kicker}</span>
                 {n === i && <span className="absolute inset-x-3 bottom-0 h-[2px] overflow-hidden rounded-full bg-ink-border"><Bar progress={progress} /></span>}
               </button>

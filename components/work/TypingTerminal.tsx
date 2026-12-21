@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { motion, useReducedMotion } from 'framer-motion'
 
 type Tool = { id: string; cmd?: string; name: string; summary: string }
@@ -18,7 +19,7 @@ export default function TypingTerminal({ tools }: { tools: Tool[] }) {
     <div className="space-y-4 p-4 font-head text-[12px] leading-5">
       {tools.map((t, n) => <motion.div key={t.id} {...line(n * 2)}>
         <p className="break-all"><span className="text-[#28C840]">$</span> {t.cmd}</p>
-        <motion.p {...line(n * 2 + 1)} className="mt-1 font-body text-[13px] leading-5 text-white/70"><span className="font-semibold text-white">✓ {t.name}.</span> {t.summary}</motion.p>
+        <motion.p {...line(n * 2 + 1)} className="mt-1 font-body text-[13px] leading-5 text-white/70"><span className="font-semibold text-white"><Glyph name="check" /> {t.name}.</span> {t.summary}</motion.p>
       </motion.div>)}
       <p><span className="text-[#28C840]">$</span> <span className="inline-block h-3.5 w-[7px] translate-y-[2px] animate-pulse bg-[#E7EDF6] motion-reduce:animate-none" /></p>
     </div>

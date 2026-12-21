@@ -1,3 +1,4 @@
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import Nav from '@/components/Nav'
@@ -45,7 +46,7 @@ export default function WorkView() {
           <p className="font-head text-[11px] uppercase tracking-[.18em] text-primary">Work</p>
           <h1 className="mt-4 font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-.045em]">Explore <span className="text-primary">my work.</span></h1>
           <p className="mt-5 max-w-md text-[15px] leading-7 text-muted md:text-base">Watch a film, follow a prompt from brief to shot, or explore the products, websites and documentation I’ve built for teams and customers.</p>
-          <a className="mt-5 inline-block font-semibold text-primary hover:underline" href="/services">Explore my services →</a>
+          <a className="mt-5 inline-block font-semibold text-primary hover:underline" href="/services">Explore my services <Glyph name="right" /></a>
         </div>
 
         {/* Three real screenshots, fanned like cards; they spread apart on hover. */}
@@ -69,11 +70,11 @@ export default function WorkView() {
       <Reveal>
         <a href={kivora.href} target="_blank" rel="noopener noreferrer" className="group grid overflow-hidden rounded-[2rem] bg-[#0E223C] text-white lg:grid-cols-[1fr_1fr]">
           <div className="flex flex-col p-7 md:p-12">
-            <span className="w-max rounded-full bg-[#84CC16]/20 px-2.5 py-1 text-[11px] font-semibold text-[#BEF264]">● Live · Product lead and builder</span>
+            <span className="w-max rounded-full bg-[#84CC16]/20 px-2.5 py-1 text-[11px] font-semibold text-[#BEF264]"><Glyph name="dot" /> Live · Product lead and builder</span>
             <h3 className="mt-5 font-display text-4xl font-semibold tracking-[-.03em] md:text-5xl">KivoraPay</h3>
             <p className="mt-4 max-w-md text-[15px] leading-7 text-white/75 md:text-base">{kivora.summary}</p>
             <p className="mt-3 text-sm text-white/55">Web app, Android app and payment automations.</p>
-            <span className="mt-8 inline-flex w-max items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0E223C] transition group-hover:bg-white/90">Visit KivoraPay ↗</span>
+            <span className="mt-8 inline-flex w-max items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0E223C] transition group-hover:bg-white/90">Visit KivoraPay <Glyph name="external" /></span>
           </div>
           <div className="relative min-h-[250px] md:min-h-[320px]"><KivoraMock /></div>
         </a>
@@ -93,18 +94,18 @@ export default function WorkView() {
             <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.02em] md:text-3xl">API references, developer guides and manuals</h3>
             <p className="mt-2 text-[15px] text-muted">The same kind of docs I wrote for zkSync, TxFusion and Rootstock.</p>
           </div>
-          <span className="shrink-0 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition group-hover:bg-primary-dim">Open the docs →</span>
+          <span className="shrink-0 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition group-hover:bg-primary-dim">Open the docs <Glyph name="right" /></span>
         </a>
       </Reveal>
       <p className="mt-12 font-head text-[11px] uppercase tracking-[.16em] text-muted">Published on</p>
       <div className="mt-4 flex flex-wrap gap-2 sm:hidden">
-        {writing.map(w => <a key={w.title} href={w.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-ink-border bg-surface px-4 py-2 text-sm font-semibold transition active:scale-95 hover:border-primary hover:text-primary">{w.title} <span className="text-primary">↗</span></a>)}
+        {writing.map(w => <a key={w.title} href={w.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-ink-border bg-surface px-4 py-2 text-sm font-semibold transition active:scale-95 hover:border-primary hover:text-primary">{w.title} <span className="text-primary"><Glyph name="external" /></span></a>)}
       </div>
       <ul className="mt-4 hidden border-t border-ink-border sm:grid sm:grid-cols-2">
         {writing.map(w => <li key={w.title} className="border-b border-ink-border sm:odd:border-r sm:odd:pr-8 sm:even:pl-8">
           <a href={w.href} target="_blank" rel="noopener noreferrer" className="group flex items-baseline justify-between gap-4 py-4">
             <span><span className="font-display text-lg font-semibold tracking-[-.01em] group-hover:text-primary">{w.title}</span><span className="mt-0.5 block text-sm text-muted">{w.description}</span></span>
-            <span className="shrink-0 text-primary">↗</span>
+            <span className="shrink-0 text-primary"><Glyph name="external" /></span>
           </a>
         </li>)}
       </ul>
@@ -124,7 +125,7 @@ export default function WorkView() {
         <Image src="/films/market.jpg" width={720} height={405} className="rounded-xl" alt="Market scene from The Akara Seller’s Crown" />
         <div><h3 className="font-display text-2xl font-semibold">AI Video Producer</h3>
           <p className="my-4 text-white/80">Explore my AI workflow, raw clips, finished films, product explainers and presenter videos.</p>
-          <span className="font-semibold group-hover:underline">Explore the video portfolio →</span></div>
+          <span className="font-semibold group-hover:underline">Explore the video portfolio <Glyph name="right" /></span></div>
       </a>
     </Section>
 
@@ -140,7 +141,7 @@ export default function WorkView() {
           <h3 className="font-display text-xl font-bold">Illustrative video prompt</h3>
           <blockquote className="border-l-2 border-primary pl-4 text-muted">Frame both characters at eye level in a busy outdoor market. Keep the seller in a yellow headwrap on the left. On the right, a man in a red cap raises a piece of akara and pauses. Hold the camera steady for five seconds in warm daylight.</blockquote>
           <p>I check the hand movement, eyelines and wardrobe against the reference frame. If the gesture feels rushed, I change the timing and compare the next take.</p>
-          <a href="/services#prompts" className="inline-block font-semibold text-primary hover:underline">Explore prompt engineering services →</a>
+          <a href="/services#prompts" className="inline-block font-semibold text-primary hover:underline">Explore prompt engineering services <Glyph name="right" /></a>
         </div>
       </div>
     </Section>
@@ -152,7 +153,7 @@ export default function WorkView() {
           <a href={l.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5 sm:py-5">
             <span className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-surface-2 sm:aspect-auto sm:h-16 sm:w-24 sm:rounded-xl"><Image src={l.image} alt="" fill sizes="(max-width: 640px) 75vw, 96px" className="object-cover" /></span>
             <span className="flex-1 px-4 pb-4 sm:p-0"><span className="font-display text-lg font-semibold tracking-[-.01em] group-hover:text-primary">{l.title}</span><span className="mt-0.5 block text-sm text-muted">{l.description}</span></span>
-            <span className="hidden shrink-0 text-primary sm:inline">↗</span>
+            <span className="hidden shrink-0 text-primary sm:inline"><Glyph name="external" /></span>
           </a>
         </li>)}
       </ul>
@@ -187,7 +188,7 @@ export default function WorkView() {
               <span className="block font-head text-[11px] uppercase tracking-[.16em] text-primary">{kicker}</span>
               <span className="mt-1.5 block font-display text-xl font-semibold tracking-[-.02em] transition-colors group-hover:text-primary md:text-2xl">{title}</span>
             </span>
-            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink-border text-lg transition group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">→</span>
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink-border text-lg transition group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary"><Glyph name="right" /></span>
           </a>
         </li>)}
       </ul>
@@ -215,11 +216,11 @@ function Row({ flip, href, image, title, tag, kind, text }: { flip: boolean; hre
       {image && <Image src={image} alt={`${title} screenshot`} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover object-top transition duration-700 group-hover:scale-[1.02]" />}
     </div>
     <div>
-      {tag && <span className={`text-xs font-semibold ${tag === 'Live' ? 'text-success' : 'text-muted'}`}>● {tag}</span>}
+      {tag && <span className={`text-xs font-semibold ${tag === 'Live' ? 'text-success' : 'text-muted'}`}><Glyph name="dot" /> {tag}</span>}
       <h3 className="mt-2 font-display text-3xl font-semibold tracking-[-.03em]">{title}</h3>
       <p className="mt-1 text-sm text-muted">{kind}</p>
       <p className="mt-4 max-w-md text-[15px] leading-7 text-parchment/85">{text}</p>
-      <span className="mt-5 inline-block text-sm font-semibold text-primary">{external ? 'Visit ↗' : 'Open →'}</span>
+      <span className="mt-5 inline-block text-sm font-semibold text-primary">{external ? <>Visit <Glyph name="external" /></> : <>Open <Glyph name="right" /></>}</span>
     </div>
   </a>
 }
@@ -237,12 +238,12 @@ function Card({ href, image, title, text, tag, small = false }: { href?: string;
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink-border bg-surface transition hover:-translate-y-0.5 hover:border-primary/40">
       <div className={`relative overflow-hidden border-b border-ink-border bg-surface-2 ${small ? 'aspect-[16/10]' : 'aspect-[16/10]'}`}>
         {image && <Image src={image} alt="" fill sizes="(max-width: 640px) 100vw, 400px" className="object-cover object-top transition duration-500 group-hover:scale-[1.03]" />}
-        {tag && <span className={`absolute bottom-3 left-3 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-semibold shadow-sm backdrop-blur ${tag === 'Live' ? 'text-success' : 'text-muted'}`}>● {tag}</span>}
+        {tag && <span className={`absolute bottom-3 left-3 rounded-full bg-surface/90 px-2.5 py-1 text-[11px] font-semibold shadow-sm backdrop-blur ${tag === 'Live' ? 'text-success' : 'text-muted'}`}><Glyph name="dot" /> {tag}</span>}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className={`font-display font-semibold tracking-[-.01em] ${small ? 'text-base' : 'text-lg'}`}>{title}</h3>
         <p className={`mt-1.5 line-clamp-2 leading-6 text-muted ${small ? 'text-[13px]' : 'text-sm'}`}>{text}</p>
-        <span className="mt-auto pt-4 text-sm font-semibold text-primary">{external ? 'Visit ↗' : 'Open →'}</span>
+        <span className="mt-auto pt-4 text-sm font-semibold text-primary">{external ? <>Visit <Glyph name="external" /></> : <>Open <Glyph name="right" /></>}</span>
       </div>
     </a>
   </Reveal>

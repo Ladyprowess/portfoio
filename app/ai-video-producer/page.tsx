@@ -1,3 +1,4 @@
+import Glyph from '@/components/Glyph'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Commercial from './Commercial'
@@ -43,7 +44,7 @@ export default function Page() {
             <div><dt>Video tools</dt><dd>Sora, Veo, Kling, Hailuo, Pika, Luma and Runway</dd></div>
             <div><dt>Team workflows</dt><dd>I use Notion and Slack to coordinate briefs and handoffs. I also use Claude Code, Python and OpenCV to automate production tasks.</dd></div>
           </dl>
-          <a className="text-primary font-semibold hover:underline" href="/recruiter">View my CV →</a>
+          <a className="text-primary font-semibold hover:underline" href="/recruiter">View my CV <Glyph name="right" /></a>
         </div>
       </div>
     </section>
@@ -51,7 +52,7 @@ export default function Page() {
       <small className="eyebrow">Work with me</small>
       <h2>Have a project in mind?</h2>
       <p>I work with brands, agencies and production teams on campaigns, product videos and films. I’m open to freelance projects, contracts and full-time roles.</p>
-      <a href="mailto:hello@ladyprowess.com?subject=AI%20video%20production">hello@ladyprowess.com ↗</a>
+      <a href="mailto:hello@ladyprowess.com?subject=AI%20video%20production">hello@ladyprowess.com <Glyph name="external" /></a>
     </section>
     <p className="rights">© Ngozi Peace Unegbu · Please request permission before reusing any footage.</p>
   </main><Footer /></>

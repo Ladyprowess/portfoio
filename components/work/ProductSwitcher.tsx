@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
@@ -24,10 +25,10 @@ export default function ProductSwitcher({ products }: { products: Product[] }) {
         <span className="relative block aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-ink-border bg-surface-2 shadow-[0_30px_70px_-40px_rgba(17,24,39,.45)]">
           {p.image && <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="100vw" className="object-cover object-top" />}
         </span>
-        {p.status && <span className={`mt-4 block text-xs font-semibold ${p.status === 'Live' ? 'text-success' : 'text-muted'}`}>● {p.status}</span>}
+        {p.status && <span className={`mt-4 block text-xs font-semibold ${p.status === 'Live' ? 'text-success' : 'text-muted'}`}><Glyph name="dot" /> {p.status}</span>}
         <span className="mt-1 block text-sm text-muted">{p.kind}</span>
         <span className="mt-2 block text-[15px] leading-7">{p.summary}</span>
-        <span className="mt-3 inline-block text-sm font-semibold text-primary">Visit ↗</span>
+        <span className="mt-3 inline-block text-sm font-semibold text-primary">Visit <Glyph name="external" /></span>
       </motion.a>
     </AnimatePresence>
   </div>

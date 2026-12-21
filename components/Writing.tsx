@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
@@ -122,7 +123,7 @@ export default function Writing() {
                           className="text-[0.7rem] opacity-0 group-hover:opacity-100 transition-all duration-200 group-hover:translate-x-0.5"
                           style={{ color: `rgb(var(--${col.accent}))` }}
                         >
-                          ↗
+                          <Glyph name="external" />
                         </span>
                       </div>
                     </a>

@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
@@ -60,7 +61,7 @@ export default function CraftEditor({ active, onSelect, locked }: Props) {
       <div className="flex items-center gap-3 border-b border-ink-border px-4 py-3">
         <span className="hidden gap-1.5 sm:flex" aria-hidden="true">{['#F87171', '#FBBF24', '#34D399'].map(c => <span key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />)}</span>
         <AnimatePresence mode="wait"><motion.span key={meta.file} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="truncate text-[13px] font-semibold">{meta.file}</motion.span></AnimatePresence>
-        <span className={`ml-auto shrink-0 rounded-full px-2.5 py-0.5 font-head text-[9px] font-semibold uppercase tracking-wider transition-colors ${done ? 'bg-success/10 text-success' : 'bg-primary/10 text-primary'}`}>{done ? '✓ Done' : '✎ Editing'}</span>
+        <span className={`ml-auto shrink-0 rounded-full px-2.5 py-0.5 font-head text-[9px] font-semibold uppercase tracking-wider transition-colors ${done ? 'bg-success/10 text-success' : 'bg-primary/10 text-primary'}`}>{done ? <><Glyph name="check" /> Done</> : <><Glyph name="edit" /> Editing</>}</span>
       </div>
 
       {/* One tab per craft, with a timer bar on the active one */}
@@ -98,7 +99,7 @@ export default function CraftEditor({ active, onSelect, locked }: Props) {
               className="rounded-xl border border-ink-border bg-surface p-3 shadow-sm">
               <div className="flex items-center gap-2"><span className="relative h-5 w-5 overflow-hidden rounded-full"><Image src="/hero/mine.jpeg" alt="" fill sizes="20px" className="object-cover object-top" /></span><span className="text-[11px] font-semibold">Ngozi</span></div>
               <p className="mt-2 text-[12px] leading-[1.45]">{meta.note}</p>
-              {done && <p className="mt-2 text-[10px] font-semibold text-success">✓ Resolved</p>}
+              {done && <p className="mt-2 text-[10px] font-semibold text-success"><Glyph name="check" /> Resolved</p>}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -180,7 +181,7 @@ function SupportDemo() {
       <p className="text-[13px] leading-5"><Typed text="So sorry, Ada! It shipped yesterday. Here is your tracking link, and it arrives Friday." delay={1.4} speed={18} /></p>
     </motion.div>
     <motion.div {...step(0, 3.4)} className="mt-3 flex items-center gap-2.5 rounded-xl border border-success/40 bg-success/[0.06] p-3">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-success text-xs text-white">✓</span>
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-success text-xs text-white"><Glyph name="check" /></span>
       <p className="text-[12.5px] leading-5"><span className="font-semibold">New help article:</span> “Where’s my order? Track it in 3 steps”</p>
     </motion.div>
     <motion.div {...step(0, 4)} className="mt-3 flex flex-wrap gap-2 text-[11px]">
@@ -194,7 +195,7 @@ function WebDemo() {
   const blocks = [
     <div key="nav" className="flex items-center justify-between"><span className="h-2.5 w-16 rounded bg-parchment/80" /><span className="flex gap-1.5">{[0, 1, 2].map(i => <span key={i} className="h-2 w-8 rounded bg-surface-2" />)}</span></div>,
     <p key="h" className="font-display text-[1.25rem] font-bold leading-tight tracking-[-.03em]">Find the right course in 30 seconds.</p>,
-    <span key="cta" className="inline-flex rounded-full bg-primary px-3.5 py-1.5 text-[11px] font-semibold text-on-primary">Browse courses →</span>,
+    <span key="cta" className="inline-flex rounded-full bg-primary px-3.5 py-1.5 text-[11px] font-semibold text-on-primary">Browse courses <Glyph name="right" /></span>,
     <div key="cards" className="grid grid-cols-3 gap-2">{['Web3', 'Design', 'Writing'].map(c => <div key={c} className="rounded-lg border border-ink-border bg-surface p-2"><span className="block h-8 rounded bg-surface-2" /><span className="mt-1.5 block text-[10px] font-semibold">{c}</span></div>)}</div>,
   ]
   return <div>
@@ -202,7 +203,7 @@ function WebDemo() {
     <div className="mt-4 space-y-3.5 rounded-xl border border-ink-border bg-surface p-4 shadow-sm">
       {blocks.map((b, i) => <motion.div key={i} {...step(i, 0.3)}>{b}</motion.div>)}
     </div>
-    <motion.p {...step(0, 2.2)} className="mt-3 text-[11px] text-muted">Main action visible without scrolling ✓</motion.p>
+    <motion.p {...step(0, 2.2)} className="mt-3 text-[11px] text-muted">Main action visible without scrolling <Glyph name="check" /></motion.p>
   </div>
 }
 
@@ -220,7 +221,7 @@ function EducationDemo() {
       {t.task}
       <motion.span initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6 + i * 0.45 }} className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${t.tone}`}>{t.verdict}</motion.span>
     </motion.div>)}</div>
-    <motion.p {...step(0, 3.2)} className="mt-4 text-[11px] text-muted">Biggest time saver first, then train the team ✓</motion.p>
+    <motion.p {...step(0, 3.2)} className="mt-4 text-[11px] text-muted">Biggest time saver first, then train the team <Glyph name="check" /></motion.p>
   </div>
 }
 
@@ -237,7 +238,7 @@ function BusinessDemo() {
       {nodes.map((n, i) => <motion.span key={n} {...step(i, 0.2)} className={`relative rounded-xl border px-3.5 py-2 text-[12px] font-semibold shadow-sm ${i === 2 ? 'border-primary bg-primary text-on-primary' : 'border-ink-border bg-surface'}`}>{n}</motion.span>)}
     </div>
     <div className="mt-6 space-y-2">{tasks.map((t, i) => <motion.div key={t} {...step(i, 1.5)} className="flex items-center gap-2.5 rounded-xl border border-ink-border bg-surface px-3.5 py-2.5 text-[13px]">
-      <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.8 + i * 0.35, type: 'spring', stiffness: 400, damping: 18 }} className="flex h-[18px] w-[18px] items-center justify-center rounded-md bg-primary text-[10px] text-on-primary">✓</motion.span>{t}
+      <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.8 + i * 0.35, type: 'spring', stiffness: 400, damping: 18 }} className="flex h-[18px] w-[18px] items-center justify-center rounded-md bg-primary text-[10px] text-on-primary"><Glyph name="check" /></motion.span>{t}
     </motion.div>)}</div>
   </div>
 }

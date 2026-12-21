@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Reveal, TypeHeading } from './Motion'
@@ -22,7 +23,7 @@ export default function Crafts({ open, onOpen }: { open: FacetKey; onOpen: (key:
             className={`relative overflow-hidden rounded-3xl border border-ink-border bg-surface transition-[flex-grow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${isOpen ? 'lg:flex-[5]' : 'lg:flex-[1]'}`}>
             <button type="button" onClick={() => onOpen(f.key)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-4 p-6 text-left lg:hidden">
               <span><span className="font-head text-[10px] text-muted">0{i + 1}</span><span className="ml-3 font-display text-lg font-semibold">{f.label}</span></span>
-              <span className={`text-primary transition-transform ${isOpen ? 'rotate-45' : ''}`}>+</span>
+              <span className={`text-primary transition-transform ${isOpen ? 'rotate-45' : ''}`}><Glyph name="add" /></span>
             </button>
 
             {/* Desktop: closed panels show a vertical label */}
@@ -45,7 +46,7 @@ export default function Crafts({ open, onOpen }: { open: FacetKey; onOpen: (key:
                     <p className="mt-6 font-head text-[10px] uppercase tracking-wider text-muted">Done for</p>
                     <div className="mt-2.5 flex flex-wrap gap-1.5">{f.proof.map(p => <span key={p} className="rounded-full border border-ink-border bg-bg px-2.5 py-1 text-xs">{p}</span>)}</div>
                   </div>
-                  <a href="/services" className="mt-6 inline-flex w-max shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-on-primary shadow-[0_10px_30px_-10px_rgb(var(--primary)/.6)] transition hover:bg-primary-dim">See the work <span aria-hidden="true">→</span></a>
+                  <a href="/services" className="mt-6 inline-flex w-max shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-on-primary shadow-[0_10px_30px_-10px_rgb(var(--primary)/.6)] transition hover:bg-primary-dim">See the work <span aria-hidden="true"><Glyph name="right" /></span></a>
                 </div>
                 <div className="relative mx-6 mb-6 aspect-[4/3] overflow-hidden rounded-2xl bg-surface-2 lg:m-3 lg:ml-0 lg:aspect-auto">
                   <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>

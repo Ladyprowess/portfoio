@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import posthog from 'posthog-js'
 import { motion } from 'framer-motion'
@@ -31,7 +32,7 @@ export default function Ventures() {
             <p className={`mt-2 font-display text-lg font-semibold md:mt-3 md:text-2xl ${v.accent}`}>{v.line}</p>
             <p className="mt-3 max-w-md text-[15px] leading-7 opacity-75 md:mt-5 md:text-base">{v.body}</p>
             <a href={v.href} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture('project_website_visited', { project_name: v.name, source: 'home_ventures' })}
-              className="mt-6 inline-flex w-max items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/20 md:mt-auto">Visit {v.name} <span>↗</span></a>
+              className="mt-6 inline-flex w-max items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold backdrop-blur transition hover:bg-white/20 md:mt-auto">Visit {v.name} <span><Glyph name="external" /></span></a>
           </div>
           <div className="relative order-1 m-2.5 mb-0 aspect-[16/10] overflow-hidden rounded-[1.25rem] md:order-2 md:m-4 md:ml-0 md:aspect-auto md:min-h-[260px] md:rounded-[1.5rem]">
             {/* A slow drift keeps the picture alive, with no hover needed */}

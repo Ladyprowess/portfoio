@@ -1,3 +1,4 @@
+import Glyph from '@/components/Glyph'
 import { ArticleLanguageProvider, ArticleLanguageBody } from '@/components/ArticleLanguage'
 import { hasIgboTranslation } from '@/lib/blog-translation'
 import Link from 'next/link'
@@ -161,7 +162,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             Work With Me
           </Link>
         </footer>
-        <Link href="/blog" className="mt-8 inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">← Explore more articles</Link>
+        <Link href="/blog" className="mt-8 inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><Glyph name="left" /> Explore more articles</Link>
         </div>
       </article>
       <ArticleActions />

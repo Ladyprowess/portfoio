@@ -1,3 +1,4 @@
+import Glyph from '@/components/Glyph'
 import Image from 'next/image'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import { Reveal, TypeHeading } from './Motion'
@@ -19,7 +20,7 @@ export default function LatestWriting({ posts }: { posts: LatestPost[] }) {
     <div className="mx-auto max-w-[1320px] px-5 md:px-8">
       <div className="mb-7 flex flex-col justify-between gap-3 md:mb-10 md:flex-row md:items-end md:gap-5">
         <div><p className="font-head text-[11px] uppercase tracking-[.14em] text-primary">From the notebook</p><TypeHeading className="mt-3 max-w-xl font-display text-3xl font-semibold tracking-[-.035em] md:text-[2.75rem] md:leading-[1.08]" text="I write in public, too." /></div>
-        <a href="/blog" className="text-sm font-semibold text-primary hover:underline">Read the blog →</a>
+        <a href="/blog" className="text-sm font-semibold text-primary hover:underline">Read the blog <Glyph name="right" /></a>
       </div>
       <Reveal className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
         <a href={`/blog/${lead.slug}`} className="group relative flex min-h-[240px] flex-col justify-end overflow-hidden rounded-3xl border border-ink-border bg-panel p-6 text-on-panel md:min-h-[380px] md:p-10">
@@ -29,7 +30,7 @@ export default function LatestWriting({ posts }: { posts: LatestPost[] }) {
             <p className="font-head text-[10px] uppercase tracking-wider text-accent-invert">{lead.category} · {lead.readTime}</p>
             <h3 className="mt-3 max-w-xl font-display text-2xl font-semibold leading-tight tracking-[-.03em] md:text-[2rem]">{lead.title}</h3>
             <p className="mt-3 line-clamp-2 max-w-xl text-sm leading-6 text-on-panel/70">{lead.excerpt}</p>
-            <span className="mt-6 inline-flex text-sm font-semibold text-accent-invert">Read the article <span className="ml-1 transition-transform group-hover:translate-x-1">→</span></span>
+            <span className="mt-6 inline-flex text-sm font-semibold text-accent-invert">Read the article <span className="ml-1 transition-transform group-hover:translate-x-1"><Glyph name="right" /></span></span>
           </div>
         </a>
         <div className="grid gap-4">
@@ -43,7 +44,7 @@ export default function LatestWriting({ posts }: { posts: LatestPost[] }) {
             <p className="font-head text-[10px] uppercase tracking-wider text-muted">Also writing on</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
               {elsewhere.map(e => <a key={e.name} href={e.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-xl border border-ink-border px-4 py-3 text-sm transition hover:border-primary/40 hover:bg-primary/[0.04]">
-                <span><span className="block font-semibold">{e.name}</span><span className="text-xs text-muted">{e.tag}</span></span><span className="text-primary transition-transform group-hover:translate-x-0.5">↗</span>
+                <span><span className="block font-semibold">{e.name}</span><span className="text-xs text-muted">{e.tag}</span></span><span className="text-primary transition-transform group-hover:translate-x-0.5"><Glyph name="external" /></span>
               </a>)}
             </div>
             <div className="mt-6 lg:mt-auto">

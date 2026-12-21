@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from '@/components/Glyph'
 import { useEffect, useMemo, useState } from "react";
 import type {
   PostEmailRecipient,
@@ -41,11 +42,11 @@ export function EmailSummaryLine({
   if (!summary?.recipients) return null;
   return (
     <p className="mt-2 text-[11px] font-medium leading-5 text-muted">
-      {summary.sent
-        ? `✉ ${summary.sent}/${summary.recipients} emailed · ${percent(summary.opened, summary.sent)} opened · ${percent(summary.clicked, summary.sent)} clicked`
+      <Glyph name="mail" /> {summary.sent
+        ? `${summary.sent}/${summary.recipients} emailed · ${percent(summary.opened, summary.sent)} opened · ${percent(summary.clicked, summary.sent)} clicked`
         : scheduled
-          ? `✉ Emails ${summary.recipients} subscribers after it goes live`
-          : `✉ ${summary.waiting} emails waiting to send`}
+          ? `Emails ${summary.recipients} subscribers after it goes live`
+          : `${summary.waiting} emails waiting to send`}
     </p>
   );
 }

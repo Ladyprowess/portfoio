@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useEffect, useState } from 'react'
 import { isFinished, leadEmails, SOURCES, type Lead, type Reply, type SentEmail } from '@/lib/outreach'
 import { ago, Avatar, CheckText, field, fullName, localInput, SidePanel, StatusPill, when } from './shared'
@@ -44,8 +45,8 @@ export default function ContactPanel({ lead: l, emails, replies, followUpDue, on
             <StatusPill status={l.status} />
             {followUpDue && <span className="rounded-full bg-primary px-2.5 py-1 font-semibold text-on-primary">Follow up now</span>}
             {leadEmails(l).map(e => <a key={e} href={`mailto:${e}`} className="text-muted hover:text-primary">{e}</a>)}
-            {l.linkedin && <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">LinkedIn ↗</a>}
-            {l.website && <a href={l.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">Website ↗</a>}
+            {l.linkedin && <a href={l.linkedin} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">LinkedIn <Glyph name="external" /></a>}
+            {l.website && <a href={l.website} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">Website <Glyph name="external" /></a>}
           </div>
         </div>
       </div>

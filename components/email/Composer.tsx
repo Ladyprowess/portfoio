@@ -1,5 +1,6 @@
 'use client'
 
+import Glyph from '@/components/Glyph'
 import { useMemo, useRef, useState } from 'react'
 import { EMAIL_RE, isFinished, personalise, SOURCES, type Lead, type Template } from '@/lib/outreach'
 import { Avatar, field, fullName, localInput, SidePanel, statusLabel } from './shared'
@@ -107,7 +108,7 @@ export default function Composer({ contacts, templates, initial, initialEmails =
       {error && <p className="text-sm font-semibold text-[#DC2626] dark:text-[#F87171]">{error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <button disabled={busy} onClick={send} className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-[0_10px_30px_-12px_rgb(var(--primary)/.7)] transition hover:bg-primary-dim disabled:opacity-50">
-          {mode === 'later' ? 'Schedule' : 'Send'}{to.length > 1 ? ` to ${to.length} people` : ''} →
+          {mode === 'later' ? 'Schedule' : 'Send'}{to.length > 1 ? ` to ${to.length} people` : ''} <Glyph name="right" />
         </button>
         <button onClick={onClose} className="text-sm font-semibold text-muted hover:text-parchment">Cancel</button>
         <span className="ml-auto text-xs text-muted">From hello@ladyprowess.com · each person gets their own email</span>
@@ -170,7 +171,7 @@ export default function Composer({ contacts, templates, initial, initialEmails =
       <div className="border-t border-ink-border bg-surface-2/40 p-5 lg:border-l lg:border-t-0">
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="font-semibold text-muted">Preview{p ? ` · ${p.lead ? fullName(p.lead) : p.email}` : ''}</span>
-          {to.length > 1 && <span className="flex items-center gap-1"><button onClick={() => setPreview(i => (i - 1 + to.length) % to.length)} className="rounded-full border border-ink-border px-2 py-0.5">←</button><span className="w-10 text-center text-muted">{Math.min(preview, to.length - 1) + 1}/{to.length}</span><button onClick={() => setPreview(i => (i + 1) % to.length)} className="rounded-full border border-ink-border px-2 py-0.5">→</button></span>}
+          {to.length > 1 && <span className="flex items-center gap-1"><button aria-label="Previous recipient preview" onClick={() => setPreview(i => (i - 1 + to.length) % to.length)} className="rounded-full border border-ink-border px-2 py-0.5"><Glyph name="left" /></button><span className="w-10 text-center text-muted">{Math.min(preview, to.length - 1) + 1}/{to.length}</span><button aria-label="Next recipient preview" onClick={() => setPreview(i => (i + 1) % to.length)} className="rounded-full border border-ink-border px-2 py-0.5"><Glyph name="right" /></button></span>}
         </div>
         <div className="mt-3 rounded-2xl border border-ink-border bg-paper p-5 text-sm leading-6 shadow-sm">
           <p className="text-xs text-muted">From Lady Prowess &lt;hello@ladyprowess.com&gt;{p ? ` · to ${p.email}` : ''}</p>
