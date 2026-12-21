@@ -15,24 +15,48 @@
   inset:0 0 auto;
   height:var(--holiday-height);
   display:flex;
+  align-items:center;
   z-index:50;
-  color:white;
-  background:linear-gradient(105deg,#0b2559,#164dbe 50%,#0b2559);
-  font:italic 500 19px/1 var(--font-newsreader),Georgia,serif;
+  overflow:hidden;
+  background:linear-gradient(100deg,#710522,#b31132 38%,#a3072b 62%,#710522);
+  box-shadow:inset 0 -1px #f6c979;
 }
-.holiday-window {overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.holiday-track,.holiday-set,.holiday-set span {display:flex;width:max-content;height:100%;align-items:center}
-.holiday-track {animation:holiday-scroll 72s linear infinite}
-.holiday-set span {gap:26px;padding:3px 0 0 26px;white-space:nowrap}
-.holiday-set svg {color:#ffdb83}
-.holiday button {display:grid;place-items:center;width:46px;border-left:1px solid #ffffff40}
-.holiday button:hover {background:#ffffff1a}
-.holiday button:focus-visible {outline:2px solid #ffdb83;outline-offset:-4px}
-.holiday[data-paused="true"] .holiday-track {animation-play-state:paused}
-@keyframes holiday-scroll {to {transform:translateX(-50%)}}
+.holiday p {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#fff9ec;
+  white-space:nowrap;
+  padding:3px clamp(12px,2vw,38px) 0;
+  font:italic 600 24px/1 var(--font-newsreader),Georgia,serif;
+}
+.holiday small {
+  font:700 10px/1 var(--font-jakarta),sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  color:#ffe5a4;
+  margin-top:-2px;
+}
+.holiday-trim {
+  height:100%;
+  flex:1;
+  overflow:hidden;
+  mask-image:linear-gradient(90deg,black 90%,transparent);
+}
+.holiday-trim:last-child {transform:scaleX(-1)}
+.holiday-trim::before {
+  content:"";
+  display:block;
+  width:calc(100% + 256px);
+  height:100%;
+  background:url('/holiday-trim.svg') repeat-x right top / 256px 42px;
+  animation:holiday-glide 23s linear infinite;
+}
+@keyframes holiday-glide {to {transform:translateX(-256px)}}
+@media (max-width:640px) {
+  .holiday p {flex-direction:column;gap:3px;font-size:20px}
+  .holiday small {font-size:8px;letter-spacing:.2em}
+}
 @media (prefers-reduced-motion:reduce) {
-  .holiday-track {animation:none;margin:auto}
-  .holiday button,.holiday-set[aria-hidden="true"],.holiday-set span[aria-hidden="true"] {display:none}
-  .holiday-window {mask-image:none}
-  .holiday-set span {padding-left:0;gap:6px;font-size:clamp(13px,4vw,19px)}
+  .holiday-trim::before {animation:none}
 }
