@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
+import HolidayMarquee from './HolidayMarquee'
 import ThemeToggle from '@/components/ThemeToggle'
 
 const links = [
@@ -76,6 +77,8 @@ export default function Nav() {
           </button>
         </div>
       </motion.nav>
+
+      <HolidayMarquee />
 
       {/* Mobile drawer */}
       <AnimatePresence>

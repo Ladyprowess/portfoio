@@ -65,6 +65,16 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 }
 
+// Use Lagos time before first paint, including on statically generated pages.
+const holidayScript = `
+(function () {
+  var now = new Date(Date.now() + 3600000);
+  var month = now.getUTCMonth();
+  if (month === 11 || (month === 0 && now.getUTCDate() <= 7)) {
+    document.documentElement.dataset.holiday = month === 11 ? 'december' : 'january';
+  }
+})();`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -77,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             below it during hydration, which broke hydration on every page. */}
         <script
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
+          dangerouslySetInnerHTML={{ __html: themeBootstrapScript + holidayScript }}
         />
         <script
           type="application/ld+json"
