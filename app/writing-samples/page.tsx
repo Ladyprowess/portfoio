@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { SamplesHub } from '@/components/samples/WritingSamples'
+import SamplesPage from '@/components/samples/SamplesPage'
 
-const description = 'Writing samples by Ngozi Peace Unegbu: social media content, social media campaigns, website copy, SEO articles and product and marketing copy.'
+const description = 'Writing samples by Ngozi Peace Unegbu: technical writing, website copy, campaigns, social media content, articles and product copy for fintech, Web3, SaaS and B2B teams.'
 
 export const metadata: Metadata = {
   title: 'Writing samples',
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <SamplesHub />
+  return <SamplesPage />
 }

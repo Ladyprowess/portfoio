@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cmsPosts = await getPublishedPosts()
   const posts = [...cmsPosts.map(post => ({ slug: post.slug, newsletterTopic: post.newsletter_topic, modified: post.updated_at || post.published_at })), ...blogPosts.map(post => ({ slug: post.slug, newsletterTopic: post.newsletterTopic, modified: null }))]
   const topics = Array.from(new Set(posts.map(post => post.newsletterTopic))).filter(topic => topic && topic !== 'All')
-  const staticPages = ['', '/about', '/work', '/ai-video-producer', '/services', '/recruiter', '/docs', '/blog', '/awards', '/media', '/support', '/writing-samples', '/writing-samples/social-media-content', '/writing-samples/social-media-campaign', '/writing-samples/website-copy', '/writing-samples/seo-articles', '/writing-samples/marketing-copy']
+  const staticPages = ['', '/about', '/work', '/ai-video-producer', '/services', '/recruiter', '/docs', '/blog', '/awards', '/media', '/support', '/writing-samples', '/writing-samples/social-media-content', '/writing-samples/social-media-campaign', '/writing-samples/website-copy', '/writing-samples/marketing-copy']
 
   return [
     ...staticPages.map(path => ({ url: `${base}${path}`, lastModified: new Date(), changeFrequency: path === '/blog' ? 'weekly' as const : 'monthly' as const, priority: priority[path] ?? 0.7 })),

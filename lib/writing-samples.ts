@@ -4,14 +4,13 @@
 // articles and written case studies. The Dritchwear campaign is a plan written
 // for Dritchwear, using only facts from dritchwear.com.
 
-export type SampleKey = 'social-media-content' | 'social-media-campaign' | 'website-copy' | 'seo-articles' | 'marketing-copy'
+export type SampleKey = 'social-media-content' | 'social-media-campaign' | 'website-copy' | 'marketing-copy'
 
 export const sampleTypes: { key: SampleKey; label: string; title: string; intro: string; summary: string; brands: string[] }[] = [
   { key: 'social-media-content', label: 'Social media content', title: 'Social calendars, written and shipped.', intro: 'Real weeks of posts I wrote for CustomersChain, a US crypto OTC desk, and KivoraPay, a Nigerian payments app. Every caption here is the one that went out, next to the creative it went out with.', summary: 'Weekly content calendars, every caption and creative.', brands: ['CustomersChain', 'KivoraPay'] },
   { key: 'social-media-campaign', label: 'Social media campaign', title: 'Campaigns with one idea and one clear ask.', intro: 'A Black Friday offer, a partnership launch and a holiday teaser for CustomersChain, and a two-week campaign plan for Dritchwear. Each one has a single message, a timeline and a call to action.', summary: 'Offers, launches and seasonal pushes, from brief to post.', brands: ['CustomersChain', 'Dritchwear'] },
   { key: 'website-copy', label: 'Website copy', title: 'Website copy for products people actually use.', intro: 'I wrote every word on these sites. A plumbing supplier, a merch company, a learning platform and a payments app each talk to a different reader, so each one sounds different.', summary: 'Fintech, education, merch and building supplies.', brands: ['Chidexun', 'Dritchwear', 'Prowess Digital Solutions', 'KivoraPay'] },
-  { key: 'seo-articles', label: 'SEO articles', title: 'Articles written to be found and read.', intro: 'Guides and explainers for crypto exchanges, payment companies, B2B brands and developer communities, organised by the company I wrote them for.', summary: 'Published guides, sorted by the company I wrote for.', brands: ['UEEx', 'UPay', 'LBank', 'WriteTech Hub', 'DEV Community', 'CustomersChain', 'Cwallet', 'Bullring'] },
-  { key: 'marketing-copy', label: 'Product & marketing copy', title: 'Copy that explains a product and sells it.', intro: 'Brand case studies, ad and video scripts, and product copy for B2B platforms, exchanges, payment apps, movers and lifestyle brands.', summary: 'Case studies, scripts and product copy.', brands: ['Prospult', 'Giftvant', 'Three Movers', 'UEEx', 'UPay', 'Solevant', 'CustomersChain', 'KivoraPay'] },
+  { key: 'marketing-copy', label: 'Scripts & product copy', title: 'Scripts and product copy.', intro: 'Ad and video scripts written to be heard, and the short product lines that explain what a feature does and why it matters.', summary: 'Ad scripts, video scripts and product copy.', brands: ['Prospult', 'Giftvant', 'Three Movers', 'UEEx', 'UPay', 'Solevant', 'CustomersChain', 'KivoraPay'] },
 ]
 
 /* ───────── Social media content: KivoraPay, week one ───────── */
@@ -133,57 +132,6 @@ export const websiteCopy: { key: string; name: string; reader: string; url: stri
     ] },
 ]
 
-/* ───────── SEO articles ───────── */
-
-export const articleGroups: { outlet: string; about: string; author: string; articles: { title: string; url: string }[] }[] = [
-  { outlet: 'UEEx', about: 'Crypto trading guides for a global exchange audience.', author: 'https://blog.ueex.com/author/ngozi/', articles: [
-    { title: 'Crypto Index Technical Analysis: Tools, Indicators, and Strategy Guide', url: 'https://blog.ueex.com/crypto-index-technical-analysis/' },
-    { title: 'How to Diversify Your Crypto Portfolio', url: 'https://blog.ueex.com/how-to-diversify-your-portfolio/' },
-    { title: 'Leading Indicators for Crypto Predictions: Technical and On-Chain Signals Explained', url: 'https://blog.ueex.com/leading-indicators-for-crypto-predictions/' },
-    { title: 'Crypto Liquidity Analysis: How to Evaluate Market Depth and Improve Trade Execution', url: 'https://blog.ueex.com/liquidity-analysis-ueex/' },
-  ] },
-  { outlet: 'UPay', about: 'Payment and product education for people using digital assets.', author: 'https://blog.upay.com/author/ngozi/', articles: [
-    { title: 'How to Integrate Crypto Payments with Shopify and WooCommerce', url: 'https://blog.upay.com/integrate-crypto-payments-with-shopify-and-woocommerce/' },
-    { title: 'Crypto Card Issuing API: A Practical Guide to How One Actually Works', url: 'https://blog.upay.com/crypto-card-issuing-api/' },
-    { title: 'How Crypto Savings Accounts With Card Access Work', url: 'https://blog.upay.com/how-crypto-savings-accounts-with-card-access-work/' },
-    { title: 'How to Earn Crypto Passively: Staking, Lending and Beyond', url: 'https://blog.upay.com/how-to-earn-crypto-passively/' },
-  ] },
-  { outlet: 'LBank', about: 'Crypto market education and product articles.', author: 'https://www.lbank.com/creator/profile/ladyprowess', articles: [
-    { title: 'How to Track Crypto Transactions Easily and Safely', url: 'https://www.lbank.com/creator/how-to-track-crypto-transactions-easily-safely' },
-    { title: 'Crypto Payments 101 for Ecommerce: A Beginner’s Guide to Accepting Cryptocurrency Online', url: 'https://www.lbank.com/creator/crypto-payments-ecommerce-beginners-guide' },
-    { title: 'How to Use Treasure Tokens (TFT)', url: 'https://www.lbank.com/creator/how-to-use-treasure-tokens-tft' },
-    { title: 'How to Spot a Crypto Scammer', url: 'https://www.lbank.com/creator/how-to-spot-a-crypto-scammer' },
-  ] },
-  { outlet: 'WriteTech Hub', about: 'B2B content on technical writing and content marketing.', author: 'https://writetechhub.org/author/ladyprowess/', articles: [
-    { title: 'What Is Technical Content Marketing?', url: 'https://writetechhub.org/what-is-technical-content-marketing/' },
-    { title: 'Why You Need Technical Writing for Your Business', url: 'https://writetechhub.org/why-you-need-technical-writing-for-your-business/' },
-    { title: 'Importance Of Technical Writing To Improve Brand Value', url: 'https://writetechhub.org/importance-of-technical-writing-to-improve-brand-value/' },
-    { title: 'Common Mistakes in Technical Writing and How to Avoid Them', url: 'https://writetechhub.org/common-mistakes-in-technical-writing/' },
-    { title: 'UX Writing vs. Technical Writing: What’s the Difference and Why It Matters', url: 'https://writetechhub.org/ux-writing-vs-technical-writing/' },
-  ] },
-  { outlet: 'DEV Community', about: 'Developer tutorials, published with Hackmamba.', author: 'https://dev.to/ladyprowess', articles: [
-    { title: 'How to set up Keycloak and Postgres using Neon', url: 'https://dev.to/hackmamba/how-to-set-up-keycloak-and-postgres-using-neon-nfo' },
-    { title: 'How to use HTML in increasing website accessibility', url: 'https://dev.to/hackmamba/how-to-use-html-in-increasing-website-accessibility-2n7c' },
-    { title: 'Harnessing the Power of Machine Learning: Practical Applications in Software Development', url: 'https://dev.to/hackmamba/harnessing-the-power-of-machine-learning-practical-applications-in-software-development-3c2d' },
-    { title: 'Build a lightweight Ecommerce Storefront by integrating Cloudinary & Xata, and Deploy to Netlify', url: 'https://dev.to/hackmamba/build-a-lightweight-ecommerce-storefront-by-integrating-cloudinary-xata-and-deploy-to-netlify-dnn' },
-  ] },
-]
-
-/** Publications where the full archive is the best link. */
-export const moreArchives = [
-  { outlet: 'CustomersChain', logo: '/brands/customerschain.png', about: 'Blog articles and features for a US crypto OTC desk, written through Point22.', url: 'https://customerschain.com/blog' },
-  { outlet: 'CoinTime ATM', logo: '/brands/cointime.png', about: 'Bitcoin ATM guides and education, written through Point22.', url: 'https://cointimeatm.com/blog' },
-  { outlet: 'Cwallet', logo: '/brands/cwallet.png', about: 'Crypto wallet guides and product content.', url: 'https://www.cwallet.com/blog' },
-  { outlet: 'CCPayment', logo: '/brands/ccpayment.jpg', about: 'Crypto payment guides for businesses.', url: 'https://ccpayment.com/blog' },
-  { outlet: 'Bullring Finance', logo: '/brands/BF.svg', about: 'DeFi education and protocol explainers.', url: 'https://blog.bullring.finance/en/author/ngozipeaceokafor/' },
-]
-
-/** Blog features I produced for CustomersChain, shown with their hero images. */
-export const ccBlog = [
-  { title: 'How to Buy Bitcoin in the USA', image: '/samples/customerschain/blog-usa.jpg' },
-  { title: 'CustomersChain, powered by BitGo', image: '/samples/customerschain/blog-bitgo.jpg' },
-]
-
 /* ───────── Product & marketing copy ───────── */
 
 export const scripts: { name: string; brand: string; length: string; brief: string; lines: [string, string][] }[] = [
@@ -303,3 +251,170 @@ export const ccCampaigns: Campaign[] = [
     ] },
 ]
 
+
+/* ───────── The samples page ───────── */
+
+export type FormatKey = 'technical' | 'website' | 'copywriting' | 'social' | 'articles' | 'product'
+export const formats: { key: FormatKey; name: string; line: string; includes: string }[] = [
+  { key: 'technical', name: 'Technical writing', line: 'Docs developers can follow the first time.', includes: 'API documentation, developer guides, tutorials and knowledge bases' },
+  { key: 'website', name: 'Website copy', line: 'Pages that tell the right reader what to do next.', includes: 'Homepages, landing pages, product pages and site messaging' },
+  { key: 'copywriting', name: 'Copywriting & campaigns', line: 'One idea, carried from brief to the last post.', includes: 'Campaigns, offers, launch messaging, case studies and ad scripts' },
+  { key: 'social', name: 'Social media', line: 'Content calendars people actually stop for.', includes: 'Weekly calendars, captions, carousels, polls and video series' },
+  { key: 'articles', name: 'Articles & SEO', line: 'Guides written to rank and to be read to the end.', includes: 'Blog posts, SEO guides, explainers and industry analysis' },
+  { key: 'product', name: 'Product & UX writing', line: 'Small words that help people finish the task.', includes: 'Interface copy, onboarding, feature explanations and user guides' },
+]
+
+export type Thumb =
+  | { kind: 'phone'; src: string; back?: string; video?: boolean }
+  | { kind: 'browser'; src: string; url: string }
+  | { kind: 'doc'; mark: string; logo?: string; heading: string; tint?: string }
+  | { kind: 'type'; heading: string; tone: 'ink' | 'cream' | 'gold' }
+
+export type Sample = {
+  format: FormatKey; client: string; logo?: string; industry: string; title: string; brief: string; role: string;
+  result?: string; href: string; cta: string; thumb: Thumb
+}
+
+const sheet = (k: SampleKey, hash: string) => `/writing-samples/${k}#${hash}`
+
+export const samples: Sample[] = [
+  // Technical writing
+  { format: 'technical', client: 'ZKsync, at txFusion', logo: '/brands/zksync.png', industry: 'Web3 infrastructure', title: 'Developer documentation for ZKsync',
+    brief: 'API references and developer resources for teams building on ZKsync.', role: 'Technical writer: API docs, guides and automated docs deployment',
+    result: '+25% developer satisfaction, −15% support queries', href: 'https://docs.zksync.io', cta: 'View the live docs',
+    thumb: { kind: 'doc', mark: 'ZKsync Docs', logo: '/brands/zksync.png', heading: 'Build on ZKsync: API reference and developer guides' , tint: '#EEF0FF' } },
+  { format: 'technical', client: 'Rootstock, with WriteTech Hub', industry: 'Bitcoin & Web3', title: 'Developer guides for Rootstock',
+    brief: 'Technical documentation and developer resources for the Rootstock ecosystem.', role: 'Senior technical writer',
+    href: 'https://dev.rootstock.io', cta: 'View the live docs',
+    thumb: { kind: 'doc', mark: 'Rootstock Dev Portal', heading: 'Developer guides and API documentation', tint: '#FFF4E8' } },
+  { format: 'technical', client: 'Relay, a sample product', industry: 'Fintech API', title: 'A complete payments API docs site',
+    brief: 'Quickstart, authentication, API reference, errors, changelog and a user guide, with examples you can run.', role: 'Wrote, designed and built it',
+    href: '/docs', cta: 'Open the docs',
+    thumb: { kind: 'browser', src: '/samples/web/relay-docs.jpg', url: 'ladyprowess.com/docs' } },
+  { format: 'technical', client: 'DEV Community, for Hackmamba', industry: 'Developer tools', title: 'Developer tutorials',
+    brief: 'Step-by-step tutorials on authentication, databases, accessibility and building storefronts.', role: 'Technical writer',
+    href: 'https://dev.to/ladyprowess', cta: 'Read on DEV',
+    thumb: { kind: 'doc', mark: 'DEV Community', heading: 'Tutorials for developers, tested step by step', tint: '#EEF0F4' } },
+
+  // Website copy
+  { format: 'website', client: 'Chidexun', industry: 'Building supplies', title: 'Good buildings start with good plumbing',
+    brief: 'A supplier site for homeowners, builders and shops buying one piece or a full project.', role: 'All copy, plus the build',
+    href: sheet('website-copy', 'chidexun'), cta: 'Read the full copy',
+    thumb: { kind: 'browser', src: '/projects/chidexun.jpg', url: 'chidexun.com' } },
+  { format: 'website', client: 'Dritchwear', logo: '/brands/dritchwear.png', industry: 'Custom merchandise', title: 'We build merch people actually keep',
+    brief: 'A merch company site that answers the two things buyers worry about: quality and deadlines.', role: 'All copy, design and build',
+    href: sheet('website-copy', 'dritchwear'), cta: 'Read the full copy',
+    thumb: { kind: 'browser', src: '/service-proof/dritchwear.png', url: 'dritchwear.com' } },
+  { format: 'website', client: 'Prowess Digital Solutions', logo: '/brands/pds.png', industry: 'Education & business services', title: 'Grow the business. Land the job. Keep moving.',
+    brief: 'One platform, four products: consulting, careers, courses and funding, each with its own clear next step.', role: 'All website copy',
+    href: sheet('website-copy', 'prowess'), cta: 'Read the full copy',
+    thumb: { kind: 'browser', src: '/service-proof/prowess-digital-solutions.png', url: 'prowessdigitalsolutions.com' } },
+  { format: 'website', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'The spending layer for crypto',
+    brief: 'A payments app explained in calm, exact language, because money is stressful.', role: 'All website and product copy',
+    href: sheet('website-copy', 'kivorapay'), cta: 'Read the full copy',
+    thumb: { kind: 'browser', src: '/samples/web/kivorapay.jpg', url: 'kivorapay.com' } },
+
+  // Copywriting & campaigns
+  { format: 'copywriting', client: 'CustomersChain', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'Black Friday: one day, one trade, half the fees',
+    brief: 'A three-post countdown and a voiced launch video for a single, simple offer.', role: 'Concept, copy and voiceover script',
+    href: sheet('social-media-campaign', 'black-friday'), cta: 'See the campaign',
+    thumb: { kind: 'phone', src: '/samples/customerschain/w2d3.jpg', back: '/samples/customerschain/w2d4.jpg' } },
+  { format: 'copywriting', client: 'CustomersChain', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'Powered by BitGo: a partnership launch',
+    brief: 'Launch messaging carried across pinned posts, profile covers and a blog feature.', role: 'Launch messaging and copy',
+    href: sheet('social-media-campaign', 'bitgo'), cta: 'See the launch',
+    thumb: { kind: 'phone', src: '/samples/customerschain/pinned-3.jpg', back: '/samples/customerschain/pinned-1.jpg' } },
+  { format: 'copywriting', client: 'Dritchwear', logo: '/brands/dritchwear.png', industry: 'Custom merchandise', title: 'Merch people actually keep',
+    brief: 'A two-week campaign plan: brief, insight, audience, measures and every post written.', role: 'Strategy and copy',
+    href: sheet('social-media-campaign', 'dritchwear'), cta: 'Read the plan',
+    thumb: { kind: 'type', heading: 'Where did your last conference T-shirt go?', tone: 'ink' } },
+  { format: 'copywriting', client: 'Prospult Realty, with Contentika', industry: 'Real estate', title: 'How Prospult Realty grew organic traffic by 150%',
+    brief: 'A results-led case study: the challenge, the SEO and content strategy, and the numbers.', role: 'Case study writer',
+    href: 'https://docs.google.com/document/d/1sV_J_iikUSUtBztg6H3dezYifhoyEXZaX8YDkxAPTPg/edit?usp=sharing', cta: 'Read the case study (Google Doc)',
+    thumb: { kind: 'doc', mark: 'Case study', heading: 'How Prospult Realty boosted organic traffic by 150% and lead generation by 60%', tint: '#EEF4FF' } },
+  { format: 'copywriting', client: 'Three Movers, with Contentika', industry: 'Moving services', title: 'How Three Movers built its online presence',
+    brief: 'A case study on search growth for a moving company, written for clarity and trust.', role: 'Case study writer',
+    href: 'https://docs.google.com/document/d/1oZSJHBPZ8JBrAYQ5kfU5XOZucHAbV1ORX1S27ZZVdkc/edit?usp=sharing', cta: 'Read the case study (Google Doc)',
+    thumb: { kind: 'doc', mark: 'Case study', heading: 'How Three Movers boosted their online presence with SEO', tint: '#F1F6EE' } },
+  { format: 'copywriting', client: 'CustomersChain', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'It’s here: a 20-second voiceover',
+    brief: 'A timed script with delivery notes, written to land three benefits and a clear URL.', role: 'Scriptwriter',
+    href: '/writing-samples/marketing-copy', cta: 'Read the scripts',
+    thumb: { kind: 'phone', src: '/samples/customerschain/w2d5.jpg', video: true } },
+
+  // Social media
+  { format: 'social', client: 'CustomersChain', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'A content calendar for an OTC desk',
+    brief: 'Weeks of posts that teach how large Bitcoin trades work, why a real specialist matters, and what the market is doing.', role: 'Calendar, captions and post concepts',
+    result: 'Part of 30%+ client SEO growth at Point22', href: sheet('social-media-content', 'customerschain'), cta: 'Open the calendar',
+    thumb: { kind: 'phone', src: '/samples/customerschain/w1d1.jpg', back: '/samples/customerschain/w1d4.jpg' } },
+  { format: 'social', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'Launch week for a payments app',
+    brief: 'A founder video, a carousel, a skit, a poll, a drama episode and an animation, each with one clear next step.', role: 'Calendar, captions, scripts and production',
+    href: sheet('social-media-content', 'kivorapay'), cta: 'Open the calendar',
+    thumb: { kind: 'phone', src: '/samples/social/usdt-slide-1.jpg', back: '/samples/social/balance-poll.jpg' } },
+  { format: 'social', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'Business Wahala, a drama series',
+    brief: 'A short series about small business problems, with the product as the turning point, not the hero.', role: 'Writer and producer',
+    href: sheet('social-media-content', 'kivorapay'), cta: 'Watch episode one',
+    thumb: { kind: 'phone', src: '/samples/social/business-wahala-cover.jpg', video: true } },
+
+  // Articles & SEO, linked to author pages
+  { format: 'articles', client: 'UEEx', logo: '/brands/ueex.png', industry: 'Crypto exchange', title: 'Trading guides for a global exchange',
+    brief: 'Technical analysis, liquidity, portfolio strategy and market signals.', role: 'Content writer', href: 'https://blog.ueex.com/author/ngozi/', cta: 'All my UEEx articles',
+    thumb: { kind: 'doc', mark: 'UEEx Blog', logo: '/brands/ueex.png', heading: 'Crypto trading guides' , tint: '#FFF1E6' } },
+  { format: 'articles', client: 'UPay', logo: '/brands/upay.jpeg', industry: 'Crypto payments', title: 'Payment and card guides',
+    brief: 'Crypto payments for stores, card issuing, savings and passive income.', role: 'Content writer', href: 'https://blog.upay.com/author/ngozi/', cta: 'All my UPay articles',
+    thumb: { kind: 'doc', mark: 'UPay Blog', logo: '/brands/upay.jpeg', heading: 'Crypto payments, explained' , tint: '#E6F7F0' } },
+  { format: 'articles', client: 'LBank', industry: 'Crypto exchange', title: 'Market education for traders',
+    brief: 'Transaction tracking, e-commerce payments, tokens and scam safety.', role: 'Creator', href: 'https://www.lbank.com/creator/profile/ladyprowess', cta: 'All my LBank articles',
+    thumb: { kind: 'doc', mark: 'LBank Creator', heading: 'Crypto market education' , tint: '#FFF8DD' } },
+  { format: 'articles', client: 'Bullring Finance', logo: '/brands/BF.svg', industry: 'DeFi', title: 'DeFi education and explainers',
+    brief: 'Research-led explainers, infographics and protocol guides.', role: 'Content strategist', result: '+200% user engagement',
+    href: 'https://blog.bullring.finance/en/author/ngozipeaceokafor/', cta: 'All my Bullring articles',
+    thumb: { kind: 'doc', mark: 'Bullring Blog', logo: '/brands/BF.svg', heading: 'DeFi, explained' , tint: '#EEF0F4' } },
+  { format: 'articles', client: 'Cwallet', logo: '/brands/cwallet.png', industry: 'Crypto wallet', title: 'Wallet guides and product content',
+    brief: 'Wallet guides, product content and campaign education.', role: 'Crypto content writer', result: '+50% user engagement',
+    href: 'https://www.cwallet.com/blog', cta: 'Visit the Cwallet blog',
+    thumb: { kind: 'doc', mark: 'Cwallet Blog', logo: '/brands/cwallet.png', heading: 'Crypto wallet guides' , tint: '#F2FBD9' } },
+  { format: 'articles', client: 'WriteTech Hub', logo: '/brands/writechtechhub.webp', industry: 'B2B content', title: 'B2B content on technical writing',
+    brief: 'Technical content marketing, brand value and UX writing, for companies and writers.', role: 'Senior technical writer',
+    href: 'https://writetechhub.org/author/ladyprowess/', cta: 'All my WriteTech Hub articles',
+    thumb: { kind: 'doc', mark: 'WriteTech Hub', logo: '/brands/writechtechhub.webp', heading: 'Technical content marketing' , tint: '#EAF1FF' } },
+  { format: 'articles', client: 'CustomersChain, through Point22', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'Bitcoin buying guides for US readers',
+    brief: 'Educational and SEO articles for a US OTC desk, from first purchases to large trades.', role: 'Technical content writer', result: '30%+ client SEO growth',
+    href: 'https://customerschain.com/blog', cta: 'Visit the CustomersChain blog',
+    thumb: { kind: 'doc', mark: 'CustomersChain Blog', heading: 'How to buy Bitcoin in the USA', tint: '#FFF4DC' } },
+  { format: 'articles', client: 'CoinTime ATM, through Point22', logo: '/brands/cointime.png', industry: 'Bitcoin ATMs', title: 'Bitcoin ATM guides',
+    brief: 'Guides and explainers for a Bitcoin ATM network and its customers.', role: 'Technical content writer',
+    href: 'https://cointimeatm.com/blog', cta: 'Visit the CoinTime blog',
+    thumb: { kind: 'doc', mark: 'CoinTime Blog', heading: 'Bitcoin ATM guides and explainers', tint: '#F3EEFF' } },
+  { format: 'articles', client: 'CCPayment', logo: '/samples/marks/ccpayment.png', industry: 'Crypto payments', title: 'Payment guides for businesses',
+    brief: 'Crypto payment guides and business education for merchants.', role: 'Crypto content writer',
+    href: 'https://ccpayment.com/blog', cta: 'Visit the CCPayment blog',
+    thumb: { kind: 'doc', mark: 'CCPayment Blog', heading: 'Crypto payments for business', tint: '#E9F0FF' } },
+
+  // Product & UX writing
+  { format: 'product', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'Interface and feature copy',
+    brief: 'Product cards, rate checks, fee messages and “Invoice paid” moments, written so people trust every step.', role: 'Product lead and writer',
+    href: '/writing-samples/marketing-copy', cta: 'Read the product copy',
+    thumb: { kind: 'phone', src: '/samples/social/usdt-slide-3.jpg' } },
+  { format: 'product', client: 'Relay, a sample product', industry: 'Fintech', title: 'Pay a bill: a step-by-step user guide',
+    brief: 'A task guide that tells people exactly what to check before they pay, and what to do when it fails.', role: 'Writer',
+    href: '/docs', cta: 'Read the guide',
+    thumb: { kind: 'doc', mark: 'User guide', heading: 'Pay a bill in the Relay app', tint: '#EEF4FF' } },
+  { format: 'product', client: 'Prowess Digital Solutions', logo: '/brands/pds.png', industry: 'Education & careers', title: 'Microcopy that coaches',
+    brief: 'Health-check and CV-review messages that say what is good and what to fix next.', role: 'All product copy',
+    href: sheet('website-copy', 'prowess'), cta: 'Read the copy',
+    thumb: { kind: 'doc', mark: 'CV review', heading: 'Add results with numbers. Match the job’s keywords.', tint: '#F1F6EE' } },
+]
+
+export const proof = [
+  { value: '+200%', label: 'engagement', where: 'Bullring Finance' },
+  { value: '30%+', label: 'client SEO growth', where: 'Point22' },
+  { value: '+50%', label: 'engagement', where: 'Cwallet' },
+  { value: '−15%', label: 'support queries', where: 'txFusion' },
+]
+
+export const approach = [
+  { name: 'Research', body: 'I learn the product hands-on, read what the audience reads and check what already ranks.' },
+  { name: 'Audience', body: 'Every piece starts with one reader: what they know, what worries them, and what they need to do next.' },
+  { name: 'Structure', body: 'The answer comes first. Headings, steps and examples are placed where a skimming reader will find them.' },
+  { name: 'Clarity', body: 'Short sentences, real numbers and plain words. If a line does not help the reader, it goes.' },
+  { name: 'Conversion', body: 'One clear next step, written in the reader’s words, at the moment they are ready for it.' },
+]

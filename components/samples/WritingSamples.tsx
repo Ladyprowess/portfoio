@@ -4,10 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Nav from '@/components/Nav'
-import { clients } from '@/lib/home-content'
-import { caseStudies } from '@/lib/work-content'
 import {
-  sampleTypes, socialBrands, ccCampaigns, campaignBrief, campaignPosts, websiteCopy, articleGroups, moreArchives, ccBlog, scripts, productCopy,
+  sampleTypes, socialBrands, ccCampaigns, campaignBrief, campaignPosts, websiteCopy, scripts, productCopy,
   type SampleKey, type SocialPost, type CampaignPost,
 } from '@/lib/writing-samples'
 import '../home/home.css'
@@ -27,20 +25,6 @@ const showWhenPlaying = {
   onPause: (e: React.SyntheticEvent<HTMLVideoElement>) => e.currentTarget.classList.remove('is-playing'),
 }
 
-/** Fades sections up once they scroll into view. */
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>('.ws [data-reveal]:not(.in)')
-    if (reduced() || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return }
-    els.forEach(e => e.classList.add('pending'))
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
-    }), { rootMargin: '0px 0px -8% 0px' })
-    els.forEach(e => io.observe(e))
-    return () => io.disconnect()
-  }, [])
-}
-
 /** Picks the option named in the address (#customerschain), so a client link can open on one brand. */
 function useHashChoice(keys: string[]) {
   const [choice, setChoice] = useState(keys[0])
@@ -54,71 +38,31 @@ function useHashChoice(keys: string[]) {
 
 /* ───────── Shared pieces ───────── */
 
-function CopyLink({ path }: { path: string }) {
-  const [done, setDone] = useState(false)
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(window.location.origin + path + window.location.hash); setDone(true); setTimeout(() => setDone(false), 1800) } catch { /* the address bar still works */ }
-  }
-  return <button type="button" onClick={copy} className="st-btn soft">
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-    <span aria-live="polite">{done ? 'Link copied' : 'Copy link to send'}</span>
-  </button>
-}
-
-function Chip({ src, tilt }: { src: string; tilt: number }) {
-  return <span className="st-chip" style={{ ['--t' as string]: `${tilt}deg` }}><Image src={src} alt="" width={160} height={100} /></span>
-}
-
-/** The five kinds of writing, always one tap away. */
-function TypeBar({ active }: { active?: SampleKey }) {
-  return <nav className="ws-bar" aria-label="Writing samples">
-    <div className="ws-bar-in">
-      <Link href="/writing-samples" aria-current={!active ? 'page' : undefined}>Overview</Link>
-      {sampleTypes.map(t => <Link key={t.key} href={`/writing-samples/${t.key}`} aria-current={t.key === active ? 'page' : undefined}>{t.label}</Link>)}
-    </div>
-  </nav>
-}
-
-const CHIPS: Record<SampleKey, [string, string, string]> = {
-  'social-media-content': ['/samples/customerschain/w1d4.jpg', '/samples/social/usdt-slide-1.jpg', '/samples/customerschain/w3d6.jpg'],
-  'social-media-campaign': ['/samples/customerschain/w2d3.jpg', '/samples/customerschain/pinned-3.jpg', '/service-proof/dritchwear.png'],
-  'website-copy': ['/projects/chidexun.jpg', '/service-proof/prowess-digital-solutions.png', '/samples/web/kivorapay.jpg'],
-  'seo-articles': ['/service-proof/case-study-ueex.jpg', '/samples/customerschain/blog-usa.jpg', '/service-proof/case-study-writetechhub.jpg'],
-  'marketing-copy': ['/service-proof/brand-case-prospult.jpg', '/service-proof/brand-case-giftvant.jpg', '/samples/customerschain/w2d5.jpg'],
-}
-
-/** Each page's headline: dark first words, grey second half, pictures inside. */
-const HEADS: Record<SampleKey, [string, string, string]> = {
-  'social-media-content': ['Posts people', 'stop', 'scrolling for.'],
-  'social-media-campaign': ['One idea,', 'carried', 'all the way through.'],
-  'website-copy': ['Words that', 'turn visitors', 'into customers.'],
-  'seo-articles': ['Articles that', 'rank', 'and get read.'],
-  'marketing-copy': ['Copy that', 'explains', 'and sells.'],
+/** Who each sheet was written for, shown in the header like a case-study brief. */
+const BRIEF: Record<SampleKey, [string, string][]> = {
+  'social-media-content': [['Clients', 'CustomersChain · KivoraPay'], ['Industry', 'Crypto trading · Fintech'], ['Channels', 'Instagram · LinkedIn · X · Facebook'], ['My role', 'Calendar, captions and post concepts']],
+  'social-media-campaign': [['Clients', 'CustomersChain · Dritchwear'], ['Industry', 'Crypto trading · Merchandise'], ['Work', 'Offers, launches, teasers, campaign plans'], ['My role', 'Concept, copy and scripts']],
+  'website-copy': [['Clients', 'Chidexun · Dritchwear · Prowess · KivoraPay'], ['Industry', 'Supplies · Merch · Education · Fintech'], ['Pages', 'Homepages, product and landing pages'], ['My role', 'All copy, and for some, the build']],
+  'marketing-copy': [['Clients', 'CustomersChain · KivoraPay · Dritchwear · Chidexun'], ['Work', 'Ad scripts, video scripts, product copy'], ['Formats', 'Voiceover, skit, drama, founder video'], ['My role', 'Writer and producer']],
 }
 
 function Shell({ active, children }: { active?: SampleKey; children: ReactNode }) {
-  useReveal()
-  const t = sampleTypes.find(x => x.key === active)
-  const path = active ? `/writing-samples/${active}` : '/writing-samples'
-  const chips = active ? CHIPS[active] : ['/samples/customerschain/w1d1.jpg', '/projects/chidexun.jpg', '/service-proof/case-study-lbank.jpg']
-  const head = active ? HEADS[active] : null
+  const t = sampleTypes.find(x => x.key === active)!
   return <>
     <Nav />
     <main className="st ws">
       <header className="ws-hero">
-        <p className="st-kicker st-rise"><i />{t ? `Writing samples · ${t.label}` : 'Writing samples'}</p>
-        {head
-          ? <h1 className="st-rise" style={{ animationDelay: '.06s' }}>{head[0]} <Chip src={chips[0]} tilt={-6} /> <span>{head[1]}</span> <Chip src={chips[1]} tilt={5} /><br /><span>{head[2]}</span> <Chip src={chips[2]} tilt={-4} /></h1>
-          : <h1 className="st-rise" style={{ animationDelay: '.06s' }}>I write the <Chip src={chips[0]} tilt={-6} /> posts, <span>the</span> <Chip src={chips[1]} tilt={5} /> <span>websites</span><br /><span>and the</span> <Chip src={chips[2]} tilt={-4} /> <span>articles.</span></h1>}
-        <p className="st-sub st-rise" style={{ animationDelay: '.12s' }}>
-          {t ? t.intro : 'Social calendars, campaigns, website copy, SEO articles and product copy for crypto desks, payment apps, exchanges, B2B platforms and the businesses I run. Every page has its own link, so you can send someone straight to what they need.'}
-        </p>
-        <div className="st-actions st-rise" style={{ animationDelay: '.18s' }}>
-          <CopyLink path={path} />
-          <a href="mailto:hello@ladyprowess.com" className="st-btn blue">Hire me to write yours <Arrow /></a>
+        <nav className="ws-crumb st-rise" aria-label="Breadcrumb"><Link href="/writing-samples">Writing samples</Link><span aria-hidden="true">/</span><span aria-current="page">{t.label}</span></nav>
+        <h1 className="st-rise" style={{ animationDelay: '.06s' }}>{t.title}</h1>
+        <p className="st-sub st-rise" style={{ animationDelay: '.12s' }}>{t.intro}</p>
+        <dl className="ws-brief-row st-rise" style={{ animationDelay: '.16s' }}>
+          {BRIEF[active!].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <div className="st-actions st-rise" style={{ animationDelay: '.2s' }}>
+          <a href="mailto:hello@ladyprowess.com?subject=Writing%20project" className="st-btn blue">Start a writing project <Arrow /></a>
+          <Link href="/writing-samples" className="st-btn soft">All writing samples</Link>
         </div>
       </header>
-      <TypeBar active={active} />
       {children}
       {active && <NextSample active={active} />}
       <Contact />
@@ -131,7 +75,7 @@ function NextSample({ active }: { active: SampleKey }) {
   const next = sampleTypes[(i + 1) % sampleTypes.length]
   return <section className="ws-next" data-reveal>
     <Link href={`/writing-samples/${next.key}`}>
-      <span className="st-kicker"><i />Next</span>
+      <span className="st-kicker"><i />Next sample</span>
       <b>{next.label}</b>
       <span className="ws-next-sub">{next.summary} <Arrow /></span>
     </Link>
@@ -224,79 +168,6 @@ function Viewer({ open, onClose }: { open: Open | null; onClose: () => void }) {
       </div>
     </div>}
   </dialog>
-}
-
-/* ───────── Hub ───────── */
-
-const LOGOS = [
-  ...clients.map(c => ({ name: c.name, image: c.image })),
-  { name: 'KivoraPay', image: '/brands/kivorapay.png' },
-  { name: 'Prowess Digital Solutions', image: '/brands/pds.png' },
-  { name: 'Dritchwear', image: '/brands/dritchwear.png' },
-  { name: 'CCPayment', image: '/brands/ccpayment.jpg' },
-]
-
-const HUB: { key: SampleKey; tone: string; pics: string[] }[] = [
-  { key: 'social-media-content', tone: 'paper', pics: ['/samples/customerschain/w1d5.jpg', '/samples/social/usdt-slide-2.jpg', '/samples/customerschain/w3d3.jpg'] },
-  { key: 'social-media-campaign', tone: 'ink', pics: ['/samples/customerschain/w2d4.jpg', '/samples/customerschain/pinned-1.jpg', '/samples/customerschain/teaser-poster.jpg'] },
-  { key: 'website-copy', tone: 'blue', pics: ['/projects/chidexun.jpg', '/service-proof/dritchwear.png', '/service-proof/prowess-digital-solutions.png'] },
-  { key: 'seo-articles', tone: 'tint', pics: ['/service-proof/case-study-upay.jpg', '/samples/customerschain/blog-usa.jpg', '/service-proof/case-study-lbank.jpg'] },
-  { key: 'marketing-copy', tone: 'navy', pics: ['/service-proof/brand-case-three-movers.jpg', '/service-proof/brand-case-solevant.jpg', '/service-proof/brand-case-upay.jpg'] },
-]
-
-function useDeck(ref: React.RefObject<HTMLDivElement>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el || reduced()) return
-    const cards = Array.from(el.querySelectorAll<HTMLElement>('.st-craft'))
-    let raf = 0
-    const on = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => cards.forEach((c, i) => {
-        const next = cards[i + 1]
-        if (!next) return
-        const top = parseFloat(getComputedStyle(next).top) || 0
-        const d = next.getBoundingClientRect().top - top
-        const p = getComputedStyle(c).position === 'sticky' ? Math.min(1, Math.max(0, 1 - d / c.offsetHeight)) : 0
-        c.style.setProperty('--p', String(p))
-      }))
-    }
-    on(); window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on)
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
-  }, [ref])
-}
-
-export function SamplesHub() {
-  const deck = useRef<HTMLDivElement>(null)
-  useDeck(deck)
-  const row = [...LOGOS, ...LOGOS]
-  return <Shell>
-    <section className="st-logos" aria-label="Brands I have written for">
-      <p>Written for</p>
-      <div className="st-marquee"><div className="st-track">
-        {row.map((c, i) => <span key={i} className="ws-logo" aria-hidden={i >= LOGOS.length || undefined}><Image src={c.image} alt={i >= LOGOS.length ? '' : c.name} width={140} height={44} /></span>)}
-      </div></div>
-    </section>
-    <section className="st-chapters ws-types" aria-label="Kinds of writing">
-      <div className="st-deck" ref={deck}>
-        {HUB.map((h, i) => {
-          const t = sampleTypes.find(x => x.key === h.key)!
-          return <article key={h.key} className={`st-craft tone-${h.tone}`} style={{ ['--i' as string]: i }}>
-            <div className="st-craft-copy">
-              <div className="st-craft-top"><span className="st-craft-name">{t.label}</span></div>
-              <h3>{t.title}</h3>
-              <p>{t.summary}</p>
-              <p className="ws-for">For {t.brands.slice(0, -1).join(', ')}{t.brands.length > 1 ? ' and ' : ''}{t.brands[t.brands.length - 1]}.</p>
-              <Link href={`/writing-samples/${h.key}`} className="st-link">Open the samples <Arrow /></Link>
-            </div>
-            <Link href={`/writing-samples/${h.key}`} className="ws-collage" tabIndex={-1} aria-hidden="true">
-              {h.pics.map((p, k) => <span key={p} style={{ ['--k' as string]: k - 1 }}><Image src={p} alt="" fill sizes="(max-width: 900px) 40vw, 240px" /></span>)}
-            </Link>
-          </article>
-        })}
-      </div>
-    </section>
-  </Shell>
 }
 
 /* ───────── Social media content ───────── */
@@ -431,71 +302,12 @@ export function WebsiteCopy() {
   </Shell>
 }
 
-/* ───────── SEO articles ───────── */
-
-const OUTLET_LOGO: Record<string, string> = {
-  UEEx: '/brands/ueex.png', UPay: '/brands/upay.jpeg', LBank: '/service-proof/case-study-lbank.jpg',
-  'WriteTech Hub': '/brands/writechtechhub.webp', 'DEV Community': '/service-proof/case-study-devto.jpg',
-}
-
-export function SeoArticles() {
-  return <Shell active="seo-articles">
-    <section className="ws-section">
-      {articleGroups.map(g => <div key={g.outlet} className="ws-outlet" data-reveal>
-        <div className="ws-outlet-head">
-          <span className="ws-brand-logo"><Image src={OUTLET_LOGO[g.outlet] || '/brands/ueex.png'} alt="" width={52} height={52} /></span>
-          <div><h2>{g.outlet}</h2><p>{g.about}</p></div>
-          <a href={g.author} target="_blank" rel="noopener noreferrer" className="st-link">All my {g.outlet} articles <Out /></a>
-        </div>
-        <ul>
-          {g.articles.map(a => <li key={a.url}><a href={a.url} target="_blank" rel="noopener noreferrer"><span>{a.title}</span><Arrow /></a></li>)}
-        </ul>
-      </div>)}
-
-      <div className="ws-outlet" data-reveal>
-        <div className="ws-outlet-head">
-          <span className="ws-brand-logo"><Image src="/brands/customerschain.png" alt="" width={52} height={52} /></span>
-          <div><h2>CustomersChain</h2><p>Blog features for a US crypto OTC desk, written through Point22.</p></div>
-          <a href="https://customerschain.com/blog" target="_blank" rel="noopener noreferrer" className="st-link">Read the blog <Out /></a>
-        </div>
-        <div className="ws-features">
-          {ccBlog.map(b => <a key={b.title} href="https://customerschain.com/blog" target="_blank" rel="noopener noreferrer">
-            <span><Image src={b.image} alt="" fill sizes="(max-width: 700px) 90vw, 45vw" /></span><b>{b.title}</b>
-          </a>)}
-        </div>
-      </div>
-
-      <div className="ws-archives" data-reveal>
-        <p className="st-kicker"><i />More blogs I’ve written for</p>
-        <div className="ws-archive-row">
-          {moreArchives.filter(a => a.outlet !== 'CustomersChain').map(a => <a key={a.outlet} href={a.url} target="_blank" rel="noopener noreferrer">
-            <span className="ws-brand-logo"><Image src={a.logo} alt="" width={44} height={44} /></span>
-            <span><b>{a.outlet} <Out /></b><i>{a.about}</i></span>
-          </a>)}
-        </div>
-      </div>
-    </section>
-  </Shell>
-}
-
 /* ───────── Product & marketing copy ───────── */
 
 export function MarketingCopy() {
   const [s, setS] = useState(0)
   const script = scripts[s]
   return <Shell active="marketing-copy">
-    <section className="ws-section">
-      <div className="ws-sub-head" data-reveal><p className="st-kicker"><i />Brand case studies</p><h2>Every brand, <span>its own story.</span></h2></div>
-      <Rail label="Brand case studies" wide>
-        {caseStudies.map(c => <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" className="ws-post wide">
-          <span className="ws-post-media"><Image src={c.image} alt="" fill sizes="(max-width: 700px) 80vw, 420px" /></span>
-          <span className="ws-post-day">Case study</span>
-          <b>{c.name} <Out /></b>
-          <span className="ws-post-cap">{c.desc}</span>
-        </a>)}
-      </Rail>
-    </section>
-
     <section className="ws-section">
       <div className="ws-sub-head" data-reveal><p className="st-kicker"><i />Scripts</p><h2>Ads and videos, <span>written to be heard.</span></h2></div>
       <div className="ws-sites" role="tablist" aria-label="Script">
