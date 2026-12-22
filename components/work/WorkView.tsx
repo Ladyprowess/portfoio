@@ -97,6 +97,16 @@ export default function WorkView() {
           <span className="shrink-0 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition group-hover:bg-primary-dim">Open the docs <Glyph name="right" /></span>
         </a>
       </Reveal>
+      <Reveal>
+        <a href="/writing-samples" className="group mt-5 flex flex-col gap-6 rounded-[2rem] border border-ink-border bg-surface p-7 transition hover:border-primary/50 md:flex-row md:items-center md:justify-between md:p-10">
+          <div>
+            <span className="font-head text-[11px] uppercase tracking-[.16em] text-primary">Writing samples</span>
+            <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-.02em] md:text-3xl">Social content, campaigns, website copy and SEO articles</h3>
+            <p className="mt-2 text-[15px] text-muted">One page for each kind of writing, each with its own link.</p>
+          </div>
+          <span className="shrink-0 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition group-hover:bg-primary-dim">See the samples <Glyph name="right" /></span>
+        </a>
+      </Reveal>
       <p className="mt-12 font-head text-[11px] uppercase tracking-[.16em] text-muted">Published on</p>
       <div className="mt-4 flex flex-wrap gap-2 sm:hidden">
         {writing.map(w => <a key={w.title} href={w.href} target="_blank" rel="noopener noreferrer" className="rounded-full border border-ink-border bg-surface px-4 py-2 text-sm font-semibold transition active:scale-95 hover:border-primary hover:text-primary">{w.title} <span className="text-primary"><Glyph name="external" /></span></a>)}

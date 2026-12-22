@@ -8,6 +8,7 @@ const columns = [
       { label: 'Work', href: '/work' },
       { label: 'AI Video Producer', href: '/ai-video-producer' },
       { label: 'Docs', href: '/docs' },
+      { label: 'Writing samples', href: '/writing-samples' },
       { label: 'Services', href: '/services' },
       { label: 'About', href: '/about' },
       { label: 'CV', href: '/recruiter' },
