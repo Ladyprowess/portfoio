@@ -443,3 +443,92 @@
   .wp-grid,.wp-grid.cols-2,.wp-grid.cols-3,.wp-quotes{scroll-padding-inline:20px}
   .ws-rail,.ws-brands,.ws-sites{scroll-padding-inline:20px}
 }
+/* square posts keep their full frame */
+.wp-thumb.is-square .wp-post{aspect-ratio:1/1;height:72%}
+/* a little room under the email when the card has no links below it */
+.wp .st-contact-card,.ws .st-contact-card{padding-bottom:clamp(48px,6vw,80px)}
+
+@media(max-width:480px){
+  /* buttons stack full width so labels never wrap */
+  .wp-actions,.ws-hero .st-actions{flex-direction:column;align-items:stretch}
+  .wp-actions .st-btn,.ws-hero .st-actions .st-btn{width:100%;justify-content:center}
+  /* two logos per row keeps every name readable */
+  .wp-logos ul{grid-template-columns:repeat(2,1fr)}
+  .wp-logos li{height:64px}
+  .wp-logos img{max-height:26px;max-width:80%}
+  .wp-logos li.mark span{font-size:16px}
+  /* approach reads as a list */
+  .wp-approach ol{grid-template-columns:1fr;gap:0}
+  .wp-approach li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+  .wp-approach li:first-child{border-top:2px solid var(--blue)}
+  .wp-approach p{margin-top:0}
+}
+@media(max-width:480px){
+  .wp-actions .st-btn,.ws-hero .st-actions .st-btn{flex:none;height:52px}
+}
+
+/* ───────── Email marketing sheet ───────── */
+.ws-seq{margin-top:36px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:start;animation:st-rise .6s cubic-bezier(.2,.7,.2,1) both}
+.ws-seq-head{position:sticky;top:110px}
+.ws-seq-head h2{font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-.035em;font-weight:700}
+.ws-seq-head dl{margin:24px 0 26px;border-top:2px solid var(--ink)}
+.ws-seq-head dl>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.ws-seq-head dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.ws-seq-head dd{font-size:16px;line-height:1.5}
+.ws-mail{display:flex;flex-direction:column;gap:18px}
+.ws-inbox{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ws-inbox button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:150px 1fr;column-gap:18px;row-gap:2px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line);border-left:3px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.ws-inbox button:hover{background:var(--card)}
+.ws-inbox button[aria-selected=true]{border-left-color:var(--blue);background:var(--card)}
+.ws-inbox button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ws-inbox-when{grid-row:span 2;font-size:12px;font-weight:600;line-height:1.4;color:var(--muted);padding-top:2px}
+.ws-inbox b{font-size:15px;font-weight:650;line-height:1.35;color:var(--ink)}
+.ws-inbox-pre{font-size:14px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-email{border-radius:20px;overflow:hidden;background:#EEF1F6;box-shadow:0 0 0 1px rgba(18,24,40,.06);animation:st-rise .45s cubic-bezier(.2,.7,.2,1) both}
+.ws-email-meta{padding:18px 24px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#55607A;border-bottom:1px solid rgba(18,24,40,.08)}
+.ws-email-meta p{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.ws-email-meta span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A93A6;padding-top:2px}
+.ws-email-meta b{color:#121212;font-weight:650}
+.ws-email-body{margin:22px clamp(14px,3vw,40px) 0;padding:0 clamp(20px,3vw,40px) 30px;background:#fff;color:#1C2230;border-radius:12px 12px 0 0;border-top:6px solid var(--brand);font-size:16px;line-height:1.65}
+.ws-email-brand{margin:0 -4px;padding:22px 0 18px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--brand);border-bottom:1px solid #EDEFF3;margin-bottom:22px}
+.ws-email-body>p{margin-top:14px}
+.ws-email-body>p:nth-child(2){margin-top:0}
+.ws-email-step{padding-left:16px;border-left:2px solid #E3E7EE}
+.ws-email-step b{color:#121212}
+.ws-tag{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 6px;border-radius:5px;background:#EEF2FF;color:#3346B8}
+.ws-email-cta{display:inline-block;margin-top:24px;padding:13px 24px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;font-size:15px}
+.ws-email-sign{margin-top:24px!important;font-weight:600}
+.ws-email-ps{font-size:15px;color:#4A5366}
+.ws-email-foot{margin-top:30px!important;padding-top:16px;border-top:1px solid #EDEFF3;font-size:12px;line-height:1.5;color:#8A93A6}
+[data-theme="dark"] .ws-email{background:#1A2234;box-shadow:none}
+[data-theme="dark"] .ws-email-meta{color:#A9B2C6;border-color:rgba(255,255,255,.08)}
+[data-theme="dark"] .ws-email-meta b{color:#fff}
+@media(max-width:1024px){.ws-seq{grid-template-columns:1fr}.ws-seq-head{position:static}}
+@media(max-width:700px){
+  .ws-inbox button{grid-template-columns:1fr;padding:12px 12px 12px 14px}
+  .ws-inbox-when{grid-row:auto}
+  .ws-email{border-radius:16px;margin:0 -8px}
+  .ws-email-meta{padding:14px 16px}
+  .ws-email-meta p{grid-template-columns:62px 1fr}
+  .ws-email-body{margin:14px 10px 0;font-size:15.5px}
+  .ws-seq-head dl>div{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.ws-seq,.ws-email{animation:none}}
+
+/* ───────── Email preview on the hub ───────── */
+.wp-thumb.is-email{background:var(--tint,var(--tile))}
+.wp-mail{position:absolute;left:12%;right:12%;top:12%;bottom:-8%;display:flex;flex-direction:column;border-radius:12px 12px 0 0;overflow:hidden;background:var(--paper);color:#121212;box-shadow:0 30px 50px -28px rgba(18,24,40,.45),0 0 0 1px rgba(18,24,40,.06)}
+.wp-mail-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A93A6;border-bottom:1px solid #EDEFF3}
+.wp-mail-bar i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.wp-mail-row{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#F5F7FB;border-left:3px solid var(--blue)}
+.wp-mail-row b{font-size:11px;font-weight:700;color:#55607A}
+.wp-mail-row span{font-size:clamp(13px,1.15vw,15px);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.wp-mail-row em{font-style:normal;font-size:12px;color:#8A93A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-mail-open{display:flex;flex-direction:column;gap:12px;margin:14px 14px 0;padding:14px;border-top:4px solid var(--brand);border-radius:6px 6px 0 0;box-shadow:0 0 0 1px #EDEFF3}
+.wp-mail-brand{font-size:12px;font-weight:800;color:var(--brand)}
+.wp-mail-btn{width:42%;height:18px;border-radius:5px;background:var(--brand)}
+[data-theme="dark"] .wp-thumb.is-email{background:color-mix(in srgb,var(--tint,#182033) 14%,#182033)}
+.wp-mail-open{gap:9px;margin-top:10px;padding:11px 14px}
+.wp-mail-open .wp-doc-lines{gap:6px}
+.wp-mail-btn{flex:none;height:16px}
+@media(max-width:700px){.wp-mail{left:9%;right:9%;top:10%}.wp-mail-row{padding:9px 12px}.wp-mail-row em{display:none}}

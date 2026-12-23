@@ -1,5 +1,6 @@
 'use client'
 
+import Footer from '@/components/Footer'
 import Nav from '../Nav'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
@@ -345,7 +346,6 @@ function Contact() {
         <a href="https://www.instagram.com/ladyprowess_" target="_blank" rel="noopener noreferrer">Instagram</a>
       </nav>
     </div>
-    <footer className="st-foot"><span>© {new Date().getFullYear()} Lady Prowess</span><span>Ngozi Peace Unegbu</span></footer>
   </section>
 }
 
@@ -363,6 +363,7 @@ export default function HomePage() {
       <Folders />
       <Contact />
     </main>
+    <Footer />
     <IntroVideo />
   </>
 }

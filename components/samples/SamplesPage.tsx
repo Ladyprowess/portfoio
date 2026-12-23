@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import { testimonials } from '@/lib/home-content'
 import { formats, samples, proof, approach, type Sample, type Thumb } from '@/lib/writing-samples'
@@ -23,12 +24,23 @@ function Preview({ t }: { t: Thumb }) {
       <span className="wp-browser-shot"><Image src={t.src} alt="" fill sizes="(max-width: 700px) 80vw, (max-width: 1100px) 45vw, 520px" /></span>
     </span>
   </span>
-  if (t.kind === 'phone') return <span className="wp-thumb is-post">
+  if (t.kind === 'phone') return <span className={`wp-thumb is-post${t.square ? ' is-square' : ''}`}>
     {t.back && <span className="wp-post back"><Image src={t.back} alt="" fill sizes="220px" /></span>}
     <span className="wp-post"><Image src={t.src} alt="" fill sizes="260px" />{t.video && <span className="wp-play"><Play /></span>}</span>
   </span>
   if (t.kind === 'type') return <span className={`wp-thumb is-type tone-${t.tone}`}>
     <span className="wp-type-card"><b>{t.heading}</b><span>Dritchwear · Week 1</span></span>
+  </span>
+  if (t.kind === 'email') return <span className="wp-thumb is-email" style={{ ['--tint' as string]: t.tint, ['--brand' as string]: t.color }}>
+    <span className="wp-mail">
+      <span className="wp-mail-bar"><i />Inbox</span>
+      <span className="wp-mail-row"><b>{t.brand}</b><span>{t.subject}</span><em>{t.preview}</em></span>
+      <span className="wp-mail-open">
+        <span className="wp-mail-brand">{t.brand}</span>
+        <span className="wp-doc-lines" aria-hidden="true"><i /><i style={{ width: '70%' }} /></span>
+        <span className="wp-mail-btn" aria-hidden="true" />
+      </span>
+    </span>
   </span>
   return <span className="wp-thumb is-doc" style={t.tint ? { ['--tint' as string]: t.tint } : undefined}>
     <span className="wp-doc">
@@ -171,13 +183,9 @@ export default function SamplesPage() {
           <h2 id="wp-contact">Have something that needs writing? <span>Let’s talk about it.</span></h2>
           <p className="wp-contact-line">Docs, website copy, content calendars, campaigns or articles. Tell me what you’re building and who it’s for.</p>
           <div className="st-mail"><a href="mailto:hello@ladyprowess.com?subject=Writing%20project">hello@ladyprowess.com</a></div>
-          <nav aria-label="More of my work" style={{ marginTop: 30 }}>
-            <a href="/">Home</a><a href="/work">All work</a><a href="/docs">Documentation</a><a href="/recruiter">CV</a>
-            <a href="https://www.linkedin.com/in/peace-ngozi-okafor" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </nav>
         </div>
-        <footer className="st-foot"><span>© {new Date().getFullYear()} Lady Prowess</span><span>Ngozi Peace Unegbu</span></footer>
-      </section>
+          </section>
     </main>
+    <Footer />
   </>
 }

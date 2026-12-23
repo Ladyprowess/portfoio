@@ -262,3 +262,6 @@
 .st-mail a{overflow-wrap:anywhere;user-select:text}
 .st-copy-status{min-height:1.5rem;margin-top:6px;font-size:14px}
 .st-contact nav{margin-top:0}
+/* the shared site footer follows the contact card */
+.st-contact{padding-bottom:80px}
+@media(max-width:700px){.st-contact{padding-bottom:48px}}

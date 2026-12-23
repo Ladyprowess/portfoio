@@ -4,11 +4,12 @@
 // articles and written case studies. The Dritchwear campaign is a plan written
 // for Dritchwear, using only facts from dritchwear.com.
 
-export type SampleKey = 'social-media-content' | 'social-media-campaign' | 'website-copy' | 'marketing-copy'
+export type SampleKey = 'social-media-content' | 'social-media-campaign' | 'email-marketing' | 'website-copy' | 'marketing-copy'
 
 export const sampleTypes: { key: SampleKey; label: string; title: string; intro: string; summary: string; brands: string[] }[] = [
   { key: 'social-media-content', label: 'Social media content', title: 'Social calendars, written and shipped.', intro: 'Real weeks of posts I wrote for CustomersChain, a US crypto OTC desk, and KivoraPay, a Nigerian payments app. Every caption here is the one that went out, next to the creative it went out with.', summary: 'Weekly content calendars, every caption and creative.', brands: ['CustomersChain', 'KivoraPay'] },
   { key: 'social-media-campaign', label: 'Social media campaign', title: 'Campaigns with one idea and one clear ask.', intro: 'A Black Friday offer, a partnership launch and a holiday teaser for CustomersChain, and a two-week campaign plan for Dritchwear. Each one has a single message, a timeline and a call to action.', summary: 'Offers, launches and seasonal pushes, from brief to post.', brands: ['CustomersChain', 'Dritchwear'] },
+  { key: 'email-marketing', label: 'Email marketing', title: 'Emails that get opened, read and acted on.', intro: 'Email sequences for the three products I run: KivoraPay, Dritchwear and Prowess Digital Solutions. Each one has a trigger, a goal and one clear ask per email, written in that brand’s own voice.', summary: 'Welcome, follow-up and onboarding sequences.', brands: ['KivoraPay', 'Dritchwear', 'Prowess Digital Solutions'] },
   { key: 'website-copy', label: 'Website copy', title: 'Website copy for products people actually use.', intro: 'I wrote every word on these sites. A plumbing supplier, a merch company, a learning platform and a payments app each talk to a different reader, so each one sounds different.', summary: 'Fintech, education, merch and building supplies.', brands: ['Chidexun', 'Dritchwear', 'Prowess Digital Solutions', 'KivoraPay'] },
   { key: 'marketing-copy', label: 'Scripts & product copy', title: 'Scripts and product copy.', intro: 'Ad and video scripts written to be heard, and the short product lines that explain what a feature does and why it matters.', summary: 'Ad scripts, video scripts and product copy.', brands: ['Prospult', 'Giftvant', 'Three Movers', 'UEEx', 'UPay', 'Solevant', 'CustomersChain', 'KivoraPay'] },
 ]
@@ -90,6 +91,78 @@ export const campaignPosts: CampaignPost[] = [
     headline: 'Which one are you?',
     caption: 'For businesses: bulk uniforms, onboarding kits, office merch and client gifts.\nFor events: welcome packs, staff wear and branded souvenirs, delivered on time.\nFor creators: hoodies, tees, caps and accessories with your brand, with low minimums.\n\nTell us what you need and we’ll handle the rest.',
     cta: 'Get a custom quote on WhatsApp today.' },
+]
+
+/* ───────── Email marketing ───────── */
+
+/** A body line is a paragraph, or a [bold lead, rest] pair for steps. */
+export type EmailLine = string | [string, string]
+export type Email = { when: string; subject: string; preview: string; body: EmailLine[]; cta: string; ps?: string }
+export type EmailSequence = {
+  key: string; brand: string; name: string; color: string; sender: string; reason: string
+  trigger: string; goal: string; audience: string; measure: string; voice: string; emails: Email[]
+}
+
+export const emailSequences: EmailSequence[] = [
+  { key: 'kivorapay', brand: 'KivoraPay', name: 'Welcome sequence: from sign-up to first payment', color: '#0B1B3A', sender: 'The KivoraPay team',
+    reason: 'You’re getting this because you opened a KivoraPay account.',
+    trigger: 'A new account is opened', goal: 'A first deposit, then a first bill paid', audience: 'People and small businesses in Nigeria who hold crypto',
+    measure: 'First deposits in seven days, first bills paid, invoices created', voice: 'Calm, plain and exact. Money is stressful, so every line says what happens next.',
+    emails: [
+      { when: 'Right after sign-up', subject: 'Your account is open. Here’s what it can do.', preview: 'Crypto in, naira out, bills paid. Your first payment takes three steps.',
+        body: ['Hi {first_name},', 'Your KivoraPay account is ready. It does one job well: it turns the crypto you hold into naira you can spend.', 'Here’s how your first payment works:',
+          ['Deposit.', 'Send USDT, USDC or Bitcoin to the wallet address in your app.'],
+          ['Check the rate.', 'You see the naira value and the fee before you confirm anything.'],
+          ['Spend it.', 'Pay for airtime, data, electricity or cable TV, or withdraw to your bank.']],
+        cta: 'Make your first deposit', ps: 'Never share your PIN or one-time code with anyone, including us. We will never ask for it.' },
+      { when: 'Day 2, if no deposit yet', subject: 'Know the rate before you send a thing', preview: 'See exactly what your crypto is worth in naira, before anything moves.',
+        body: ['Hi {first_name},', 'Most people hold off on their first deposit for one reason: they want to know what they’ll get.', 'So check first. Open the rate calculator, pick USDT, USDC or Bitcoin, and enter an amount. You’ll see the naira value and the full fee breakdown before anything moves.', 'If the number works for you, deposit. If it doesn’t, you’ve lost nothing.'],
+        cta: 'Check today’s rate' },
+      { when: 'Day 5, for freelancers and businesses', subject: 'Get paid before you deliver', preview: 'Send a payment link or an invoice, and see the moment it’s paid.',
+        body: ['Hi {first_name},', 'If clients pay you, KivoraPay can collect that too.', 'Create an invoice or a payment link, send it to your client, and you’ll see the moment it’s paid. No screenshots of transfer receipts. No awkward follow-ups.', 'Running a business? The same account gives you a storefront, orders, inventory, team access and payroll in one workspace.'],
+        cta: 'Create your first invoice' },
+    ] },
+  { key: 'dritchwear', brand: 'Dritchwear', name: 'Quote follow-up: from enquiry to confirmed order', color: '#121212', sender: 'The Dritchwear team',
+    reason: 'You’re getting this because you asked Dritchwear for a custom quote.',
+    trigger: 'A custom quote is requested on the website', goal: 'A confirmed order with a delivery date', audience: 'HR teams, event organisers and founders ordering branded merch',
+    measure: 'Replies, WhatsApp chats started, orders confirmed', voice: 'Confident and practical. Buyers worry about quality and deadlines, so every email answers one of them.',
+    emails: [
+      { when: 'Right after the quote request', subject: 'We’ve got your request. Here’s what happens next.', preview: 'Your quote, the design check and your delivery date, in that order.',
+        body: ['Hi {first_name},', 'Thanks for asking us to quote for {company}. Here’s what happens next:',
+          ['Quote.', 'We price your items, quantities and print method, and send it over.'],
+          ['Design check.', 'We confirm sizes, colours and logo placement with you before anything is printed.'],
+          ['Production.', 'Once you approve, we make it and agree a delivery date that works for your event.'],
+          'If your date is fixed, reply with it now. Deadlines shape everything we plan.'],
+        cta: 'Chat with us on WhatsApp' },
+      { when: 'Day 3, if no reply', subject: 'Where did your last conference T-shirt go?', preview: 'Merch only works if people keep using it.',
+        body: ['Hi {first_name},', 'Be honest. It’s in a drawer, or it became a sleeping shirt.', 'That’s what happens to most branded merch. It gets handed out once, and your logo disappears with it.', 'We make merch people actually keep: hoodies they wear on weekends, bottles that stay on the desk, tote bags that go to the market. Every time they use it, your brand shows up again.', 'Your quote is still open. Want to change anything before we finalise it?'],
+        cta: 'Review my quote' },
+      { when: 'Day 7', subject: 'From 10 pieces to 10,000, the last one matches the first', preview: 'Why teams come back to us for every reorder.',
+        body: ['Hi {first_name},', 'Big orders carry one quiet risk: the second batch doesn’t match the first.', 'We keep your specs on file: the colours, sizes, logo placement and print method. So when you reorder for new hires or next year’s event, every piece matches the last.', 'It’s part of how we’ve delivered 500+ orders for 100+ brands.', 'Ready? Reply “go” and we’ll lock in your production date.'],
+        cta: 'Confirm my order' },
+    ] },
+  { key: 'prowess', brand: 'Prowess Digital Solutions', name: 'Careers onboarding: from sign-up to a reviewed CV', color: '#2F5D46', sender: 'The Prowess team',
+    reason: 'You’re getting this because you joined PDS Careers.',
+    trigger: 'A new member joins PDS Careers', goal: 'A CV uploaded and reviewed by a person', audience: 'Job seekers across Africa who want practical help',
+    measure: 'CV uploads, reviews completed, interview practice started', voice: 'Warm and direct, like a mentor who respects your time.',
+    emails: [
+      { when: 'Right after sign-up', subject: 'Hello there. Let’s get you hired.', preview: 'Start with your CV. A real person will review it.',
+        body: ['Hi {first_name},', 'Welcome to Prowess Digital Solutions.', 'You joined for help with your career, so let’s start where most job searches get stuck: the CV.', 'Upload yours and a person on our team will review it. Not a bot. You’ll get clear notes on what works and what to fix next.'],
+        cta: 'Upload my CV' },
+      { when: 'Day 3', subject: 'The one change that gets CVs read', preview: 'Add results with numbers. Here’s how.',
+        body: ['Hi {first_name},', 'Recruiters skim. The lines that stop them have a number in them.',
+          ['Instead of:', '“Managed social media accounts.”'],
+          ['Try:', '“Grew Instagram followers from 2,000 to 9,500 in six months.”'],
+          'Go through your CV and ask of every line: what changed because I did this? Then match your words to the job you want. If the advert says “stakeholder management”, your CV should too.'],
+        cta: 'Get my CV reviewed' },
+      { when: 'Day 7, if no CV yet', subject: 'Still looking? Pick one place to start.', preview: 'Your CV, your interview or your next skill. One step this week is enough.',
+        body: ['Hi {first_name},', 'Job searches stall when there’s too much to fix at once. So pick one.',
+          ['Your CV.', 'Upload it and get a person’s review.'],
+          ['Your interview.', 'Practise the questions you’re most likely to be asked.'],
+          ['Your skills.', 'Take a short course in the skill the jobs you want keep asking for.'],
+          'One step this week is enough. We’ll help with the next one.'],
+        cta: 'Choose my next step' },
+    ] },
 ]
 
 /* ───────── Website copy ───────── */
@@ -254,21 +327,23 @@ export const ccCampaigns: Campaign[] = [
 
 /* ───────── The samples page ───────── */
 
-export type FormatKey = 'technical' | 'website' | 'copywriting' | 'social' | 'articles' | 'product'
+export type FormatKey = 'technical' | 'website' | 'copywriting' | 'email' | 'social' | 'articles' | 'product'
 export const formats: { key: FormatKey; name: string; line: string; includes: string }[] = [
   { key: 'technical', name: 'Technical writing', line: 'Docs developers can follow the first time.', includes: 'API documentation, developer guides, tutorials and knowledge bases' },
   { key: 'website', name: 'Website copy', line: 'Pages that tell the right reader what to do next.', includes: 'Homepages, landing pages, product pages and site messaging' },
   { key: 'copywriting', name: 'Copywriting & campaigns', line: 'One idea, carried from brief to the last post.', includes: 'Campaigns, offers, launch messaging, case studies and ad scripts' },
+  { key: 'email', name: 'Email marketing', line: 'Emails people open, read and act on.', includes: 'Welcome sequences, follow-ups, onboarding and launch emails' },
   { key: 'social', name: 'Social media', line: 'Content calendars people actually stop for.', includes: 'Weekly calendars, captions, carousels, polls and video series' },
   { key: 'articles', name: 'Articles & SEO', line: 'Guides written to rank and to be read to the end.', includes: 'Blog posts, SEO guides, explainers and industry analysis' },
   { key: 'product', name: 'Product & UX writing', line: 'Small words that help people finish the task.', includes: 'Interface copy, onboarding, feature explanations and user guides' },
 ]
 
 export type Thumb =
-  | { kind: 'phone'; src: string; back?: string; video?: boolean }
+  | { kind: 'phone'; src: string; back?: string; video?: boolean; square?: boolean }
   | { kind: 'browser'; src: string; url: string }
   | { kind: 'doc'; mark: string; logo?: string; heading: string; tint?: string }
   | { kind: 'type'; heading: string; tone: 'ink' | 'cream' | 'gold' }
+  | { kind: 'email'; brand: string; subject: string; preview: string; color: string; tint: string }
 
 export type Sample = {
   format: FormatKey; client: string; logo?: string; industry: string; title: string; brief: string; role: string;
@@ -338,7 +413,7 @@ export const samples: Sample[] = [
   { format: 'copywriting', client: 'CustomersChain', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'It’s here: a 20-second voiceover',
     brief: 'A timed script with delivery notes, written to land three benefits and a clear URL.', role: 'Scriptwriter',
     href: '/writing-samples/marketing-copy', cta: 'Read the scripts',
-    thumb: { kind: 'phone', src: '/samples/customerschain/w2d5.jpg', video: true } },
+    thumb: { kind: 'phone', src: '/samples/customerschain/w2d5.jpg', video: true, square: true } },
 
   // Social media
   { format: 'social', client: 'CustomersChain', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'A content calendar for an OTC desk',
@@ -348,7 +423,7 @@ export const samples: Sample[] = [
   { format: 'social', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'Launch week for a payments app',
     brief: 'A founder video, a carousel, a skit, a poll, a drama episode and an animation, each with one clear next step.', role: 'Calendar, captions, scripts and production',
     href: sheet('social-media-content', 'kivorapay'), cta: 'Open the calendar',
-    thumb: { kind: 'phone', src: '/samples/social/usdt-slide-1.jpg', back: '/samples/social/balance-poll.jpg' } },
+    thumb: { kind: 'phone', src: '/samples/social/usdt-slide-1.jpg', back: '/samples/social/balance-poll.jpg', square: true } },
   { format: 'social', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'Business Wahala, a drama series',
     brief: 'A short series about small business problems, with the product as the turning point, not the hero.', role: 'Writer and producer',
     href: sheet('social-media-content', 'kivorapay'), cta: 'Watch episode one',
@@ -389,11 +464,25 @@ export const samples: Sample[] = [
     href: 'https://ccpayment.com/blog', cta: 'Visit the CCPayment blog',
     thumb: { kind: 'doc', mark: 'CCPayment Blog', heading: 'Crypto payments for business', tint: '#E9F0FF' } },
 
+  // Email marketing
+  { format: 'email', client: 'KivoraPay', industry: 'Fintech', title: 'Welcome sequence: sign-up to first payment',
+    brief: 'Takes a new user from an empty account to a first deposit and a first bill paid, one small step per email.', role: 'Product lead: strategy, sequence and copy',
+    href: sheet('email-marketing', 'kivorapay'), cta: 'Read the emails',
+    thumb: { kind: 'email', brand: 'KivoraPay', subject: 'Your account is open. Here’s what it can do.', preview: 'Crypto in, naira out, bills paid.', color: '#0B1B3A', tint: '#E8EDF7' } },
+  { format: 'email', client: 'Dritchwear', industry: 'Custom merchandise', title: 'Quote follow-up: enquiry to order',
+    brief: 'Answers the two worries every merch buyer has, quality and deadlines, until the quote becomes an order.', role: 'All copy and the follow-up plan',
+    href: sheet('email-marketing', 'dritchwear'), cta: 'Read the emails',
+    thumb: { kind: 'email', brand: 'Dritchwear', subject: 'Where did your last conference T-shirt go?', preview: 'Merch only works if people keep using it.', color: '#121212', tint: '#EFEBE3' } },
+  { format: 'email', client: 'Prowess Digital Solutions', industry: 'Education & careers', title: 'Careers onboarding: sign-up to reviewed CV',
+    brief: 'Coaches new members to upload a CV, then shows them exactly how to make it stronger.', role: 'Strategy, sequence and copy',
+    href: sheet('email-marketing', 'prowess'), cta: 'Read the emails',
+    thumb: { kind: 'email', brand: 'Prowess', subject: 'The one change that gets CVs read', preview: 'Add results with numbers. Here’s how.', color: '#2F5D46', tint: '#E9F1EC' } },
+
   // Product & UX writing
   { format: 'product', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'Interface and feature copy',
     brief: 'Product cards, rate checks, fee messages and “Invoice paid” moments, written so people trust every step.', role: 'Product lead and writer',
     href: '/writing-samples/marketing-copy', cta: 'Read the product copy',
-    thumb: { kind: 'phone', src: '/samples/social/usdt-slide-3.jpg' } },
+    thumb: { kind: 'phone', src: '/samples/social/usdt-slide-3.jpg', square: true } },
   { format: 'product', client: 'Relay, a sample product', industry: 'Fintech', title: 'Pay a bill: a step-by-step user guide',
     brief: 'A task guide that tells people exactly what to check before they pay, and what to do when it fails.', role: 'Writer',
     href: '/docs', cta: 'Read the guide',

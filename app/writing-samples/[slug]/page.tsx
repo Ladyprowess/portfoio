@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { sampleTypes, type SampleKey } from '@/lib/writing-samples'
-import { SocialContent, SocialCampaign, WebsiteCopy, MarketingCopy } from '@/components/samples/WritingSamples'
+import { SocialContent, SocialCampaign, EmailMarketing, WebsiteCopy, MarketingCopy } from '@/components/samples/WritingSamples'
 
 const pages: Record<SampleKey, () => JSX.Element> = {
   'social-media-content': SocialContent,
   'social-media-campaign': SocialCampaign,
+  'email-marketing': EmailMarketing,
   'website-copy': WebsiteCopy,
   'marketing-copy': MarketingCopy,
 }

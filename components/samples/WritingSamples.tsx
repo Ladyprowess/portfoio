@@ -3,9 +3,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import {
-  sampleTypes, socialBrands, ccCampaigns, campaignBrief, campaignPosts, websiteCopy, scripts, productCopy,
+  sampleTypes, socialBrands, ccCampaigns, campaignBrief, campaignPosts, websiteCopy, scripts, productCopy, emailSequences,
   type SampleKey, type SocialPost, type CampaignPost,
 } from '@/lib/writing-samples'
 import '../home/home.css'
@@ -42,6 +43,7 @@ function useHashChoice(keys: string[]) {
 const BRIEF: Record<SampleKey, [string, string][]> = {
   'social-media-content': [['Clients', 'CustomersChain · KivoraPay'], ['Industry', 'Crypto trading · Fintech'], ['Channels', 'Instagram · LinkedIn · X · Facebook'], ['My role', 'Calendar, captions and post concepts']],
   'social-media-campaign': [['Clients', 'CustomersChain · Dritchwear'], ['Industry', 'Crypto trading · Merchandise'], ['Work', 'Offers, launches, teasers, campaign plans'], ['My role', 'Concept, copy and scripts']],
+  'email-marketing': [['Brands', 'KivoraPay · Dritchwear · Prowess'], ['Industry', 'Fintech · Merch · Education'], ['Emails', 'Welcome, follow-up and onboarding'], ['My role', 'Strategy, sequence and copy']],
   'website-copy': [['Clients', 'Chidexun · Dritchwear · Prowess · KivoraPay'], ['Industry', 'Supplies · Merch · Education · Fintech'], ['Pages', 'Homepages, product and landing pages'], ['My role', 'All copy, and for some, the build']],
   'marketing-copy': [['Clients', 'CustomersChain · KivoraPay · Dritchwear · Chidexun'], ['Work', 'Ad scripts, video scripts, product copy'], ['Formats', 'Voiceover, skit, drama, founder video'], ['My role', 'Writer and producer']],
 }
@@ -67,6 +69,7 @@ function Shell({ active, children }: { active?: SampleKey; children: ReactNode }
       {active && <NextSample active={active} />}
       <Contact />
     </main>
+    <Footer />
   </>
 }
 
@@ -88,12 +91,7 @@ function Contact() {
       <span className="st-contact-photo"><Image src="/personal photo/headshot6.png" alt="" fill sizes="120px" /></span>
       <h2 id="ws-contact">Need words that work this hard? <span>Let’s write yours.</span></h2>
       <div className="st-mail"><a href="mailto:hello@ladyprowess.com">hello@ladyprowess.com</a></div>
-      <nav aria-label="More of my work" style={{ marginTop: 30 }}>
-        <a href="/">Home</a><a href="/work">All work</a><a href="/recruiter">CV</a>
-        <a href="https://www.linkedin.com/in/peace-ngozi-okafor" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </nav>
     </div>
-    <footer className="st-foot"><span>© {new Date().getFullYear()} Lady Prowess</span><span>Ngozi Peace Unegbu</span></footer>
   </section>
 }
 
@@ -296,6 +294,69 @@ export function WebsiteCopy() {
               return rest.length ? <p key={i}><b>{k}:</b> {rest.join(': ')}</p> : <p key={i}>{l}</p>
             })}
           </div>)}
+        </div>
+      </div>
+    </section>
+  </Shell>
+}
+
+/* ───────── Email marketing ───────── */
+
+/** Merge tags like {first_name} are shown as tags, so it reads as a real template. */
+function Merge({ text }: { text: string }) {
+  return <>{text.split(/(\{[a-z_]+\})/).map((part, i) => /^\{[a-z_]+\}$/.test(part) ? <code key={i} className="ws-tag">{part}</code> : part)}</>
+}
+
+export function EmailMarketing() {
+  const [key, pick] = useHashChoice(emailSequences.map(q => q.key))
+  const seq = emailSequences.find(q => q.key === key)!
+  const [open, setOpen] = useState(0)
+  const mail = seq.emails[open]
+  const choose = (k: string) => { pick(k); setOpen(0) }
+  return <Shell active="email-marketing">
+    <section className="ws-section">
+      <div className="ws-sites" role="tablist" aria-label="Brand">
+        {emailSequences.map(q => <button key={q.key} type="button" role="tab" aria-selected={q.key === key} onClick={() => choose(q.key)}>{q.brand}</button>)}
+      </div>
+
+      <div className="ws-seq" key={seq.key}>
+        <div className="ws-seq-head">
+          <h2>{seq.name}</h2>
+          <dl>
+            <div><dt>Trigger</dt><dd>{seq.trigger}</dd></div>
+            <div><dt>Goal</dt><dd>{seq.goal}</dd></div>
+            <div><dt>Reader</dt><dd>{seq.audience}</dd></div>
+            <div><dt>Measured by</dt><dd>{seq.measure}</dd></div>
+          </dl>
+          <p className="ws-reader"><span>Voice</span>{seq.voice}</p>
+        </div>
+
+        <div className="ws-mail" style={{ ['--brand' as string]: seq.color }}>
+          <div className="ws-inbox" role="tablist" aria-label={`${seq.brand} emails`}>
+            {seq.emails.map((m, i) => <button key={m.subject} type="button" role="tab" aria-selected={i === open} onClick={() => setOpen(i)}>
+              <span className="ws-inbox-when">{m.when}</span>
+              <b>{m.subject}</b>
+              <span className="ws-inbox-pre">{m.preview}</span>
+            </button>)}
+          </div>
+
+          <article className="ws-email" key={open} aria-label={mail.subject}>
+            <header className="ws-email-meta">
+              <p><span>From</span>{seq.brand}</p>
+              <p><span>Subject</span><b>{mail.subject}</b></p>
+              <p><span>Preview</span>{mail.preview}</p>
+            </header>
+            <div className="ws-email-body">
+              <p className="ws-email-brand">{seq.brand}</p>
+              {mail.body.map((line, i) => typeof line === 'string'
+                ? <p key={i}><Merge text={line} /></p>
+                : <p key={i} className="ws-email-step"><b>{line[0]}</b> {line[1]}</p>)}
+              <span className="ws-email-cta">{mail.cta}</span>
+              <p className="ws-email-sign">{seq.sender}</p>
+              {mail.ps && <p className="ws-email-ps"><b>P.S.</b> {mail.ps}</p>}
+              <p className="ws-email-foot">{seq.reason} Unsubscribe · Email preferences</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
