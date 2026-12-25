@@ -191,14 +191,12 @@ function emailArticlePreview(contentHtml: string, postUrl?: string) {
 
 /**
  * Newsletters end with the same branded signature as every other email from
- * hello@ladyprowess.com. The unsubscribe link stays under it because
- * newsletters must carry one by law.
+ * hello@ladyprowess.com. There is no visible unsubscribe link: the
+ * List-Unsubscribe header (lib/newsletter-queue.ts) lets Gmail, Yahoo and
+ * Apple Mail show their own unsubscribe button instead.
  */
-function newsletterFooterHtml(unsubscribeUrl?: string) {
-  const unsubscribe = unsubscribeUrl
-    ? `<p style="margin:22px 0 0;font-size:11px;line-height:1.6;color:#8A909B;"><a href="${unsubscribeUrl}" style="color:#8A909B;text-decoration:underline;">Unsubscribe</a></p>`
-    : "";
-  return `${SIGNATURE_HTML}${unsubscribe}`;
+function newsletterFooterHtml(_unsubscribeUrl?: string) {
+  return SIGNATURE_HTML;
 }
 
 /**
