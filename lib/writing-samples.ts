@@ -434,7 +434,7 @@ export const samples: Sample[] = [
     brief: 'Technical analysis, liquidity, portfolio strategy and market signals.', role: 'Content writer', href: 'https://blog.ueex.com/author/ngozi/', cta: 'All my UEEx articles',
     thumb: { kind: 'doc', mark: 'UEEx Blog', logo: '/brands/ueex.png', heading: 'Crypto trading guides' , tint: '#FFF1E6' } },
   { format: 'articles', client: 'UPay', logo: '/brands/upay.jpeg', industry: 'Crypto payments', title: 'Payment and card guides',
-    brief: 'Crypto payments for stores, card issuing, savings and passive income.', role: 'Content writer', href: 'https://blog.upay.com/author/ngozi/', cta: 'All my UPay articles',
+    brief: 'Crypto payments for stores, card issuing, savings and passive income.', role: 'Content writer', href: 'https://blog.upay.best/author/ngozi/', cta: 'All my UPay articles',
     thumb: { kind: 'doc', mark: 'UPay Blog', logo: '/brands/upay.jpeg', heading: 'Crypto payments, explained' , tint: '#E6F7F0' } },
   { format: 'articles', client: 'LBank', industry: 'Crypto exchange', title: 'Market education for traders',
     brief: 'Transaction tracking, e-commerce payments, tokens and scam safety.', role: 'Creator', href: 'https://www.lbank.com/creator/profile/ladyprowess', cta: 'All my LBank articles',
@@ -453,7 +453,7 @@ export const samples: Sample[] = [
     thumb: { kind: 'doc', mark: 'WriteTech Hub', logo: '/brands/writechtechhub.webp', heading: 'Technical content marketing' , tint: '#EAF1FF' } },
   { format: 'articles', client: 'CustomersChain, through Point22', logo: '/brands/customerschain.png', industry: 'Crypto OTC trading', title: 'Bitcoin buying guides for US readers',
     brief: 'Educational and SEO articles for a US OTC desk, from first purchases to large trades.', role: 'Technical content writer', result: '30%+ client SEO growth',
-    href: 'https://customerschain.com/blog', cta: 'Visit the CustomersChain blog',
+    href: 'https://customerschain.com/author/peace/', cta: 'All my CustomersChain articles',
     thumb: { kind: 'doc', mark: 'CustomersChain Blog', heading: 'How to buy Bitcoin in the USA', tint: '#FFF4DC' } },
   { format: 'articles', client: 'CoinTime ATM, through Point22', logo: '/brands/cointime.png', industry: 'Bitcoin ATMs', title: 'Bitcoin ATM guides',
     brief: 'Guides and explainers for a Bitcoin ATM network and its customers.', role: 'Technical content writer',
@@ -461,7 +461,7 @@ export const samples: Sample[] = [
     thumb: { kind: 'doc', mark: 'CoinTime Blog', heading: 'Bitcoin ATM guides and explainers', tint: '#F3EEFF' } },
   { format: 'articles', client: 'CCPayment', logo: '/samples/marks/ccpayment.png', industry: 'Crypto payments', title: 'Payment guides for businesses',
     brief: 'Crypto payment guides and business education for merchants.', role: 'Crypto content writer',
-    href: 'https://ccpayment.com/blog', cta: 'Visit the CCPayment blog',
+    href: 'https://ccpayment.com/blog/author/okafor/', cta: 'All my CCPayment articles',
     thumb: { kind: 'doc', mark: 'CCPayment Blog', heading: 'Crypto payments for business', tint: '#E9F0FF' } },
 
   // Email marketing
@@ -477,6 +477,19 @@ export const samples: Sample[] = [
     brief: 'Coaches new members to upload a CV, then shows them exactly how to make it stronger.', role: 'Strategy, sequence and copy',
     href: sheet('email-marketing', 'prowess'), cta: 'Read the emails',
     thumb: { kind: 'email', brand: 'Prowess', subject: 'The one change that gets CVs read', preview: 'Add results with numbers. Here’s how.', color: '#2F5D46', tint: '#E9F1EC' } },
+
+  { format: 'articles', client: 'Giveaway.com', industry: 'Marketing', title: 'Campaign education for brands',
+    brief: 'Campaign education and practical content for brands building engaged communities.', role: 'Content writer',
+    href: 'https://giveaway.com/blog/author/okafor/', cta: 'All my Giveaway.com articles',
+    thumb: { kind: 'doc', mark: 'Giveaway.com Blog', heading: 'Running campaigns that build community', tint: '#FFEFF1' } },
+  { format: 'articles', client: 'Medium', industry: 'My own writing', title: 'Essays and analysis',
+    brief: 'Longer pieces on technology, AI, business and the work of writing.', role: 'Author',
+    href: 'https://ladyprowess.medium.com/', cta: 'Read on Medium',
+    thumb: { kind: 'doc', mark: 'Medium', heading: 'Essays and analysis by Lady Prowess', tint: '#F1F1EF' } },
+  { format: 'articles', client: 'Hashnode', industry: 'My own writing', title: 'Web3 and tech writing',
+    brief: 'Technical posts on Web3, developer tools and building products.', role: 'Author',
+    href: 'https://ladyprowess.hashnode.dev/', cta: 'Read on Hashnode',
+    thumb: { kind: 'doc', mark: 'Hashnode', heading: 'Notes on Web3 and technology', tint: '#E9EEFF' } },
 
   // Product & UX writing
   { format: 'product', client: 'KivoraPay', logo: '/brands/kivorapay.png', industry: 'Fintech', title: 'Interface and feature copy',

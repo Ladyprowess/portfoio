@@ -193,7 +193,7 @@ export async function queueCampaign(input: {
   excerpt: string;
   contentHtml: string;
   topic: string;
-  postUrl: string;
+  postUrl?: string;
   postId?: string;
   subscribers: NewsletterSubscriber[];
   exclude?: Set<string>;
@@ -214,7 +214,7 @@ export async function queueCampaign(input: {
       excerpt: input.excerpt,
       content_html: input.contentHtml,
       topic: input.topic,
-      post_url: input.postUrl,
+      post_url: input.postUrl || null,
       post_id: input.postId || null,
     }),
   });

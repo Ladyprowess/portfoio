@@ -73,8 +73,13 @@ export async function POST(request: Request) {
     const from = `${senderName(topic)} <hello@ladyprowess.com>`;
     const siteUrl =
       SITE_URL;
+    // "Email only" newsletters are not blog posts: no post is linked and the
+    // email has no "Read the full article" button.
+    const emailOnly = payload.emailOnly === true;
     const postSlug = makeBlogSlug(String(payload.slug || title));
-    const postUrl = `${siteUrl}/blog/${encodeURIComponent(postSlug)}`;
+    const postUrl = emailOnly
+      ? undefined
+      : `${siteUrl}/blog/${encodeURIComponent(postSlug)}`;
 
     if (payload.action === "test") {
       const recipient = String(payload.email || "").trim();
@@ -105,8 +110,10 @@ export async function POST(request: Request) {
 
     if (payload.action !== "send" && payload.action !== "catch-up")
       return NextResponse.json({ error: "Invalid action." }, { status: 400 });
+    if (emailOnly && payload.action !== "send")
+      return NextResponse.json({ error: "Invalid action." }, { status: 400 });
 
-    const postId = String(payload.postId || "").trim();
+    const postId = emailOnly ? "" : String(payload.postId || "").trim();
     const scheduled =
       typeof payload.publishedAt === "string" &&
       Date.parse(payload.publishedAt) > Date.now();
