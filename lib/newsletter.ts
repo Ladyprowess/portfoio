@@ -201,6 +201,38 @@ function newsletterFooterHtml(unsubscribeUrl?: string) {
   return `${SIGNATURE_HTML}${unsubscribe}`;
 }
 
+/**
+ * General emails (written on the "Email subscribers" page) are stored in the
+ * queue with this marker at the start of their HTML, so they are sent as a
+ * plain email - your message and signature - instead of the blog newsletter
+ * layout, and their inline styles are kept.
+ */
+export const GENERAL_EMAIL_MARKER = "<!--lp:general-->";
+
+function generalEmailDocument(input: { excerpt: string; contentHtml: string; unsubscribeUrl?: string }) {
+  const body = input.contentHtml.slice(GENERAL_EMAIL_MARKER.length);
+  const preheader = input.excerpt
+    ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">${input.excerpt}${"&#8204;&nbsp;".repeat(60)}</div>`
+    : "";
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;width:100%;background:#FFFFFF;color:#1a1a1a;">${preheader}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;"><tr><td style="padding:24px 16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse;"><tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1a1a1a;">${body}${newsletterFooterHtml(input.unsubscribeUrl)}</td></tr></table></td></tr></table></body></html>`;
+}
+
+/** Turns plain text typed in a message box into email paragraphs. */
+export function plainTextToEmailHtml(text: string) {
+  const escape = (value: string) =>
+    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return text
+    .trim()
+    .split(/\n{2,}/)
+    .map(
+      (block) =>
+        `<p style="margin:0 0 14px;">${escape(block)
+          .replace(/\n/g, "<br>")
+          .replace(/\b(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#2563EB;">$1</a>')}</p>`,
+    )
+    .join("");
+}
+
 export function emailDocument(input: {
   title: string;
   excerpt: string;
@@ -209,6 +241,8 @@ export function emailDocument(input: {
   postUrl?: string;
   unsubscribeUrl?: string;
 }) {
+  if (input.contentHtml.startsWith(GENERAL_EMAIL_MARKER))
+    return generalEmailDocument(input);
   const publication = publicationName(input.topic);
   // Quizzes are swapped for empty placeholders so the preview cut and the style
   // cleanup cannot break the email quiz card, which is restored afterwards.

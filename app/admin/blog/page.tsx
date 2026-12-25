@@ -246,8 +246,6 @@ export default function BlogCmsPage() {
     "all",
   );
   const [notifySubscribers, setNotifySubscribers] = useState(true);
-  // Email only: send this to subscribers without publishing a blog post.
-  const [emailOnly, setEmailOnly] = useState(false);
   const [testEmail, setTestEmail] = useState("");
   const [showPreview, setShowPreview] = useState(false);
   const [emailSummaries, setEmailSummaries] = useState<
@@ -644,7 +642,6 @@ export default function BlogCmsPage() {
         topic: newsletterTopic,
         tier: subscriberTier,
         slug: postSlug || slug,
-        emailOnly,
         ...extra,
       }),
     });
@@ -687,34 +684,6 @@ export default function BlogCmsPage() {
         error instanceof Error
           ? error.message
           : "Could not email the subscribers who missed it.",
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function sendEmailOnly() {
-    if (
-      !window.confirm(
-        "Send this email to your subscribers now? It will not be published on the blog.",
-      )
-    )
-      return;
-    setSaving(true);
-    setStatus("Sending...");
-    try {
-      const compactContent = normaliseGoogleDocsPaste(
-        editorRef.current?.innerHTML || contentHtml,
-      );
-      const result = await sendNewsletter("send", undefined, compactContent);
-      setStatus(
-        result.count
-          ? deliveryMessage(result)
-          : "No matching subscribers were found.",
-      );
-    } catch (error) {
-      setStatus(
-        error instanceof Error ? error.message : "Could not send the email.",
       );
     } finally {
       setSaving(false);
@@ -1120,15 +1089,6 @@ export default function BlogCmsPage() {
               />
               Email matching subscribers when this post is first published
             </label>
-            <label className="mt-3 flex items-center gap-3 text-sm">
-              <input
-                type="checkbox"
-                checked={emailOnly}
-                onChange={(event) => setEmailOnly(event.target.checked)}
-                className="h-4 w-4 accent-primary"
-              />
-              Email only: send to subscribers without publishing on the blog
-            </label>
             <p className="mt-3 text-xs leading-5 text-muted">
               Web3 posts are sent from Lady Prowess from Decode Web3. Choose
               All subscribers when the post should go to every active email.
@@ -1294,15 +1254,6 @@ export default function BlogCmsPage() {
             >
               Send test email
             </button>
-            {emailOnly ? (
-              <button
-                disabled={saving || !title || !excerpt || !contentHtml}
-                onClick={sendEmailOnly}
-                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
-              >
-                {saving ? "Sending..." : "Send email to subscribers"}
-              </button>
-            ) : (<>
             <button
               disabled={saving}
               onClick={() => save("draft")}
@@ -1325,7 +1276,6 @@ export default function BlogCmsPage() {
                   ? "Update live post"
                   : "Publish now"}
             </button>
-            </>)}
             {editingStatus === "published" && slug && (
               <a
                 href={`/blog/${slug}`}

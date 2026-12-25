@@ -218,6 +218,7 @@ export default function EmailWorkspace() {
           <Stat label="reply rate" value={`${replyRate}%`} />
           <button onClick={() => setPanel('rules')} aria-label="Sending rules" title="Sending rules" className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-border text-muted hover:border-primary hover:text-primary"><Icon name="settings" className="h-[18px] w-[18px]" /></button>
           <button onClick={() => setPanel('add')} className="flex items-center gap-1.5 rounded-full border border-ink-border px-4 py-2.5 text-sm font-semibold hover:border-primary"><Icon name="plus" />Add contacts</button>
+          <a href="/admin/broadcast" className="rounded-full border border-ink-border bg-surface px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary"><span className="flex items-center gap-2"><Icon name="users" />Email subscribers</span></a>
           <button onClick={() => setComposer({ leads: [], templateId: null })} className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary shadow-[0_10px_30px_-12px_rgb(var(--primary)/.7)] hover:bg-primary-dim"><span className="flex items-center gap-2"><Icon name="pen" />New email</span></button>
         </div>
       </div>

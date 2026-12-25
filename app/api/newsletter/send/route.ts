@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { db, dbAll } from "@/lib/email-store";
 import {
   emailDocument,
+  GENERAL_EMAIL_MARKER,
   senderName,
   type NewsletterSubscriber,
 } from "@/lib/newsletter";
@@ -61,13 +62,21 @@ export async function POST(request: Request) {
         { status: 500 },
       );
 
+    // A general email (from the "Email subscribers" page) is a plain email:
+    // subject, message and signature. It is never a blog post.
+    const general = payload.general === true;
     const title = String(payload.title || "").trim();
     const excerpt = String(payload.excerpt || "").trim();
-    const contentHtml = cleanHtml(String(payload.contentHtml || ""));
-    const topic = String(payload.topic || "Technology");
-    if (!title || !excerpt || !contentHtml)
+    const message = cleanHtml(String(payload.contentHtml || ""));
+    const contentHtml = general && message ? `${GENERAL_EMAIL_MARKER}${message}` : message;
+    const topic = String(payload.topic || (general ? "All" : "Technology"));
+    if (general ? !title || !message : !title || !excerpt || !contentHtml)
       return NextResponse.json(
-        { error: "Add the title, summary, and article before sending." },
+        {
+          error: general
+            ? "Add a subject and a message before sending."
+            : "Add the title, summary, and article before sending.",
+        },
         { status: 400 },
       );
     const from = `${senderName(topic)} <hello@ladyprowess.com>`;
@@ -75,7 +84,7 @@ export async function POST(request: Request) {
       SITE_URL;
     // "Email only" newsletters are not blog posts: no post is linked and the
     // email has no "Read the full article" button.
-    const emailOnly = payload.emailOnly === true;
+    const emailOnly = general || payload.emailOnly === true;
     const postSlug = makeBlogSlug(String(payload.slug || title));
     const postUrl = emailOnly
       ? undefined
