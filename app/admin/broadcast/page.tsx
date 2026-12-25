@@ -23,9 +23,13 @@ const TEST_KEY = 'ladyprowess_broadcast_test_email'
 type Draft = { subject: string; preview: string; mode: 'write' | 'html'; text: string; html: string; topic: string; tier: 'all' | 'free' | 'paid' }
 const emptyDraft: Draft = { subject: '', preview: '', mode: 'write', text: '', html: '', topic: 'All', tier: 'all' }
 
-// A pasted full HTML document is reduced to what is inside <body>.
+// A pasted full HTML document is reduced to what is inside <body>, and a
+// signature already in it is removed, because the page adds the signature itself.
 function bodyOf(html: string) {
-  return (html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? html).trim()
+  const body = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? html
+  return body
+    .replace(/<table\b[^>]*>(?:(?!<table\b)[\s\S])*?I help tech products get understood and trusted[\s\S]*?<\/table>/gi, '')
+    .trim()
 }
 
 export default function BroadcastPage() {
@@ -131,7 +135,7 @@ export default function BroadcastPage() {
             {draft.mode === 'write'
               ? <textarea value={draft.text} onChange={e => set('text', e.target.value)} rows={14} placeholder={'Hi friend,\n\nWrite your message here. Leave an empty line between paragraphs.'} className={`mt-2 resize-y leading-6 ${field}`} />
               : <textarea value={draft.html} onChange={e => set('html', e.target.value)} rows={14} spellCheck={false} placeholder="Paste your HTML email code here" className={`mt-2 resize-y font-mono text-xs leading-5 ${field}`} />}
-            <p className="mt-2 text-xs text-muted">Your signature and an unsubscribe link are added at the bottom automatically.</p>
+            <p className="mt-2 text-xs text-muted">Your signature is added at the bottom automatically, so don’t include it in your message.</p>
           </div>
 
           <div className="flex flex-wrap items-end gap-3 border-t border-ink-border pt-5">
