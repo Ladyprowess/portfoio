@@ -42,6 +42,7 @@ const columns = [
   },
 ]
 
+
 export default function Footer() {
   return (
     <footer className="border-t border-ink-border bg-surface pb-6 pt-10">
