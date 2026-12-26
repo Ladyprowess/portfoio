@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import AdminNav from "@/components/AdminNav";
 import NewsletterQueuePanel from "@/components/NewsletterQueuePanel";
 import {
   addTopics,
@@ -354,7 +353,7 @@ export default function SubscribersPage() {
   if (!password)
     return (
       <main className="min-h-screen bg-bg">
-        <AdminNav />
+        
         <p className="mx-auto max-w-xl px-5 py-20 text-center">
           Open the admin dashboard first.
         </p>
@@ -362,14 +361,11 @@ export default function SubscribersPage() {
     );
   return (
     <main className="min-h-screen bg-bg">
-      <AdminNav />
-      <section className="mx-auto max-w-[1240px] px-5 py-10 md:px-8">
+      
+      <section className="mx-auto max-w-[1180px] px-5 py-8 md:px-8 md:py-10">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="font-head text-[11px] uppercase tracking-[.14em] text-primary">
-              Newsletter
-            </p>
-            <h1 className="mt-2 font-display text-3xl font-semibold">
+            <h1 className="font-display text-[28px] font-semibold tracking-tight text-parchment md:text-[32px]">
               Subscribers
             </h1>
             <p className="mt-2 text-sm text-muted">
@@ -382,7 +378,7 @@ export default function SubscribersPage() {
               type="button"
               onClick={exportCsv}
               disabled={!filtered.length}
-              className="rounded-full border border-ink-border px-6 py-3 text-sm font-bold disabled:opacity-50"
+              className="inline-flex min-h-10 items-center rounded-lg border border-ink-border bg-surface px-4 text-sm font-semibold hover:border-primary/50 disabled:opacity-50"
             >
               {selected.size
                 ? `Export ${selected.size} selected`
@@ -392,31 +388,31 @@ export default function SubscribersPage() {
             </button>
             <button
               onClick={() => setImportOpen(true)}
-              className="rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary"
+              className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary hover:opacity-90"
             >
               Import CSV
             </button>
           </div>
         </div>
         {message && (
-          <p className="mt-6 rounded-xl bg-surface px-4 py-3 text-sm text-muted" role="status">
+          <p className="mt-6 rounded-lg border border-ink-border bg-surface px-4 py-3 text-sm text-parchment" role="status">
             {message}
           </p>
         )}
         <NewsletterQueuePanel password={password} />
-        <div className="mt-7 grid gap-3 rounded-2xl border border-ink-border bg-surface p-3 md:grid-cols-[1fr_200px_150px_190px]">
+        <div className="mt-7 grid gap-2 rounded-xl border border-ink-border bg-surface p-2 md:grid-cols-[1fr_200px_150px_190px]">
           <input
             value={query}
             onChange={(event) => changeFilter(() => setQuery(event.target.value))}
             placeholder="Search email or name"
             aria-label="Search subscribers"
-            className="rounded-xl bg-bg px-4 py-3 text-sm outline-none"
+            className="rounded-lg bg-bg px-3 py-2.5 text-sm outline-none"
           />
           <select
             value={topic}
             onChange={(event) => changeFilter(() => setTopic(event.target.value))}
             aria-label="Filter by topic"
-            className="rounded-xl bg-bg px-4 py-3 text-sm"
+            className="rounded-lg bg-bg px-3 py-2.5 text-sm"
           >
             <option>All records</option>
             <option>All</option>
@@ -428,7 +424,7 @@ export default function SubscribersPage() {
             value={tier}
             onChange={(event) => changeFilter(() => setTier(event.target.value))}
             aria-label="Filter by tier"
-            className="rounded-xl bg-bg px-4 py-3 text-sm"
+            className="rounded-lg bg-bg px-3 py-2.5 text-sm"
           >
             <option value="all">All tiers</option>
             <option value="free">Free</option>
@@ -440,7 +436,7 @@ export default function SubscribersPage() {
               changeFilter(() => setStatus(event.target.value as StatusFilter))
             }
             aria-label="Filter by status"
-            className="rounded-xl bg-bg px-4 py-3 text-sm"
+            className="rounded-lg bg-bg px-3 py-2.5 text-sm"
           >
             <option value="all">All statuses ({subscribers.length})</option>
             <option value="active">Subscribed ({counts.active})</option>
@@ -483,7 +479,7 @@ export default function SubscribersPage() {
                   setTopicMode(event.target.value as "add" | "remove" | "replace")
                 }
                 aria-label="What to do with the chosen topic"
-                className="rounded-full border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
+                className="rounded-lg border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
               >
                 <option value="add">Add topic…</option>
                 <option value="remove">Remove topic…</option>
@@ -504,7 +500,7 @@ export default function SubscribersPage() {
                   bulkUpdate({ topics: [topic], topicMode }, done);
                 }}
                 aria-label="Topic to apply to selected subscribers"
-                className="rounded-full border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
+                className="rounded-lg border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
               >
                 <option value="">Choose topic…</option>
                 <option value="All">All</option>
@@ -525,7 +521,7 @@ export default function SubscribersPage() {
                   )
                 }
                 aria-label="Change tier for selected subscribers"
-                className="rounded-full border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
+                className="rounded-lg border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
               >
                 <option value="">Change tier…</option>
                 <option value="free">Free</option>
@@ -535,7 +531,7 @@ export default function SubscribersPage() {
                 type="button"
                 disabled={busy}
                 onClick={() => bulkUpdate({ status: "unsubscribed" }, "marked as unsubscribed")}
-                className="rounded-full border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
+                className="rounded-lg border border-ink-border bg-surface px-3 py-2 text-xs font-semibold disabled:opacity-50"
               >
                 Mark unsubscribed
               </button>
@@ -543,7 +539,7 @@ export default function SubscribersPage() {
                 type="button"
                 disabled={busy}
                 onClick={() => remove(Array.from(selected))}
-                className="rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-on-primary disabled:opacity-50"
+                className="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-on-primary disabled:opacity-50"
               >
                 Delete selected
               </button>
@@ -551,7 +547,7 @@ export default function SubscribersPage() {
           </div>
         )}
 
-        <div className="mt-3 overflow-x-auto rounded-2xl border border-ink-border bg-surface">
+        <div className="mt-3 overflow-x-auto rounded-xl border border-ink-border bg-surface">
           <table className="w-full min-w-[950px] text-left text-sm">
             <thead className="bg-surface-2 text-xs uppercase tracking-wider text-muted">
               <tr>
@@ -655,7 +651,7 @@ export default function SubscribersPage() {
                       disabled={busy}
                       onClick={() => remove([item.id])}
                       aria-label={`Delete ${item.email}`}
-                      className="rounded-full px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
+                      className="rounded-lg px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
                     >
                       Delete
                     </button>
@@ -673,7 +669,7 @@ export default function SubscribersPage() {
             <button
               disabled={safePage === 1}
               onClick={() => setPage((value) => value - 1)}
-              className="rounded-full border border-ink-border px-4 py-2 text-sm disabled:opacity-30"
+              className="rounded-lg border border-ink-border px-4 py-2 text-sm disabled:opacity-30"
             >
               Previous
             </button>
@@ -683,7 +679,7 @@ export default function SubscribersPage() {
             <button
               disabled={safePage === totalPages}
               onClick={() => setPage((value) => value + 1)}
-              className="rounded-full border border-ink-border px-4 py-2 text-sm disabled:opacity-30"
+              className="rounded-lg border border-ink-border px-4 py-2 text-sm disabled:opacity-30"
             >
               Next
             </button>
@@ -777,7 +773,7 @@ export default function SubscribersPage() {
                 type="button"
                 disabled={busy || !importRows.length || !importTopics.length}
                 onClick={runImport}
-                className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
+                className="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
               >
                 {busy
                   ? "Importing..."
@@ -789,7 +785,7 @@ export default function SubscribersPage() {
                 type="button"
                 disabled={busy}
                 onClick={closeImport}
-                className="rounded-full border border-ink-border px-6 py-3 text-sm font-semibold"
+                className="rounded-lg border border-ink-border px-6 py-3 text-sm font-semibold"
               >
                 Cancel
               </button>

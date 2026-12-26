@@ -7,7 +7,6 @@
 // queue as blog newsletters, so the Resend limit is respected.
 
 import { useEffect, useMemo, useState } from 'react'
-import AdminNav from '@/components/AdminNav'
 import {
   emailDocument,
   GENERAL_EMAIL_MARKER,
@@ -16,7 +15,7 @@ import {
   type NewsletterSubscriber,
 } from '@/lib/newsletter'
 
-const field = 'w-full rounded-xl border border-ink-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary'
+const field = 'w-full rounded-lg border border-ink-border bg-surface px-4 py-3 text-sm outline-none focus:border-primary'
 const DRAFT_KEY = 'ladyprowess_broadcast_draft'
 const TEST_KEY = 'ladyprowess_broadcast_test_email'
 
@@ -94,11 +93,10 @@ export default function BroadcastPage() {
   if (!password) return null
 
   return <main className="min-h-screen bg-bg">
-    <AdminNav />
-    <section className="mx-auto max-w-[1240px] px-5 py-10 md:px-8">
-      <p className="font-head text-[11px] uppercase tracking-[.14em] text-primary">Email subscribers</p>
-      <h1 className="mt-2 font-display text-3xl font-semibold">Write to your subscribers</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Sent from hello@ladyprowess.com with your signature. It is not posted on the blog.</p>
+    
+    <section className="mx-auto max-w-[1180px] px-5 py-8 md:px-8 md:py-10">
+      <h1 className="font-display text-[28px] font-semibold tracking-tight text-parchment md:text-[32px]">Newsletter</h1>
+      <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">Write one email to your subscribers. Sent from hello@ladyprowess.com with your signature. It is not posted on the blog.</p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1fr]">
         <div className="flex flex-col gap-4">
@@ -127,9 +125,9 @@ export default function BroadcastPage() {
           <div>
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold">Message</span>
-              <div className="flex rounded-full border border-ink-border p-0.5 text-xs font-semibold">
+              <div className="flex rounded-lg border border-ink-border p-0.5 text-xs font-semibold">
                 {([['write', 'Write'], ['html', 'Paste HTML']] as const).map(([k, t]) =>
-                  <button key={k} onClick={() => set('mode', k)} className={`rounded-full px-3 py-1.5 ${draft.mode === k ? 'bg-primary text-on-primary' : 'text-muted hover:text-parchment'}`}>{t}</button>)}
+                  <button key={k} onClick={() => set('mode', k)} className={`rounded-lg px-3 py-1.5 ${draft.mode === k ? 'bg-primary text-on-primary' : 'text-muted hover:text-parchment'}`}>{t}</button>)}
               </div>
             </div>
             {draft.mode === 'write'
@@ -142,9 +140,9 @@ export default function BroadcastPage() {
             <label className="min-w-[220px] flex-1 text-sm font-semibold">Send a test to
               <input type="email" value={testEmail} onChange={e => setTestEmail(e.target.value)} className={`mt-2 ${field}`} placeholder="Your email address" />
             </label>
-            <button disabled={busy} onClick={() => send('test')} className="rounded-full border border-primary/30 bg-primary/[0.07] px-5 py-3 text-sm font-semibold text-primary disabled:opacity-50">Send test</button>
+            <button disabled={busy} onClick={() => send('test')} className="rounded-lg border border-primary/30 bg-primary/[0.07] px-5 py-3 text-sm font-semibold text-primary disabled:opacity-50">Send test</button>
           </div>
-          <button disabled={busy || !recipients.length} onClick={() => send('send')} className="rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-on-primary disabled:opacity-50">
+          <button disabled={busy || !recipients.length} onClick={() => send('send')} className="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-on-primary disabled:opacity-50">
             {busy ? 'Sending...' : `Send to ${recipients.length} subscriber${recipients.length === 1 ? '' : 's'}`}
           </button>
           {status && <p className="text-sm leading-6 text-parchment">{status}</p>}
@@ -152,7 +150,7 @@ export default function BroadcastPage() {
 
         <div>
           <p className="text-sm font-semibold">Preview</p>
-          <div className="mt-2 overflow-hidden rounded-2xl border border-ink-border bg-white">
+          <div className="mt-2 overflow-hidden rounded-xl border border-ink-border bg-white">
             <div className="border-b border-ink-border px-4 py-3 text-sm">
               <p className="font-semibold text-[#121212]">{draft.subject || 'Subject'}</p>
               <p className="truncate text-xs text-[#6B7280]">Lady Prowess &lt;hello@ladyprowess.com&gt;{draft.preview ? ` · ${draft.preview}` : ''}</p>

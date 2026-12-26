@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import AdminAppRegister from '@/components/AdminAppRegister'
+import AdminShell from '@/components/admin/AdminShell'
 
 // Only the admin advertises the installable app, so "Add to Home Screen" from
 // any /admin page installs the dashboard, never the public site.
@@ -19,6 +20,6 @@ export const viewport: Viewport = {
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return <>
     <AdminAppRegister />
-    {children}
+    <AdminShell>{children}</AdminShell>
   </>
 }

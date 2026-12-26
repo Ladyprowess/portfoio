@@ -4,7 +4,6 @@ import Glyph from '@/components/Glyph'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import AdminNav from '@/components/AdminNav'
 import { DEFAULT_SETTINGS, followUpDue, isFinished, leadEmails, SOURCES, type Lead, type OutreachSettings, type Reply, type SentEmail, type Template } from '@/lib/outreach'
 import Composer, { type Outgoing, type Recipient } from './Composer'
 import ContactPanel from './ContactPanel'
@@ -192,7 +191,7 @@ export default function EmailWorkspace() {
   }
 
   if (!unlocked) return <main className="min-h-screen bg-bg">
-    <AdminNav />
+    
     <div className="mx-auto max-w-[1240px] px-5 py-14 md:px-8">
       {setupError ? <div className="max-w-xl rounded-3xl border border-ink-border bg-surface p-7">
         <p className="font-head text-[11px] uppercase tracking-[.14em] text-primary">Private · Email</p>
@@ -205,7 +204,7 @@ export default function EmailWorkspace() {
   </main>
 
   return <main className="min-h-screen bg-bg pb-28 text-parchment">
-    <AdminNav />
+    
     {/* Header */}
     <header className="border-b border-ink-border bg-surface">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-4 px-5 py-5 md:px-8">

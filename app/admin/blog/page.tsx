@@ -4,7 +4,6 @@ import Glyph from '@/components/Glyph'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import IgboTranslationEditor from "@/components/IgboTranslationEditor";
 import { normaliseGoogleDocsPaste, prepareBlogPaste } from "@/lib/blog-editor-paste";
-import AdminNav from "@/components/AdminNav";
 import ArticleContent from "@/components/ArticleContent";
 import PostEmailReport, { EmailSummaryLine } from "@/components/PostEmailReport";
 import type { PostEmailSummary } from "@/lib/newsletter-queue";
@@ -220,6 +219,11 @@ export default function BlogCmsPage() {
   const [password, setPassword] = useState("");
   const [posts, setPosts] = useState<CmsPost[]>([]);
   const [id, setId] = useState("");
+  const [view, setView] = useState<"list" | "editor">("list");
+  // /admin/blog?new=1 (the "New post" button on the admin home) opens the editor straight away.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("new")) setView("editor");
+  }, []);
   const [title, setTitle] = useState("");
   const [titleIg, setTitleIg] = useState("");
   const [excerptIg, setExcerptIg] = useState("");
@@ -605,7 +609,8 @@ export default function BlogCmsPage() {
     setPublishedAt(post.published_at);
     setPublicationMode(postState(post) === "scheduled" ? "schedule" : "now");
     if (editorRef.current) editorRef.current.innerHTML = post.content_html;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setView("editor");
+    window.scrollTo({ top: 0 });
   }
 
   function clearForm() {
@@ -900,7 +905,7 @@ export default function BlogCmsPage() {
   if (!password)
     return (
       <main className="min-h-screen bg-bg">
-        <AdminNav />
+        
         <div className="mx-auto max-w-lg px-5 py-20 text-center">
           <h1 className="font-display text-2xl font-semibold">
             Open the admin dashboard first
@@ -915,189 +920,165 @@ export default function BlogCmsPage() {
       </main>
     );
 
+  const counts = {
+    all: posts.length,
+    published: posts.filter((post) => postState(post) === "published").length,
+    scheduled: posts.filter((post) => postState(post) === "scheduled").length,
+    draft: posts.filter((post) => postState(post) === "draft").length,
+  };
+  const stateStyle: Record<PostState, string> = {
+    published: "bg-[#E6F5EC] text-[#15753F] dark:bg-[#123224] dark:text-[#6FD59B]",
+    scheduled: "bg-[#FFF3DC] text-[#8A5200] dark:bg-[#3A2A0E] dark:text-[#F3C26B]",
+    draft: "bg-surface-2 text-muted",
+  };
+  const shortDate = (value: string | null) =>
+    value ? new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const publishLabel = saving
+    ? "Saving..."
+    : publicationMode === "schedule"
+      ? publishedAt && new Date(publishedAt).getTime() > Date.now()
+        ? editingStatus === "scheduled" ? "Reschedule" : "Schedule"
+        : "Publish with date"
+      : editingStatus === "published"
+        ? "Update"
+        : "Publish";
+  const sideLabel = "block text-[13px] font-medium text-parchment";
+  const sideField = "mt-1.5 w-full rounded-lg border border-ink-border bg-bg px-3 py-2 text-sm outline-none focus:border-primary";
+
   return (
     <main className="min-h-screen bg-bg">
-      <AdminNav />
-      <div className="mx-auto grid max-w-[1400px] gap-7 px-5 py-8 lg:grid-cols-[1fr_340px] lg:px-8">
-        <section className="rounded-3xl border border-ink-border bg-surface p-5 md:p-7">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="font-head text-[11px] uppercase tracking-[.14em] text-primary">
-                Blog CMS
-              </p>
-              <h1 className="mt-2 font-display text-2xl font-semibold">
-                {id ? "Edit post" : "Create a post"}
-              </h1>
-            </div>
-            <IgboTranslationEditor uploadImage={uploadBlogImage} key={id || "new"} title={titleIg} excerpt={excerptIg} body={bodyIg} approved={igboApproved} onChange={value => { setTitleIg(value.title); setExcerptIg(value.excerpt); setBodyIg(value.body); setIgboApproved(value.approved); }} />
-            {id && (
-              <button
-                onClick={clearForm}
-                className="rounded-full border border-ink-border px-4 py-2 text-xs font-semibold"
-              >
-                New post
-              </button>
-            )}
+      {/* ───────── Posts list ───────── */}
+      <div className={view === "list" ? "mx-auto max-w-[1180px] px-5 py-8 md:px-8 md:py-10" : "hidden"}>
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="font-display text-[28px] font-semibold tracking-tight text-parchment md:text-[32px]">Posts</h1>
+            <p className="mt-1 text-sm text-muted">Write, schedule and email your blog posts.</p>
           </div>
-          <div className="mt-7 grid gap-4 md:grid-cols-2">
-            <label className="text-sm font-semibold">
-              Title
-              <input
+          <button
+            type="button"
+            onClick={() => { clearForm(); setView("editor"); window.scrollTo({ top: 0 }); }}
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary hover:opacity-90"
+          >
+            <Glyph name="add" /> New post
+          </button>
+        </header>
+
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-b border-ink-border">
+          <div role="tablist" aria-label="Filter posts" className="-mb-px flex gap-1 overflow-x-auto">
+            {([["all", "All"], ["published", "Published"], ["scheduled", "Scheduled"], ["draft", "Drafts"]] as const).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={postFilter === value}
+                onClick={() => { setPostFilter(value); setPostPage(1); }}
+                className={`flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-3 text-sm font-medium ${postFilter === value ? "border-primary text-parchment" : "border-transparent text-muted hover:text-parchment"}`}
+              >
+                {label}<span className="rounded-md bg-surface-2 px-1.5 text-xs tabular-nums text-muted">{counts[value]}</span>
+              </button>
+            ))}
+          </div>
+          <input
+            value={postSearch}
+            onChange={(event) => { setPostSearch(event.target.value); setPostPage(1); }}
+            placeholder="Search posts"
+            aria-label="Search posts"
+            className="mb-2 w-full rounded-lg border border-ink-border bg-surface px-3 py-2 text-sm outline-none focus:border-primary sm:w-64"
+          />
+        </div>
+
+        {status && <p role="status" className="mt-5 rounded-lg border border-ink-border bg-surface px-4 py-3 text-sm text-parchment">{status}</p>}
+
+        <div className="mt-5 overflow-hidden rounded-xl border border-ink-border bg-surface">
+          <div className="hidden grid-cols-[minmax(0,1fr)_110px_130px_auto] gap-4 border-b border-ink-border bg-surface-2/60 px-5 py-2.5 text-xs font-medium text-muted md:grid">
+            <span>Title</span><span>Status</span><span>Date</span><span className="w-[220px] text-right">Actions</span>
+          </div>
+          {visiblePosts.length ? (
+            <ul>
+              {visiblePosts.map((post) => {
+                const state = postState(post);
+                return (
+                  <li key={post.id} className="grid gap-2 border-b border-ink-border px-5 py-4 last:border-b-0 md:grid-cols-[minmax(0,1fr)_110px_130px_auto] md:items-center md:gap-4">
+                    <div className="min-w-0">
+                      <button type="button" onClick={() => edit(post)} className="block max-w-full truncate text-left text-[15px] font-medium text-parchment hover:text-primary">
+                        {post.title || "Untitled"}
+                      </button>
+                      <p className="mt-0.5 text-xs text-muted">{post.category}{post.newsletter_topic ? ` · ${post.newsletter_topic}` : ""}</p>
+                      <EmailSummaryLine summary={emailSummaries[post.id]} scheduled={state === "scheduled"} />
+                    </div>
+                    <span><span className={`rounded-md px-2 py-0.5 text-xs font-medium capitalize ${stateStyle[state]}`}>{state}</span></span>
+                    <span className="text-xs text-muted">{shortDate(state === "draft" ? post.updated_at : post.published_at)}</span>
+                    <div className="flex flex-wrap gap-1 md:w-[220px] md:justify-end">
+                      <button type="button" onClick={() => edit(post)} className="rounded-md px-2.5 py-1.5 text-xs font-medium text-parchment hover:bg-surface-2">Edit</button>
+                      <button type="button" onClick={() => setReportPostId(post.id)} className="rounded-md px-2.5 py-1.5 text-xs font-medium text-parchment hover:bg-surface-2">Report</button>
+                      {state === "published" && <a href={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="rounded-md px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-surface-2">View</a>}
+                      <button type="button" onClick={() => remove(post)} className="rounded-md px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40">Delete</button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <div className="px-5 py-14 text-center">
+              <p className="text-sm text-muted">{posts.length ? "No posts match this filter." : "No posts yet."}</p>
+              {!posts.length && <button type="button" onClick={() => { clearForm(); setView("editor"); }} className="mt-3 text-sm font-semibold text-primary">Write your first post</button>}
+            </div>
+          )}
+        </div>
+        {matchingPosts.length > POSTS_PER_PAGE && (
+          <div className="mt-4 flex items-center justify-between">
+            <button disabled={safePostPage === 1} onClick={() => setPostPage((page) => Math.max(1, page - 1))} className="rounded-lg border border-ink-border bg-surface px-3 py-1.5 text-sm font-medium disabled:opacity-35">Previous</button>
+            <span className="text-sm text-muted">Page {safePostPage} of {totalPostPages}</span>
+            <button disabled={safePostPage === totalPostPages} onClick={() => setPostPage((page) => Math.min(totalPostPages, page + 1))} className="rounded-lg border border-ink-border bg-surface px-3 py-1.5 text-sm font-medium disabled:opacity-35">Next</button>
+          </div>
+        )}
+      </div>
+
+      {/* ───────── Editor ───────── */}
+      <div className={view === "editor" ? "" : "hidden"}>
+        <div className="z-30 border-b border-ink-border bg-surface/95 backdrop-blur lg:sticky lg:top-0">
+          <div className="flex min-h-16 flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 md:px-6">
+            <button type="button" onClick={() => { setView("list"); window.scrollTo({ top: 0 }); }} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted hover:bg-surface-2 hover:text-parchment">
+              <Glyph name="left" /> Posts
+            </button>
+            <span className={`rounded-md px-2 py-0.5 text-xs font-medium ${editingStatus ? `capitalize ${stateStyle[editingStatus as PostState]}` : "bg-surface-2 text-muted"}`}>{editingStatus || "New post"}</span>
+            <div className="ml-auto flex items-center gap-1 sm:gap-2">
+              <IgboTranslationEditor uploadImage={uploadBlogImage} key={id || "new"} title={titleIg} excerpt={excerptIg} body={bodyIg} approved={igboApproved} onChange={value => { setTitleIg(value.title); setExcerptIg(value.excerpt); setBodyIg(value.body); setIgboApproved(value.approved); }} />
+              <button disabled={saving || !title || !contentHtml} onClick={() => setShowPreview(true)} className="min-h-9 whitespace-nowrap rounded-lg px-2.5 text-sm font-medium text-parchment hover:bg-surface-2 disabled:opacity-40 sm:px-3">Preview</button>
+              <button disabled={saving} onClick={() => save("draft")} className="min-h-9 whitespace-nowrap rounded-lg border border-ink-border bg-surface px-3 text-sm font-medium text-parchment hover:border-primary/50 disabled:opacity-50"><span className="sm:hidden">Save</span><span className="hidden sm:inline">Save draft</span></button>
+              <button
+                disabled={saving}
+                onClick={() => save(publicationMode === "schedule" && publishedAt && new Date(publishedAt).getTime() > Date.now() ? "scheduled" : "published")}
+                className="min-h-9 whitespace-nowrap rounded-lg bg-primary px-3.5 text-sm font-semibold text-on-primary hover:opacity-90 disabled:opacity-50 sm:px-4"
+              >
+                {publishLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_340px]">
+          <section className="min-w-0 px-5 py-8 md:px-10 md:py-10">
+            <div className="mx-auto max-w-[760px]">
+              <textarea
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                className={`mt-2 ${fieldClass}`}
+                rows={1}
+                aria-label="Post title"
                 placeholder="Post title"
+                className="w-full resize-none overflow-hidden bg-transparent font-display text-[32px] font-semibold leading-tight tracking-tight text-parchment outline-none placeholder:text-muted/60 md:text-[40px]"
+                onInput={(event) => { const el = event.currentTarget; el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; }}
               />
-            </label>
-            <label className="text-sm font-semibold">
-              URL name
-              <input
-                value={slug}
-                onChange={(event) => setSlug(event.target.value)}
-                className={`mt-2 ${fieldClass}`}
-                placeholder="Created from the title if empty"
-              />
-            </label>
-            <label className="text-sm font-semibold md:col-span-2">
-              Short summary
               <textarea
                 value={excerpt}
                 onChange={(event) => setExcerpt(event.target.value)}
-                className={`mt-2 min-h-24 ${fieldClass}`}
-                placeholder="A short introduction shown on the blog page"
+                rows={2}
+                aria-label="Short summary"
+                placeholder="Add a short summary. It shows on the blog page and in the email."
+                className="mt-3 w-full resize-none bg-transparent text-lg leading-7 text-muted outline-none placeholder:text-muted/60"
               />
-            </label>
-            <label className="text-sm font-semibold">
-              Category
-              <input
-                value={category}
-                onChange={(event) => setCategory(event.target.value)}
-                list="blog-category-options"
-                className={`mt-2 ${fieldClass}`}
-                placeholder="Type a new category or choose one"
-              />
-              <datalist id="blog-category-options">{categoryOptions.map((item) => <option key={item} value={item} />)}</datalist>
-            </label>
-            <label className="text-sm font-semibold">
-              Cover image
-              <input
-                value={coverImage}
-                onChange={(event) => setCoverImage(event.target.value)}
-                className={`mt-2 ${fieldClass}`}
-                placeholder="Image URL or upload an image"
-              />
-            </label>
-            <fieldset className="md:col-span-2">
-              <legend className="text-sm font-semibold">When should this post go live?</legend>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {([
-                  { value: "now", title: "Publish immediately", copy: "Make the post live now" },
-                  { value: "schedule", title: "Choose a date", copy: "Use a future or earlier publication date" },
-                ] as const).map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={publicationMode === option.value}
-                    onClick={() => {
-                      setPublicationMode(option.value);
-                      if (option.value === "schedule" && !publishedAt)
-                        setPublishedAt(new Date(Date.now() + 60 * 60 * 1000).toISOString());
-                    }}
-                    className={`rounded-2xl border p-4 text-left transition ${publicationMode === option.value ? "border-primary bg-primary/[0.05] ring-1 ring-primary" : "border-ink-border bg-surface hover:border-primary/40"}`}
-                  >
-                    <span className="flex items-center gap-2 text-sm font-semibold"><span className={`flex h-4 w-4 items-center justify-center rounded-full border ${publicationMode === option.value ? "border-primary" : "border-muted"}`}>{publicationMode === option.value && <span className="h-2 w-2 rounded-full bg-primary" />}</span>{option.title}</span>
-                    <span className="mt-2 block text-xs leading-5 text-muted">{option.copy}</span>
-                  </button>
-                ))}
-              </div>
-              {publicationMode !== "now" && (
-                <label className="mt-4 block text-sm font-semibold">
-                  Publication date and time
-                  <input type="datetime-local" value={dateTimeInputValue(publishedAt)} onChange={(event) => setPublishedAt(event.target.value ? new Date(event.target.value).toISOString() : null)} className={`mt-2 ${fieldClass}`} />
-                </label>
-              )}
-            </fieldset>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              onClick={() => {
-                setUploadMode("cover");
-                fileRef.current?.click();
-              }}
-              className="rounded-full border border-ink-border px-4 py-2 text-xs font-semibold hover:border-primary"
-            >
-              Upload cover image
-            </button>
-            {coverImage && (
-              <a
-                href={coverImage}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-primary/[0.07] px-4 py-2 text-xs font-semibold text-primary"
-              >
-                View cover
-              </a>
-            )}
-          </div>
-          <div className="mt-7 rounded-2xl border border-ink-border bg-surface-2 p-5">
-            <div className="grid gap-4 md:grid-cols-3">
-              <label className="text-sm font-semibold">
-                Newsletter topic
-                <select
-                  value={newsletterTopic}
-                  onChange={(event) => setNewsletterTopic(event.target.value)}
-                  className={`mt-2 ${fieldClass}`}
-                >
-                  <option value="All">All subscribers</option>
-                  {newsletterTopics.map((item) => <option key={item} value={item}>{item}</option>)}
-                </select>
-              </label>
-              <label className="text-sm font-semibold">
-                Subscriber access
-                <select
-                  value={subscriberTier}
-                  onChange={(event) =>
-                    setSubscriberTier(
-                      event.target.value as "all" | "free" | "paid",
-                    )
-                  }
-                  className={`mt-2 ${fieldClass}`}
-                >
-                  <option value="all">Free and paid</option>
-                  <option value="free">Free only</option>
-                  <option value="paid">Paid only</option>
-                </select>
-              </label>
-              <label className="text-sm font-semibold">
-                Send test to this email
-                <input
-                  type="email"
-                  value={testEmail}
-                  onChange={(event) => setTestEmail(event.target.value)}
-                  className={`mt-2 ${fieldClass}`}
-                  placeholder="Your email address"
-                />
-              </label>
-            </div>
-            <label className="mt-4 flex items-center gap-3 text-sm">
-              <input
-                type="checkbox"
-                checked={notifySubscribers}
-                onChange={(event) => setNotifySubscribers(event.target.checked)}
-                className="h-4 w-4 accent-primary"
-              />
-              Email matching subscribers when this post is first published
-            </label>
-            <p className="mt-3 text-xs leading-5 text-muted">
-              Web3 posts are sent from Lady Prowess from Decode Web3. Choose
-              All subscribers when the post should go to every active email.
-            </p>
-          </div>
-          <div className="mt-7">
-            <p className="text-sm font-semibold">Article</p>
-            <div className="mt-2 rounded-2xl border border-ink-border focus-within:border-primary">
-              <div className="sticky top-0 z-30 flex flex-wrap items-center gap-1 rounded-t-2xl border-b border-ink-border bg-surface-2/95 p-2 shadow-[0_8px_24px_rgba(18,18,18,0.07)] backdrop-blur-xl">
+              <div className="mt-6 rounded-xl border border-ink-border bg-surface focus-within:border-primary/60">
+              <div className="sticky top-14 z-20 flex flex-wrap items-center gap-1 rounded-t-xl border-b border-ink-border bg-surface/95 p-1.5 backdrop-blur-xl lg:top-16">
                 <select
                   aria-label="Text style"
                   onChange={(event) =>
@@ -1223,10 +1204,9 @@ export default function BlogCmsPage() {
                 onChange={syncEditor}
                 onClick={openQuizFromEditor}
                 data-placeholder="Start writing your article..."
-                className="blog-editor min-h-[620px] p-5 text-base leading-8 outline-none"
+                className="blog-editor min-h-[560px] px-5 py-6 text-[17px] leading-8 outline-none md:px-7"
               />
-            </div>
-          </div>
+              </div>
           <input
             ref={fileRef}
             type="file"
@@ -1235,67 +1215,106 @@ export default function BlogCmsPage() {
             onChange={(event) => upload(event.target.files?.[0])}
           />
           {status && (
-            <p className="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted">
+            <p className="mt-4 rounded-lg border border-ink-border bg-surface px-4 py-3 text-sm text-parchment">
               {status}
             </p>
           )}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              disabled={saving || !title || !contentHtml}
-              onClick={() => setShowPreview(true)}
-              className="rounded-full border border-ink-border bg-surface px-6 py-3 text-sm font-semibold hover:border-primary disabled:opacity-50"
-            >
-              Preview post
-            </button>
-            <button
-              disabled={saving || !testEmail || !title || !contentHtml}
-              onClick={sendTest}
-              className="rounded-full border border-primary/30 bg-primary/[0.07] px-6 py-3 text-sm font-semibold text-primary disabled:opacity-50"
-            >
-              Send test email
-            </button>
-            <button
-              disabled={saving}
-              onClick={() => save("draft")}
-              className="rounded-full border border-ink-border bg-surface px-6 py-3 text-sm font-semibold hover:border-primary disabled:opacity-50"
-            >
-              {id ? "Save as draft" : "Save draft"}
-            </button>
-            <button
-              disabled={saving}
-              onClick={() => save(publicationMode === "schedule" && publishedAt && new Date(publishedAt).getTime() > Date.now() ? "scheduled" : "published")}
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
-            >
-              {saving
-                ? "Saving..."
-                : publicationMode === "schedule"
-                  ? publishedAt && new Date(publishedAt).getTime() > Date.now()
-                    ? editingStatus === "scheduled" ? "Reschedule post" : "Schedule post"
-                    : "Publish with selected date"
-                : editingStatus === "published"
-                  ? "Update live post"
-                  : "Publish now"}
-            </button>
-            {editingStatus === "published" && slug && (
-              <a
-                href={`/blog/${slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-primary/25 bg-primary/[0.07] px-6 py-3 text-sm font-semibold text-primary"
-              >
-                View live post <Glyph name="external" />
-              </a>
-            )}
-            {editingStatus === "published" && (
-              <button
-                disabled={saving || !title || !contentHtml}
-                onClick={emailMissedSubscribers}
-                className="rounded-full border border-ink-border bg-surface px-6 py-3 text-sm font-semibold hover:border-primary disabled:opacity-50"
-              >
-                Email subscribers who missed it
-              </button>
-            )}
-          </div>
+            </div>
+          </section>
+
+          <aside aria-label="Post settings" className="border-t border-ink-border bg-surface lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:border-l lg:border-t-0">
+            <div className="flex flex-col gap-6 p-5 md:p-6">
+              <section className="flex flex-col gap-4">
+                <h2 className="text-sm font-semibold text-parchment">Post settings</h2>
+                <label className={sideLabel}>URL name
+                  <input value={slug} onChange={(event) => setSlug(event.target.value)} className={sideField} placeholder="Made from the title if empty" />
+                </label>
+                <label className={sideLabel}>Category
+                  <input value={category} onChange={(event) => setCategory(event.target.value)} list="blog-category-options" className={sideField} placeholder="Type or choose one" />
+                  <datalist id="blog-category-options">{categoryOptions.map((item) => <option key={item} value={item} />)}</datalist>
+                </label>
+                <div>
+                  <label className={sideLabel}>Cover image
+                    <input value={coverImage} onChange={(event) => setCoverImage(event.target.value)} className={sideField} placeholder="Image URL" />
+                  </label>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- the cover can be any pasted URL */}
+                  {coverImage && <img src={coverImage} alt="" className="mt-2 aspect-[16/9] w-full rounded-lg border border-ink-border object-cover" />}
+                  <div className="mt-2 flex gap-2">
+                    <button type="button" onClick={() => { setUploadMode("cover"); fileRef.current?.click(); }} className="rounded-lg border border-ink-border px-3 py-1.5 text-xs font-medium hover:border-primary/50">Upload image</button>
+                    {coverImage && <button type="button" onClick={() => setCoverImage("")} className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted hover:bg-surface-2">Remove</button>}
+                  </div>
+                </div>
+              </section>
+
+              <div className="border-t border-ink-border pt-6">
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-2 text-sm font-semibold text-parchment">Publish</legend>
+                {([
+                  { value: "now", title: "Right away", copy: "Goes live when you press Publish" },
+                  { value: "schedule", title: "On a date", copy: "Pick a future or earlier date" },
+                ] as const).map((option) => (
+                  <label key={option.value} className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${publicationMode === option.value ? "border-primary bg-primary/[0.05]" : "border-ink-border hover:border-primary/40"}`}>
+                    <input
+                      type="radio"
+                      name="publication-mode"
+                      checked={publicationMode === option.value}
+                      onChange={() => {
+                        setPublicationMode(option.value);
+                        if (option.value === "schedule" && !publishedAt)
+                          setPublishedAt(new Date(Date.now() + 60 * 60 * 1000).toISOString());
+                      }}
+                      className="mt-0.5 h-4 w-4 accent-primary"
+                    />
+                    <span><b className="block text-sm font-medium text-parchment">{option.title}</b><span className="text-xs text-muted">{option.copy}</span></span>
+                  </label>
+                ))}
+                {publicationMode !== "now" && (
+                  <label className={`${sideLabel} mt-2`}>Date and time
+                    <input type="datetime-local" value={dateTimeInputValue(publishedAt)} onChange={(event) => setPublishedAt(event.target.value ? new Date(event.target.value).toISOString() : null)} className={sideField} />
+                  </label>
+                )}
+              </fieldset>
+              </div>
+
+              <section className="flex flex-col gap-4 border-t border-ink-border pt-6">
+                <h2 className="text-sm font-semibold text-parchment">Newsletter</h2>
+                <label className="flex items-start gap-3 text-sm text-parchment">
+                  <input type="checkbox" checked={notifySubscribers} onChange={(event) => setNotifySubscribers(event.target.checked)} className="mt-0.5 h-4 w-4 accent-primary" />
+                  Email subscribers when this post is first published
+                </label>
+                <label className={sideLabel}>Send to
+                  <select value={newsletterTopic} onChange={(event) => setNewsletterTopic(event.target.value)} className={sideField}>
+                    <option value="All">All subscribers</option>
+                    {newsletterTopics.map((item) => <option key={item} value={item}>{item}</option>)}
+                  </select>
+                </label>
+                <label className={sideLabel}>Access
+                  <select value={subscriberTier} onChange={(event) => setSubscriberTier(event.target.value as "all" | "free" | "paid")} className={sideField}>
+                    <option value="all">Free and paid</option>
+                    <option value="free">Free only</option>
+                    <option value="paid">Paid only</option>
+                  </select>
+                </label>
+                <p className="text-xs leading-5 text-muted">Web3 posts are sent from Lady Prowess from Decode Web3. Choose All subscribers when the post should go to every active email.</p>
+                <div>
+                  <label className={sideLabel}>Send a test to
+                    <input type="email" value={testEmail} onChange={(event) => setTestEmail(event.target.value)} className={sideField} placeholder="Your email address" />
+                  </label>
+                  <button disabled={saving || !testEmail || !title || !contentHtml} onClick={sendTest} className="mt-2 w-full rounded-lg border border-ink-border px-3 py-2 text-sm font-medium text-parchment hover:border-primary/50 disabled:opacity-40">Send test email</button>
+                </div>
+                {editingStatus === "published" && (
+                  <button disabled={saving || !title || !contentHtml} onClick={emailMissedSubscribers} className="w-full rounded-lg border border-ink-border px-3 py-2 text-sm font-medium text-parchment hover:border-primary/50 disabled:opacity-40">Email subscribers who missed it</button>
+                )}
+              </section>
+
+              {editingStatus === "published" && slug && (
+                <a href={`/blog/${slug}`} target="_blank" rel="noopener noreferrer" className="border-t border-ink-border pt-6 text-sm font-medium text-primary hover:underline">
+                  View the live post <Glyph name="external" />
+                </a>
+              )}
+            </div>
+          </aside>
+        </div>
           {showPreview && (
             <div
               className="fixed inset-0 z-[100] overflow-y-auto bg-black/55 p-4 md:p-10"
@@ -1492,131 +1511,6 @@ export default function BlogCmsPage() {
               </div>
             </div>
           )}
-        </section>
-        <aside className="lg:sticky lg:top-5 lg:self-start">
-          <div className="rounded-3xl border border-ink-border bg-surface p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold">All posts</h2>
-              <span className="rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">
-                {matchingPosts.length}
-              </span>
-            </div>
-            <div className="mt-4 space-y-2">
-              <input
-                value={postSearch}
-                onChange={(event) => {
-                  setPostSearch(event.target.value);
-                  setPostPage(1);
-                }}
-                placeholder="Search posts"
-                className="w-full rounded-xl border border-ink-border bg-bg px-3 py-2.5 text-sm outline-none focus:border-primary"
-              />
-              <select
-                value={postFilter}
-                onChange={(event) => {
-                  setPostFilter(
-                    event.target.value as "all" | PostState,
-                  );
-                  setPostPage(1);
-                }}
-                className="w-full rounded-xl border border-ink-border bg-bg px-3 py-2.5 text-sm outline-none focus:border-primary"
-              >
-                <option value="all">All statuses</option>
-                <option value="published">Published</option>
-                <option value="scheduled">Scheduled</option>
-                <option value="draft">Drafts</option>
-              </select>
-            </div>
-            <div className="mt-4 space-y-3">
-              {visiblePosts.length ? (
-                visiblePosts.map((post) => (
-                  <article
-                    key={post.id}
-                    className={`rounded-2xl border p-4 ${id === post.id ? "border-primary bg-primary/[0.04]" : "border-ink-border"}`}
-                  >
-                    <span className={`text-[11px] font-semibold uppercase tracking-wider ${postState(post) === "published" ? "text-green-700" : "text-amber"}`}>
-                      {postState(post)}
-                    </span>
-                    <h3 className="mt-1 text-sm font-semibold leading-5">
-                      <button
-                        type="button"
-                        onClick={() => setReportPostId(post.id)}
-                        title="See the email report"
-                        className="text-left hover:text-primary"
-                      >
-                        {post.title}
-                      </button>
-                    </h3>
-                    <p className="mt-1 text-xs text-muted">{post.category}</p>
-                    <EmailSummaryLine
-                      summary={emailSummaries[post.id]}
-                      scheduled={postState(post) === "scheduled"}
-                    />
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <button
-                        onClick={() => edit(post)}
-                        className="rounded-full bg-surface-2 px-3 py-1.5 text-xs font-semibold"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => setReportPostId(post.id)}
-                        className="rounded-full bg-surface-2 px-3 py-1.5 text-xs font-semibold"
-                      >
-                        Email report
-                      </button>
-                      {postState(post) === "published" && (
-                        <a
-                          href={`/blog/${post.slug}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="rounded-full bg-primary/[0.07] px-3 py-1.5 text-xs font-semibold text-primary"
-                        >
-                          View live
-                        </a>
-                      )}
-                      <button
-                        onClick={() => remove(post)}
-                        className="rounded-full px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </article>
-                ))
-              ) : (
-                <p className="py-8 text-center text-sm text-muted">
-                  {posts.length
-                    ? "No posts match your search."
-                    : "No CMS posts yet."}
-                </p>
-              )}
-            </div>
-            {matchingPosts.length > POSTS_PER_PAGE && (
-              <div className="mt-5 flex items-center justify-between border-t border-ink-border pt-4">
-                <button
-                  disabled={safePostPage === 1}
-                  onClick={() => setPostPage((page) => Math.max(1, page - 1))}
-                  className="rounded-full border border-ink-border px-3 py-1.5 text-xs font-semibold disabled:opacity-35"
-                >
-                  Previous
-                </button>
-                <span className="text-xs text-muted">
-                  {safePostPage} of {totalPostPages}
-                </span>
-                <button
-                  disabled={safePostPage === totalPostPages}
-                  onClick={() =>
-                    setPostPage((page) => Math.min(totalPostPages, page + 1))
-                  }
-                  className="rounded-full border border-ink-border px-3 py-1.5 text-xs font-semibold disabled:opacity-35"
-                >
-                  Next
-                </button>
-              </div>
-            )}
-          </div>
-        </aside>
       </div>
     </main>
   );
