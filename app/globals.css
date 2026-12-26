@@ -449,3 +449,16 @@ body::before {
     scroll-behavior: auto !important;
   }
 }
+
+/* "Ask about my work" chat (components/AskMyWork.tsx): TensorPass AI Connect reads these --aic-* tokens from
+   :root, through its shadow DOM. Mapped to the site's own variables, so the chat follows the light and dark theme. */
+:root {
+  --aic-font: var(--font-inter), system-ui, sans-serif;
+  --aic-ink: rgb(var(--parchment));
+  --aic-muted: rgb(var(--muted));
+  --aic-surface: rgb(var(--surface));
+  --aic-ground: rgb(var(--bg));
+  --aic-border: rgb(var(--border));
+  --aic-accent: rgb(var(--primary));
+  --aic-accent-ink: rgb(var(--on-primary));
+}
