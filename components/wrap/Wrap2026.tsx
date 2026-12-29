@@ -8,19 +8,21 @@ import './wrap.css'
 const Arrow = () => <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
 const Out = () => <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
 
-/** Real figures from the year's work only. */
+/** Real figures from the year's work only. No employer or client names: kept private on purpose. */
 const glance = [
-  { value: 'KivoraPay', label: 'launched, from first idea to live product' },
   { value: '4', label: 'AI film projects written, produced and edited' },
   { value: '8', label: 'trailers cut for the films and episodes' },
-  { value: '30%+', label: 'client SEO growth at Point22' },
+  { value: '30%+', label: 'SEO growth for the brands I wrote for' },
 ]
 
-/** Only months with something that really happened in them. */
-const months = [
-  { m: 'Jan', note: 'Still searching for work' }, { m: 'Feb', note: 'A new job, at last' }, { m: 'Mar' }, { m: 'Apr', note: 'Started at LWCommerce' },
-  { m: 'May' }, { m: 'Jun' }, { m: 'Jul' }, { m: 'Aug' }, { m: 'Sep', note: 'Wrapped the LWCommerce sites' },
-  { m: 'Oct' }, { m: 'Nov', note: 'The Akara Seller’s Crown and The Envelope' }, { m: 'Dec', note: 'Another Woman’s Husband, and a first Christmas' },
+/** Only the months something happened in. */
+const moments = [
+  { m: 'January', title: 'Still searching', text: 'The job hunt that began in April 2025 carried into the new year.' },
+  { m: 'February', title: 'A new job, at last', text: 'Writing for crypto and fintech brands, and a fresh start.' },
+  { m: 'April', title: 'Building websites', text: 'Designing and building WordPress sites and landing pages for clients.' },
+  { m: 'September', title: 'The website projects went live', text: 'Along with an event check-in workflow that verifies guests on arrival.' },
+  { m: 'November', title: 'Two films finished', text: 'The Akara Seller’s Crown and The Envelope.' },
+  { m: 'December', title: 'A new film, and a first Christmas', text: 'Another Woman’s Husband, and our baby’s first Christmas.' },
 ]
 
 const films = [
@@ -51,19 +53,18 @@ export default function Wrap2026() {
         <p>In February 2026, I finally started a new job. The pay wasn’t what I was earning before I lost my last job, but it was a good opportunity and something I could manage.</p>
       </article>
 
-      <section className="yw-glance" aria-labelledby="ch-glance">
-        <h2 id="ch-glance" className="yw-tag">The year at a glance</h2>
-        <div className="yw-numbers">
-          {glance.map(n => <div key={n.label}><b>{n.value}</b><span>{n.label}</span></div>)}
+      <section className="yw-unfold" aria-labelledby="ch-unfold">
+        <div className="yw-unfold-side">
+          <p className="yw-tag">The year at a glance</p>
+          <h2 id="ch-unfold">How the year <span>unfolded.</span></h2>
+          <dl className="yw-stats">
+            {glance.map(n => <div key={n.label}><dt>{n.value}</dt><dd>{n.label}</dd></div>)}
+          </dl>
         </div>
-      </section>
-
-      <section className="yw-months" aria-label="Month by month">
-        <ol>
-          {months.map(x => <li key={x.m} className={x.note ? 'on' : undefined}>
-            <span className="yw-m">{x.m}</span>
-            <span className="yw-tick" aria-hidden="true" />
-            {x.note && <span className="yw-note">{x.note}</span>}
+        <ol className="yw-timeline">
+          {moments.map(x => <li key={x.m}>
+            <span className="yw-when">{x.m}</span>
+            <div><b>{x.title}</b><span>{x.text}</span></div>
           </li>)}
         </ol>
       </section>
@@ -72,14 +73,14 @@ export default function Wrap2026() {
         <div className="yw-text">
           <p className="yw-tag">Work</p>
           <h2 id="ch-writing">I wrote for crypto <span>and tech brands.</span></h2>
-          <p>The new job was at Point22. I wrote guides, explainers, articles and social content for CustomersChain and CoinTime, set up client YouTube channels and grew a TikTok presence with AI-assisted video. That work contributed to client SEO growth of more than 30%.</p>
-          <p>For CustomersChain I also wrote a Black Friday offer, the Powered by BitGo partnership launch and a holiday campaign.</p>
+          <p>This year I wrote guides, explainers, articles and social content for crypto and fintech brands, set up YouTube channels and grew a TikTok presence with AI-assisted video. That work contributed to SEO growth of more than 30%.</p>
+          <p>I also wrote campaigns: a Black Friday offer, a partnership launch and a holiday campaign, plus the posts for my own product, KivoraPay.</p>
           <Link href="/writing-samples" className="st-link yw-link">Read the writing samples <Arrow /></Link>
         </div>
         <div className="yw-media yw-fan" aria-hidden="true">
-          <span><Image src="/samples/customerschain/pinned-2.jpg" alt="" fill sizes="240px" /></span>
-          <span><Image src="/samples/customerschain/w1d1.jpg" alt="" fill sizes="260px" /></span>
-          <span><Image src="/samples/customerschain/pinned-1.jpg" alt="" fill sizes="240px" /></span>
+          <span><Image src="/samples/social/little-payments-cover.jpg" alt="" fill sizes="240px" /></span>
+          <span><Image src="/samples/social/usdt-slide-1.jpg" alt="" fill sizes="260px" /></span>
+          <span><Image src="/samples/social/send-a-link-cover.jpg" alt="" fill sizes="240px" /></span>
         </div>
       </section>
 
@@ -101,7 +102,7 @@ export default function Wrap2026() {
         <div className="yw-text">
           <p className="yw-tag">Film</p>
           <h2 id="ch-films">I started directing <span>films with AI.</span></h2>
-          <p>With Frameworld Studios I wrote the scripts and the AI prompts, produced the footage and edited two short films and six drama episodes across four projects, then cut a trailer for each.</p>
+          <p>I wrote the scripts and the AI prompts, produced the footage and edited two short films and six drama episodes across four projects, then cut a trailer for each.</p>
           <p>Nollywood stories, told with new tools: a prince and an akara seller, a courtroom of resentment, a secret in a marriage, and an envelope that held more than money.</p>
           <Link href="/ai-video-producer" className="st-link yw-link">Watch the films <Arrow /></Link>
         </div>
@@ -117,7 +118,7 @@ export default function Wrap2026() {
         <div className="yw-text">
           <p className="yw-tag">Websites</p>
           <h2 id="ch-web">I built websites <span>and workflows.</span></h2>
-          <p>From April to September, at LWCommerce, I designed and built WordPress websites and landing pages, including the BEGIN and LTIF projects, and an event check-in workflow that verifies attendees on site.</p>
+          <p>From April to September I designed and built WordPress websites and landing pages for client projects, and an event check-in workflow that verifies guests on arrival.</p>
         </div>
       </section>
 
