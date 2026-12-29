@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: '2026 in review',
   description,
   alternates: { canonical: '/2026' },
-  openGraph: { title: '2026 in review | Lady Prowess', description, url: '/2026', images: ['/opengraph-image'] },
+  openGraph: { title: '2026 in review | Lady Prowess', description, url: '/2026' },
   twitter: { card: 'summary_large_image', title: '2026 in review | Lady Prowess', description },
 }
 
