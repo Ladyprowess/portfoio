@@ -20,19 +20,21 @@ const films = [
   { src: '/films/envelope.jpg', title: 'The Envelope', kind: 'Short film' },
 ]
 
-/** Family photos from the year. Web copies, saved without location data. */
-const photos = [
+/** Family moments: photos and short silent clips. Web copies, saved without location data. */
+type Moment = { src: string; w: number; h: number; alt: string; video?: string }
+const moments: Moment[] = [
   { src: '/wrap/2026/baby-portrait.jpg', w: 1254, h: 1254, alt: 'Our baby in a waistcoat and bow tie' },
+  { src: '/wrap/2026/play-time.jpg', w: 720, h: 1280, alt: 'Playing with my baby in the chair', video: '/wrap/2026/play-time.mp4' },
+  { src: '/wrap/2026/birthday.jpg', w: 1400, h: 1050, alt: 'Our baby’s birthday party' },
   { src: '/wrap/2026/white-dress.jpg', w: 1050, h: 1400, alt: 'Me in a white dress, holding a bouquet' },
   { src: '/wrap/2026/family-three.jpg', w: 1050, h: 1400, alt: 'A family photo with our baby' },
-  { src: '/wrap/2026/birthday.jpg', w: 1400, h: 1050, alt: 'The birthday party' },
-  { src: '/wrap/2026/sofa.jpg', w: 787, h: 1400, alt: 'A hug on the red sofa' },
-  { src: '/wrap/2026/selfie-baby.jpg', w: 1050, h: 1400, alt: 'A selfie with the baby on my back' },
-  { src: '/wrap/2026/holding-baby.jpg', w: 1050, h: 1400, alt: 'Holding the baby' },
   { src: '/wrap/2026/get-together.jpg', w: 1400, h: 1050, alt: 'A family get-together' },
+  { src: '/wrap/2026/walking.jpg', w: 720, h: 1280, alt: 'Our baby walking on the grass', video: '/wrap/2026/walking.mp4' },
   { src: '/wrap/2026/veil-selfie.jpg', w: 1050, h: 1400, alt: 'A selfie in my white dress and veil' },
+  { src: '/wrap/2026/sofa.jpg', w: 787, h: 1400, alt: 'A hug on the red sofa' },
   { src: '/wrap/2026/family-table.jpg', w: 1050, h: 1400, alt: 'Out with family and the baby' },
-  { src: '/wrap/2026/car.jpg', w: 1050, h: 1400, alt: 'The baby in the car with family' },
+  { src: '/wrap/2026/holding-baby.jpg', w: 1050, h: 1400, alt: 'Holding the baby' },
+  { src: '/wrap/2026/selfie-baby.jpg', w: 1050, h: 1400, alt: 'A selfie with the baby on my back' },
 ]
 
 export default function Wrap2026() {
@@ -118,8 +120,10 @@ export default function Wrap2026() {
           <li><b>More time with my family.</b><span>I spent more time with the people who matter most.</span></li>
         </ul>
         <div className="yw-photos">
-          {photos.map(p => <figure key={p.src}>
-            <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 700px) 46vw, (max-width: 1000px) 30vw, 360px" />
+          {moments.map(p => <figure key={p.src}>
+            {p.video
+              ? <video src={p.video} poster={p.src} width={p.w} height={p.h} autoPlay muted loop playsInline preload="metadata" aria-label={p.alt} />
+              : <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 700px) 46vw, (max-width: 1000px) 30vw, 360px" />}
           </figure>)}
         </div>
         <p className="yw-home-note">We may not have achieved everything we wanted, but we made meaningful progress, and that alone is worth celebrating.</p>

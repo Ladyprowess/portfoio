@@ -62,7 +62,7 @@
 /* Family photos: a masonry of the real shapes, nothing cropped */
 .yw-photos{columns:3;column-gap:14px;margin-top:48px}
 .yw-photos figure{break-inside:avoid;margin:0 0 14px;border-radius:14px;overflow:hidden;background:rgba(18,18,18,.06)}
-.yw-photos img{display:block;width:100%;height:auto}
+.yw-photos img,.yw-photos video{display:block;width:100%;height:auto}
 .yw-home-note{margin-top:40px;max-width:30em;font-family:var(--font-newsreader),Georgia,serif;font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.45}
 
 /* What the year gave me: three ruled lines, no boxes */
