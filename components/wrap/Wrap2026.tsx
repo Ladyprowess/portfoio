@@ -8,28 +8,31 @@ import './wrap.css'
 const Arrow = () => <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
 const Out = () => <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
 
-/** Real figures from the year's work only. No employer or client names: kept private on purpose. */
-const glance = [
-  { value: '4', label: 'AI film projects written, produced and edited' },
-  { value: '8', label: 'trailers cut for the films and episodes' },
-  { value: '30%+', label: 'SEO growth for the brands I wrote for' },
-]
-
-/** Only the months something happened in. */
-const moments = [
-  { m: 'January', title: 'Still searching', text: 'The job hunt that began in April 2025 carried into the new year.' },
-  { m: 'February', title: 'A new job, at last', text: 'Writing for crypto and fintech brands, and a fresh start.' },
-  { m: 'April', title: 'Building websites', text: 'Designing and building WordPress sites and landing pages for clients.' },
-  { m: 'September', title: 'The website projects went live', text: 'Along with an event check-in workflow that verifies guests on arrival.' },
-  { m: 'November', title: 'Two films finished', text: 'The Akara Seller’s Crown and The Envelope.' },
-  { m: 'December', title: 'A new film, and a first Christmas', text: 'Another Woman’s Husband, and our baby’s first Christmas.' },
-]
+/*
+ * Kept on purpose: no employer or client names, and no counts of films, projects or anything else.
+ * The copy is written in Peace's own voice, from her note.
+ */
 
 const films = [
   { src: '/films/akara.jpg', title: 'The Akara Seller’s Crown', kind: 'Kingdom drama' },
-  { src: '/films/bitterness-1.jpg', title: 'Bitterness', kind: 'Drama series, five episodes' },
+  { src: '/films/bitterness-1.jpg', title: 'Bitterness', kind: 'Drama series' },
   { src: '/films/husband.jpg', title: 'Another Woman’s Husband', kind: 'Short film' },
   { src: '/films/envelope.jpg', title: 'The Envelope', kind: 'Short film' },
+]
+
+/** Family photos from the year. Web copies, saved without location data. */
+const photos = [
+  { src: '/wrap/2026/baby-portrait.jpg', w: 1254, h: 1254, alt: 'Our baby in a waistcoat and bow tie' },
+  { src: '/wrap/2026/white-dress.jpg', w: 1050, h: 1400, alt: 'Me in a white dress, holding a bouquet' },
+  { src: '/wrap/2026/family-three.jpg', w: 1050, h: 1400, alt: 'A family photo with our baby' },
+  { src: '/wrap/2026/birthday.jpg', w: 1400, h: 1050, alt: 'The birthday party' },
+  { src: '/wrap/2026/sofa.jpg', w: 787, h: 1400, alt: 'A hug on the red sofa' },
+  { src: '/wrap/2026/selfie-baby.jpg', w: 1050, h: 1400, alt: 'A selfie with the baby on my back' },
+  { src: '/wrap/2026/holding-baby.jpg', w: 1050, h: 1400, alt: 'Holding the baby' },
+  { src: '/wrap/2026/get-together.jpg', w: 1400, h: 1050, alt: 'A family get-together' },
+  { src: '/wrap/2026/veil-selfie.jpg', w: 1050, h: 1400, alt: 'A selfie in my white dress and veil' },
+  { src: '/wrap/2026/family-table.jpg', w: 1050, h: 1400, alt: 'Out with family and the baby' },
+  { src: '/wrap/2026/car.jpg', w: 1050, h: 1400, alt: 'The baby in the car with family' },
 ]
 
 export default function Wrap2026() {
@@ -53,29 +56,13 @@ export default function Wrap2026() {
         <p>In February 2026, I finally started a new job. The pay wasn’t what I was earning before I lost my last job, but it was a good opportunity and something I could manage.</p>
       </article>
 
-      <section className="yw-unfold" aria-labelledby="ch-unfold">
-        <div className="yw-unfold-side">
-          <p className="yw-tag">The year at a glance</p>
-          <h2 id="ch-unfold">How the year <span>unfolded.</span></h2>
-          <dl className="yw-stats">
-            {glance.map(n => <div key={n.label}><dt>{n.value}</dt><dd>{n.label}</dd></div>)}
-          </dl>
-        </div>
-        <ol className="yw-timeline">
-          {moments.map(x => <li key={x.m}>
-            <span className="yw-when">{x.m}</span>
-            <div><b>{x.title}</b><span>{x.text}</span></div>
-          </li>)}
-        </ol>
-      </section>
-
       <section className="yw-chapter" aria-labelledby="ch-writing">
         <div className="yw-text">
-          <p className="yw-tag">Work</p>
-          <h2 id="ch-writing">I wrote for crypto <span>and tech brands.</span></h2>
-          <p>This year I wrote guides, explainers, articles and social content for crypto and fintech brands, set up YouTube channels and grew a TikTok presence with AI-assisted video. That work contributed to SEO growth of more than 30%.</p>
-          <p>I also wrote campaigns: a Black Friday offer, a partnership launch and a holiday campaign, plus the posts for my own product, KivoraPay.</p>
-          <Link href="/writing-samples" className="st-link yw-link">Read the writing samples <Arrow /></Link>
+          <p className="yw-tag">Writing</p>
+          <h2 id="ch-writing">Most of my days, <span>I was writing.</span></h2>
+          <p>Guides, explainers, articles and social posts for crypto and fintech brands, plus campaigns for Black Friday and the holidays. I also started making short videos with AI for TikTok and YouTube.</p>
+          <p>That content helped those brands show up more on Google, which is the whole point.</p>
+          <Link href="/writing-samples" className="st-link yw-link">Read some of my writing <Arrow /></Link>
         </div>
         <div className="yw-media yw-fan" aria-hidden="true">
           <span><Image src="/samples/social/little-payments-cover.jpg" alt="" fill sizes="240px" /></span>
@@ -86,10 +73,10 @@ export default function Wrap2026() {
 
       <section className="yw-chapter flip" aria-labelledby="ch-kivora">
         <div className="yw-text">
-          <p className="yw-tag">Product</p>
+          <p className="yw-tag">My product</p>
           <h2 id="ch-kivora">I launched <span>KivoraPay.</span></h2>
-          <p>I took KivoraPay from a first idea to a live product: the spending layer for crypto. People deposit USDT, USDC or Bitcoin into a naira balance, then pay bills, send money, withdraw to their bank and get paid by clients, all from one account.</p>
-          <p>I led it end to end: the user problems, the payment journeys, the requirements, testing, the launch and the words on every screen.</p>
+          <p>This one is mine. KivoraPay lets people turn their crypto into naira and spend it: pay bills, send money, withdraw to their bank or get paid by clients, all in one place.</p>
+          <p>I took it from an idea to something people can actually use, and I handled it all, from planning and testing to the words on every screen.</p>
           <a href="https://kivorapay.com" target="_blank" rel="noopener noreferrer" className="st-link yw-link">Visit kivorapay.com <Out /></a>
         </div>
         <div className="yw-media yw-browser">
@@ -100,11 +87,11 @@ export default function Wrap2026() {
 
       <section className="yw-chapter" aria-labelledby="ch-films">
         <div className="yw-text">
-          <p className="yw-tag">Film</p>
-          <h2 id="ch-films">I started directing <span>films with AI.</span></h2>
-          <p>I wrote the scripts and the AI prompts, produced the footage and edited two short films and six drama episodes across four projects, then cut a trailer for each.</p>
-          <p>Nollywood stories, told with new tools: a prince and an akara seller, a courtroom of resentment, a secret in a marriage, and an envelope that held more than money.</p>
-          <Link href="/ai-video-producer" className="st-link yw-link">Watch the films <Arrow /></Link>
+          <p className="yw-tag">A new skill</p>
+          <h2 id="ch-films">I started learning <span>AI video production.</span></h2>
+          <p>This year I started building my skills in AI movie and video production. I write the stories, create the scenes with AI and edit everything into films, drama episodes and trailers.</p>
+          <p>It’s a skill I’m still growing, and every project teaches me something new.</p>
+          <Link href="/ai-video-producer" className="st-link yw-link">See what I’ve made <Arrow /></Link>
         </div>
         <ul className="yw-media yw-films">
           {films.map(f => <li key={f.title}>
@@ -117,8 +104,8 @@ export default function Wrap2026() {
       <section className="yw-chapter solo" aria-labelledby="ch-web">
         <div className="yw-text">
           <p className="yw-tag">Websites</p>
-          <h2 id="ch-web">I built websites <span>and workflows.</span></h2>
-          <p>From April to September I designed and built WordPress websites and landing pages for client projects, and an event check-in workflow that verifies guests on arrival.</p>
+          <h2 id="ch-web">I built websites <span>too.</span></h2>
+          <p>For part of the year, I also designed and built WordPress websites and landing pages for clients, including a check-in system that confirms guests as they arrive at an event.</p>
         </div>
       </section>
 
@@ -130,6 +117,11 @@ export default function Wrap2026() {
           <li><b>Our marriage reached another milestone.</b><span>My husband and I made progress in several areas of our lives.</span></li>
           <li><b>More time with my family.</b><span>I spent more time with the people who matter most.</span></li>
         </ul>
+        <div className="yw-photos">
+          {photos.map(p => <figure key={p.src}>
+            <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 700px) 46vw, (max-width: 1000px) 30vw, 360px" />
+          </figure>)}
+        </div>
         <p className="yw-home-note">We may not have achieved everything we wanted, but we made meaningful progress, and that alone is worth celebrating.</p>
       </section>
 
@@ -145,8 +137,8 @@ export default function Wrap2026() {
 
       <section className="yw-thanks" aria-labelledby="ch-thanks">
         <p className="yw-prayer">Thank You, God, for 2026. I don’t take any of it for granted.</p>
-        <h2 id="ch-thanks">Thank you <span>for being part of it.</span></h2>
-        <p>To every client, collaborator, reader and viewer who trusted me with their words, their product or their story this year. On to 2027.</p>
+        <h2 id="ch-thanks">And thank you <span>for being here.</span></h2>
+        <p>To everyone who worked with me, read my writing or watched what I made this year, thank you. See you in 2027.</p>
         <div className="st-actions">
           <a href="mailto:hello@ladyprowess.com?subject=Working%20together%20in%202027" className="st-btn blue">Work with me in 2027 <Arrow /></a>
           <Link href="/work" className="st-btn soft">See my work</Link>
