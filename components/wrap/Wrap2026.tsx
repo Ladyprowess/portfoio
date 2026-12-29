@@ -103,11 +103,22 @@ export default function Wrap2026() {
         </ul>
       </section>
 
-      <section className="yw-chapter solo" aria-labelledby="ch-web">
+      <section className="yw-chapter flip" aria-labelledby="ch-web">
         <div className="yw-text">
           <p className="yw-tag">Websites</p>
           <h2 id="ch-web">I built websites <span>too.</span></h2>
-          <p>For part of the year, I also designed and built WordPress websites and landing pages for clients, including a check-in system that confirms guests as they arrive at an event.</p>
+          <p>I also designed and built websites and landing pages for clients, some custom-coded and some on WordPress, including a check-in system that confirms guests as they arrive at an event.</p>
+          <Link href="/work#websites" className="st-link yw-link">See the websites <Arrow /></Link>
+        </div>
+        <div className="yw-media yw-sites">
+          <a href="https://www.chidexun.com/" target="_blank" rel="noopener noreferrer" className="yw-browser" aria-label="Open the plumbing supplies website">
+            <div className="yw-bar"><i /><i /><i /></div>
+            <div className="yw-shot site"><Image src="/projects/chidexun.jpg" alt="Homepage of a plumbing supplies website I built" fill sizes="(max-width: 900px) 80vw, 40vw" /></div>
+          </a>
+          <a href="https://ltif.lwcommerce.org/" target="_blank" rel="noopener noreferrer" className="yw-browser" aria-label="Open the trade and investment forum website">
+            <div className="yw-bar"><i /><i /><i /></div>
+            <div className="yw-shot site"><Image src="/projects/ltif.jpg" alt="Homepage of a trade and investment forum website I built" fill sizes="(max-width: 900px) 70vw, 34vw" /></div>
+          </a>
         </div>
       </section>
 

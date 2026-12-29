@@ -32,6 +32,11 @@
 .yw-bar em{margin-left:12px;font-style:normal;font-size:12px;color:var(--faint)}
 .yw-shot{position:relative;aspect-ratio:1400/735}
 .yw-shot img{object-fit:cover;object-position:top}
+.yw-sites{position:relative;padding:0 0 18% 0}
+.yw-sites .yw-browser{display:block;width:82%;transition:transform .3s ease}
+.yw-sites .yw-browser:nth-child(2){position:absolute;right:0;bottom:0;width:66%}
+.yw-sites .yw-browser:hover{transform:translateY(-4px)}
+.yw-shot.site{aspect-ratio:16/10}
 
 .yw-films{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
 .yw-films li{display:flex;flex-direction:column;gap:4px}
