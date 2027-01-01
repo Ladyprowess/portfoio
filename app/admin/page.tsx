@@ -87,8 +87,8 @@ function Dashboard({ password }: { password: string }) {
       </Link>)}
     </section>
 
-    <div className="mt-8 grid gap-6 lg:grid-cols-[2fr_1fr]">
-      <section aria-labelledby="recent-posts" className="rounded-xl border border-ink-border bg-surface">
+    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <section aria-labelledby="recent-posts" className="min-w-0 rounded-xl border border-ink-border bg-surface">
         <div className="flex items-center justify-between border-b border-ink-border px-5 py-4">
           <h2 id="recent-posts" className="text-[15px] font-semibold text-parchment">Recent posts</h2>
           <Link href="/admin/blog" className="text-sm font-medium text-primary hover:underline">All posts</Link>
@@ -104,7 +104,7 @@ function Dashboard({ password }: { password: string }) {
             </li> })}</ul>}
       </section>
 
-      <section aria-labelledby="audience" className="rounded-xl border border-ink-border bg-surface">
+      <section aria-labelledby="audience" className="min-w-0 rounded-xl border border-ink-border bg-surface">
         <div className="flex items-center justify-between border-b border-ink-border px-5 py-4">
           <h2 id="audience" className="text-[15px] font-semibold text-parchment">Audience by topic</h2>
           <Link href="/admin/subscribers" className="text-sm font-medium text-primary hover:underline">Manage</Link>
